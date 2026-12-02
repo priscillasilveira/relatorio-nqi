@@ -1,0 +1,270 @@
+<!doctype html>
+<!-- Build v61 | 2026-12-02T09:42:35-03:00 | Diretrizes de Qualidade -->
+<!-- Build v60 | 2026-11-18T04:03:16-03:00 -->
+<!-- Build v59 | 2026-11-18T03:53:00-03:00 -->
+<!-- Build v58 | 2026-11-18T03:46:05-03:00 -->
+<!-- Build v57 | 2026-11-18T03:41:20-03:00 -->
+<!-- Build v56 | 2026-11-18T03:38:43-03:00 -->
+<!-- Build v55 | 2026-11-18T03:12:58-03:00 -->
+<!-- Build v54 | 2026-11-18T02:57:25-03:00 -->
+<!-- Build v53 | 2026-11-18T02:56:49-03:00 -->
+<!-- Build v52 | 2026-11-18T02:53:16-03:00 -->
+<!-- Build v51 | 2026-11-18T02:48:00-03:00 -->
+<!-- Build v50 | 2026-11-17T14:03:18-03:00 -->
+<!-- Build v49 | 2026-11-17T14:01:59-03:00 -->
+<!-- Build v48 | 2026-11-17T12:05:06-03:00 -->
+<!-- Build v47 | 2026-11-17T11:49:10-03:00 -->
+<!-- Build v46 | 2026-11-17T11:26:30-03:00 -->
+<!-- Build v45 | 2026-11-17T11:22:52-03:00 -->
+<!-- Build v44 | 2026-11-17T11:12:21-03:00 -->
+<!-- Build v43 | 2026-11-17T10:46:37-03:00 -->
+<!-- Build v42 | 2026-11-16T13:37:08-03:00 -->
+<!-- Build v41 | 2026-11-16T13:26:31-03:00 -->
+<!-- Build v40 | 2026-11-16T13:24:17-03:00 -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão Mediotec · NQI</title>
+<meta name="description" content="Dashboard Gestão Mediotec do Núcleo de Qualidade e Inovação">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<style>
+:root{--deep:#073758;--blue:#0a6597;--orange:#f7941d;--muted:#71838d;--ok:#2e8656;--bad:#a9342c;--line:#dfe7ea;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,sans-serif;color:#243e4e;background:linear-gradient(180deg,#eef4f7,#fff)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+.hidden{display:none!important}
+
+.topbar{position:sticky;top:0;z-index:30;background:rgba(7,55,88,.96);backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}
+.topbar-inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-family:"Libre Caslon Display",serif;font-size:1.35rem}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:.72rem;font-weight:800}
+.btn.primary{background:var(--orange);border-color:var(--orange)}
+
+.hero{padding:52px 0 28px}
+.kicker{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;font-weight:900;color:var(--orange)}
+.hero h1{font-family:"Libre Caslon Display",serif;font-size:clamp(2.8rem,7vw,5rem);line-height:.96;color:var(--deep);margin:10px 0 14px}
+.hero p{max-width:820px;color:var(--muted);font-size:1rem;line-height:1.7;margin:0}
+.edition-note{display:inline-flex;margin-top:16px;padding:7px 10px;border-radius:999px;background:#e6f0f5;color:#456a7d;font-size:.68rem;font-weight:900}
+
+.loading{padding:28px 0;color:var(--muted)}
+.errorbox{padding:16px 18px;border-radius:16px;background:#fff0ef;border:1px solid #e8c8c3;color:#8d3f37;margin-bottom:20px}
+
+.toolbar{display:flex;justify-content:space-between;gap:18px;align-items:center;margin:0 0 18px;padding:15px 17px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.toolbar strong{display:block;color:var(--deep);margin-top:3px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.filter{border:1px solid #d5e1e6;background:#fff;color:#526c7a;border-radius:999px;padding:8px 11px;font-weight:800;font-size:.68rem;cursor:pointer}
+.filter.active{background:var(--deep);border-color:var(--deep);color:#fff}
+
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:22px}
+.kpi{min-height:118px;padding:16px;border-radius:19px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 24px rgba(22,48,64,.035)}
+.kpi strong{display:block;margin-top:8px;font-family:"Libre Caslon Display",serif;font-size:1.78rem;line-height:1;color:var(--deep)}
+.kpi span{display:block;margin-top:6px;color:var(--muted);font-size:.67rem;line-height:1.4}
+.kpi.alert strong{color:var(--bad)} .kpi.good strong{color:var(--ok)}
+
+.compare{padding:22px;border-radius:24px;background:var(--deep);color:#fff;margin-bottom:22px}
+.panel-head{display:grid;grid-template-columns:1fr minmax(250px,.55fr);gap:18px;align-items:end;margin-bottom:15px}
+.panel-head h2{font-family:"Libre Caslon Display",serif;font-size:1.9rem;line-height:1.05;margin:4px 0 0}
+.panel-head p{margin:0;color:#d3e3eb;font-size:.74rem;line-height:1.55}
+.unit-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+.unit-card{padding:15px;border-radius:17px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13)}
+.unit-card h3{font-family:"Libre Caslon Display",serif;font-size:1.35rem;margin:0 0 11px}
+.unit-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.unit-metric{padding:9px;border-radius:12px;background:rgba(255,255,255,.07)}
+.unit-metric strong{display:block} .unit-metric span{display:block;color:#cfe0e9;font-size:.61rem;margin-top:3px}
+
+.modules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding-bottom:50px}
+.module{padding:20px;border-radius:22px;background:#fff;border:1px solid var(--line);box-shadow:0 11px 28px rgba(22,48,64,.035);min-height:190px}
+.module.wide{grid-column:1/-1}
+.module-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:13px}
+.module-head h3{font-family:"Libre Caslon Display",serif;font-size:1.5rem;color:var(--deep);margin:4px 0 0}
+.module-count{padding:6px 8px;border-radius:999px;background:#eef4f7;color:#557080;font-size:.62rem;font-weight:900;white-space:nowrap}
+.module-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.module-stat{padding:10px;border-radius:13px;background:#f7f9fa}
+.module-stat strong{display:block;color:#284c61;font-size:.92rem} .module-stat span{display:block;margin-top:3px;color:#788891;font-size:.61rem;line-height:1.35}
+.mini-list{display:grid;gap:6px;margin-top:12px}
+.mini-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid #edf1f2;color:#5a707c;font-size:.69rem}
+.mini-row:first-child{border-top:0} .mini-row strong{color:#2d5065}
+.status-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.status-chip{display:inline-flex;padding:6px 8px;border-radius:999px;background:#eef4f7;color:#506c7b;font-size:.62rem;font-weight:800}
+.empty{padding:16px;border-radius:15px;background:#f6f8f9;color:var(--muted);font-size:.77rem;line-height:1.5}
+
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+ .topbar-inner,.toolbar,.panel-head{display:flex;align-items:flex-start;flex-direction:column}
+ .filters{justify-content:flex-start}
+ .kpis{grid-template-columns:1fr 1fr}
+ .modules{grid-template-columns:1fr}
+ .module.wide{grid-column:auto}
+ .module-stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="wrap topbar-inner">
+  <div class="brand">Gestão Mediotec · NQI</div>
+  <div class="top-actions">
+   <a class="btn" href="./index.html">← Voltar ao relatório</a>
+   <a class="btn primary" href="./admin.html">Acesso administrativo</a>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="wrap">
+  <div class="kicker">Dashboard dedicado</div>
+  <h1>Gestão Mediotec</h1>
+  <p>Acompanhamento executivo do Ensino Médio: engajamento, satisfação, permanência, suporte pedagógico, Geekie, inclusão, formação, ocorrências, competições e PTD.</p>
+  <span class="edition-note" id="editionNote">Carregando edição…</span><span class="edition-note" style="margin-left:6px">Dashboard v61 · 02/12/2026 · 09:42</span>
+ </div>
+</section>
+
+<section class="wrap">
+ <div id="errorBox" class="errorbox hidden"></div>
+ <div class="toolbar">
+  <div><div class="kicker">Recorte do dashboard</div><strong id="filterLabel">Todas as unidades</strong></div>
+  <div class="filters" id="unitFilters"></div>
+ </div>
+ <div id="loading" class="loading">Carregando dados da Gestão Mediotec…</div>
+ <div id="content" class="hidden">
+  <div id="kpis"></div>
+  <section class="compare">
+   <div class="panel-head">
+    <div><div class="kicker">Comparativo</div><h2>Leitura por unidade</h2></div>
+    <p>Indicadores calculados automaticamente a partir dos registros administrativos publicados.</p>
+   </div>
+   <div id="unitCompare"></div>
+  </section>
+  <div class="modules" id="modules"></div>
+ </div>
+</section>
+</main>
+
+<script>
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyC1Dkhtl3PYlbhzWwaGzxayfVLAPj9cRns",
+  authDomain:"relatorionqi.firebaseapp.com",
+  projectId:"relatorionqi",
+  storageBucket:"relatorionqi.firebasestorage.app",
+  messagingSenderId:"741829970405",
+  appId:"1:741829970405:web:a1c514bdea447446b5c70c"
+};
+firebase.initializeApp(FIREBASE_CONFIG);
+const db=firebase.firestore();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+
+let records=[],unitFilter="all";
+const n=v=>{const x=Number(v);return Number.isFinite(x)?x:0};
+const filled=v=>v!==null&&v!==undefined&&String(v).trim()!=="";
+const sum=(rows,key)=>rows.reduce((s,r)=>s+n(r[key]),0);
+const avg=(rows,key)=>{const vals=rows.map(r=>Number(r[key])).filter(Number.isFinite);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null};
+const pct=v=>v==null||!Number.isFinite(Number(v))?"—":`${new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}).format(Number(v))}%`;
+const rate=(num,den,rows=null,key=null)=>den>0?num/den*100:(rows&&key?avg(rows,key):null);
+const rows=(dataset,unit=unitFilter)=>records.filter(r=>r.dataset===dataset&&(unit==="all"||r.unidade===unit));
+
+function metrics(unit){
+ const clubs=rows("clubes",unit),noa=rows("noa",unit),nps=rows("nps",unit),evasao=rows("evasao",unit),atend=rows("atendimentos",unit),incl=rows("inclusao",unit),forms=rows("formacoes",unit);
+ const sat=[...clubs.map(r=>Number(r.satisfacao)),...noa.map(r=>Number(r.satisfacao)),...nps.map(r=>Number(r.satisfacao_media))].filter(Number.isFinite);
+ const matriculas=sum(evasao,"matriculas_iniciais"),evasoes=sum(evasao,"evasoes"),acom=sum(incl,"estudantes_acompanhados"),total=sum(incl,"total_estudantes"),prev=sum(forms,"participantes_previstos"),pres=sum(forms,"participantes_presentes");
+ return {
+  engagement:avg([...clubs,...noa],"taxa_engajamento"),
+  satisfaction:sat.length?sat.reduce((a,b)=>a+b,0)/sat.length:null,
+  dropout:rate(evasoes,matriculas,evasao,"taxa_evasao"),
+  atendimentos:sum(atend,"quantidade_atendimentos"),
+  inclusao:rate(acom,total,incl,"taxa_inclusao"),
+  formacao:rate(pres,prev,forms,"taxa_participacao")
+ };
+}
+const stat=(v,l)=>`<div class="module-stat"><strong>${v}</strong><span>${l}</span></div>`;
+const unitStat=(v,l)=>`<div class="unit-metric"><strong>${v}</strong><span>${l}</span></div>`;
+
+function moduleCard(dataset,title,stats,extra=""){
+ const r=rows(dataset);
+ return `<article class="module ${dataset==="ptd"?"wide":""}">
+  <div class="module-head"><div><div class="kicker">Gestão Mediotec</div><h3>${esc(title)}</h3></div><span class="module-count">${r.length} registro(s)</span></div>
+  ${r.length?`<div class="module-stats">${stats}</div>${extra}`:`<div class="empty">Nenhum dado cadastrado para este recorte.</div>`}
+ </article>`;
+}
+
+function renderFilters(){
+ const units=[...new Set(records.map(r=>String(r.unidade||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+ $("#unitFilters").innerHTML=`<button type="button" class="filter ${unitFilter==="all"?"active":""}" data-unit="all">Todas</button>`+units.map(u=>`<button type="button" class="filter ${unitFilter===u?"active":""}" data-unit="${esc(u)}">${esc(u)}</button>`).join("");
+ document.querySelectorAll("[data-unit]").forEach(btn=>btn.onclick=()=>{unitFilter=btn.dataset.unit;render()});
+}
+
+function render(){
+ renderFilters();
+ const m=metrics(unitFilter),evasao=rows("evasao"),atend=rows("atendimentos"),incl=rows("inclusao"),forms=rows("formacoes");
+ const matriculas=sum(evasao,"matriculas_iniciais"),evasoes=sum(evasao,"evasoes"),acom=sum(incl,"estudantes_acompanhados"),total=sum(incl,"total_estudantes"),prev=sum(forms,"participantes_previstos"),pres=sum(forms,"participantes_presentes");
+ $("#filterLabel").textContent=unitFilter==="all"?"Todas as unidades":unitFilter;
+ $("#kpis").innerHTML=`<div class="kpis">
+  <article class="kpi"><div class="kicker">Engajamento</div><strong>${pct(m.engagement)}</strong><span>Média de Clubes + NOA</span></article>
+  <article class="kpi"><div class="kicker">Satisfação</div><strong>${m.satisfaction==null?"—":new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}).format(m.satisfaction)}</strong><span>Média em escala 0–10</span></article>
+  <article class="kpi ${m.dropout!=null&&m.dropout>10?"alert":""}"><div class="kicker">Evasão</div><strong>${pct(m.dropout)}</strong><span>${evasoes} evasão(ões) · ${matriculas} matrículas iniciais</span></article>
+  <article class="kpi"><div class="kicker">Atendimentos</div><strong>${new Intl.NumberFormat("pt-BR").format(m.atendimentos)}</strong><span>Atendimentos registrados</span></article>
+  <article class="kpi good"><div class="kicker">Inclusão</div><strong>${pct(m.inclusao)}</strong><span>${acom} acompanhados · ${total} estudantes</span></article>
+  <article class="kpi"><div class="kicker">Formações</div><strong>${pct(m.formacao)}</strong><span>${pres} presentes · ${prev} previstos</span></article>
+ </div>`;
+
+ const units=[...new Set(records.map(r=>String(r.unidade||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+ $("#unitCompare").innerHTML=units.length?`<div class="unit-compare">${units.map(u=>{const x=metrics(u);return `<article class="unit-card"><h3>${esc(u)}</h3><div class="unit-metrics">${unitStat(pct(x.engagement),"Engajamento")}${unitStat(x.satisfaction==null?"—":new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}).format(x.satisfaction),"Satisfação")}${unitStat(pct(x.dropout),"Evasão")}${unitStat(new Intl.NumberFormat("pt-BR").format(x.atendimentos),"Atendimentos")}${unitStat(pct(x.inclusao),"Inclusão")}${unitStat(pct(x.formacao),"Formações")}</div></article>`}).join("")}</div>`:`<div class="empty">Nenhuma unidade cadastrada.</div>`;
+
+ const clubs=rows("clubes"),noa=rows("noa"),nps=rows("nps"),geek=rows("geekie"),doc=rows("docentes_geekie"),occ=rows("ocorrencias"),ol=rows("olimpiadas"),ptd=rows("ptd");
+ const clubPrograms=[...new Set(clubs.map(r=>r.programa).filter(Boolean))],noaComp=[...new Set(noa.map(r=>r.componente_noa).filter(Boolean))];
+ const mini=(items,labelKey)=>items.length?`<div class="mini-list">${items.slice(0,5).map(x=>`<div class="mini-row"><strong>${esc(x)}</strong><span>${rows(labelKey).filter(r=>Object.values(r).includes(x)).length} registro(s)</span></div>`).join("")}</div>`:"";
+ const occTypes=[...new Set(occ.map(r=>r.tipo_ocorrencia).filter(Boolean))],occOpen=occ.filter(r=>!["concluído","concluido","cancelado"].includes(String(r.status||"").toLowerCase())).length;
+ const sent=sum(doc,"atividades_enviadas"),corr=sum(doc,"atividades_corrigidas"),corrRate=sent?corr/sent*100:null;
+ const olParts=sum(ol,"numero_participantes"),olAwards=ol.filter(r=>filled(r.premiacao)&&!["participação","participacao"].includes(String(r.premiacao).toLowerCase())).length;
+ const ptdStatuses=["trimestre1_status","trimestre2_status","trimestre3_status"].flatMap(k=>ptd.map(r=>r[k]).filter(Boolean)),ptdDone=ptdStatuses.filter(s=>String(s).toLowerCase().includes("conclu")).length,ptdRate=ptdStatuses.length?ptdDone/ptdStatuses.length*100:null,ptdCounts={};
+ ptdStatuses.forEach(s=>ptdCounts[s]=(ptdCounts[s]||0)+1);
+
+ $("#modules").innerHTML=[
+  moduleCard("clubes","Clubes",stat(pct(avg(clubs,"taxa_engajamento")),"Engajamento médio")+stat(avg(clubs,"satisfacao")==null?"—":new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}).format(avg(clubs,"satisfacao")),"Satisfação média")+stat(clubPrograms.length,"Programas"),mini(clubPrograms,"clubes")),
+  moduleCard("noa","NOA",stat(pct(avg(noa,"taxa_engajamento")),"Engajamento médio")+stat(avg(noa,"satisfacao")==null?"—":new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}).format(avg(noa,"satisfacao")),"Satisfação média")+stat(noaComp.length,"Componentes"),mini(noaComp,"noa")),
+  moduleCard("nps","NPS / Satisfação",stat(avg(nps,"satisfacao_media")==null?"—":new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}).format(avg(nps,"satisfacao_media")),"Satisfação média")+stat(new Intl.NumberFormat("pt-BR").format(sum(nps,"respondentes")),"Respondentes")+stat(nps.filter(r=>r.data_aplicacao).length,"Aplicações")),
+  moduleCard("evasao","Evasão",stat(new Intl.NumberFormat("pt-BR").format(matriculas),"Matrículas iniciais")+stat(new Intl.NumberFormat("pt-BR").format(evasoes),"Evasões")+stat(pct(m.dropout),"Taxa global")),
+  moduleCard("atendimentos","Atendimentos",stat(new Intl.NumberFormat("pt-BR").format(sum(atend,"quantidade_atendimentos")),"Atendimentos")+stat(new Intl.NumberFormat("pt-BR").format(sum(atend,"pessoas_unicas")),"Pessoas únicas")+stat(new Set(atend.map(r=>r.publico_atendido).filter(Boolean)).size,"Públicos")),
+  moduleCard("geekie","Geekie",stat(new Intl.NumberFormat("pt-BR").format(sum(geek,"quantidade")),"Ações / ocorrências")+stat(new Set(geek.map(r=>r.acao_dimensao).filter(Boolean)).size,"Dimensões")+stat(new Set(geek.map(r=>r.serie_turma).filter(Boolean)).size,"Turmas")),
+  moduleCard("docentes_geekie","Docentes Geekie",stat(new Intl.NumberFormat("pt-BR").format(sent),"Atividades enviadas")+stat(new Intl.NumberFormat("pt-BR").format(corr),"Atividades corrigidas")+stat(pct(corrRate),"Taxa de correção")),
+  moduleCard("ocorrencias","Ocorrências",stat(new Intl.NumberFormat("pt-BR").format(sum(occ,"quantidade")||occ.length),"Ocorrências / quantidade")+stat(occOpen,"Não concluídas")+stat(occTypes.length,"Tipos"),occTypes.length?`<div class="status-list">${occTypes.slice(0,8).map(x=>`<span class="status-chip">${esc(x)}</span>`).join("")}</div>`:""),
+  moduleCard("inclusao","Inclusão e acompanhamento",stat(new Intl.NumberFormat("pt-BR").format(acom),"Acompanhados")+stat(new Intl.NumberFormat("pt-BR").format(total),"Total de estudantes")+stat(pct(m.inclusao),"Taxa de acompanhamento")),
+  moduleCard("formacoes","Formações",stat(forms.length,"Formações")+stat(new Intl.NumberFormat("pt-BR").format(pres),"Presentes")+stat(pct(m.formacao),"Taxa de participação")),
+  moduleCard("olimpiadas","Olimpíadas e competições",stat(ol.length,"Competições / registros")+stat(new Intl.NumberFormat("pt-BR").format(olParts),"Participantes")+stat(olAwards,"Registros com premiação")),
+  moduleCard("ptd","PTD",stat(ptd.length,"Registros de PTD")+stat(ptdStatuses.length,"Status trimestrais")+stat(pct(ptdRate),"Status concluídos"),Object.keys(ptdCounts).length?`<div class="status-list">${Object.entries(ptdCounts).map(([k,v])=>`<span class="status-chip">${esc(k)} · ${v}</span>`).join("")}</div>`:"")
+ ].join("");
+}
+
+async function load(){
+ try{
+  const editionsSnap=await db.collection("edicoes").where("status","==","published").limit(1).get();
+  if(editionsSnap.empty)throw new Error("Nenhuma edição publicada disponível.");
+  const d=editionsSnap.docs[0],ed={id:d.id,...d.data()};
+  $("#editionNote").textContent=`Edição ${ed.year||ed.id} · dados publicados`;
+  const snap=await db.collection("edicoes").doc(String(ed.id||ed.year)).collection("mediotec_records").get();
+  records=snap.docs.map(x=>({id:x.id,...x.data()}));
+  render();
+  $("#loading").classList.add("hidden");
+  $("#content").classList.remove("hidden");
+ }catch(err){
+  console.error(err);
+  $("#loading").classList.add("hidden");
+  $("#errorBox").textContent="Não foi possível carregar a Gestão Mediotec. Verifique se a edição está publicada e se os dados foram cadastrados.";
+  $("#errorBox").classList.remove("hidden");
+  $("#editionNote").textContent="Dados indisponíveis";
+ }
+}
+load();
+</script>
+</body>
+</html>

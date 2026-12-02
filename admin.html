@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Build v61 | 2026-12-02T09:42:35-03:00 | Diretrizes de Qualidade -->
 <!-- Build v60 | 2026-11-18T04:03:16-03:00 -->
 <!-- Build v59 | 2026-11-18T03:53:00-03:00 -->
 <!-- Build v58 | 2026-11-18T03:46:05-03:00 -->
@@ -702,6 +703,8 @@
   }
 }
 
+/* v61 · Editor das diretrizes */
+.dq-admin-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin:20px 0}.dq-admin-controls label{display:block;font-size:.72rem;font-weight:800;margin-bottom:6px;color:#385568}.dq-admin-controls select{width:100%;min-height:44px}.dq-year{background:#edf4f7;border-radius:12px;padding:9px 18px;display:grid;gap:4px;color:#173e59}.dq-year span{font-size:.67rem}.dq-admin-content{border:1px solid #dce5e8;border-radius:16px;background:#fff;overflow:hidden}.dq-admin-heading{padding:18px 20px;background:#f3f7f9;border-bottom:1px solid #dce5e8}.dq-admin-heading h3{margin:5px 0;font-size:1.12rem;color:#173e59}#dqFields{display:grid;gap:0;padding:0 20px}.dq-field{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid #e5ebed}.dq-field:last-child{border-bottom:0}.dq-field label{font-size:.72rem;font-weight:800;color:#536873}.dq-field textarea{box-sizing:border-box;width:100%;resize:vertical;min-height:52px;padding:10px 12px;border:1px solid #cbdbe2;border-radius:9px;font:500 .85rem/1.55 "DM Sans",system-ui,sans-serif;color:#173e59;background:#fff}.dq-field textarea:focus{outline:2px solid #87bedc;outline-offset:1px}.dq-admin-footer{position:sticky;bottom:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;margin-top:8px;border-top:1px solid #dce5e8;z-index:3}.dq-admin-footer .statusline{margin:0}.readonly-mode #dqSave,.readonly-mode #dqRestore{display:none!important}@media(max-width:650px){.dq-admin-controls{grid-template-columns:1fr}.dq-admin-footer{position:static}#dqFields{padding:0 12px}.dq-admin-heading{padding:14px}}
 </style>
 
 <style>
@@ -725,13 +728,14 @@ body{background:#f5f2ec}.top{box-shadow:0 8px 24px rgba(0,45,80,.08)}.shell{gap:
 </section>
 
 <div class="app hidden" id="app">
-<header class="top"><div class="topin"><div><div class="brand">Admin NQI</div><div class="small" style="color:#bed3df">Formulários · rascunho · publicação · v60 · 18/11/2026 · 04:03</div></div><div class="row"><span id="sessionEmail" class="small" style="color:#d8e6ee"></span><a class="btn ghost mini" href="./" target="_blank" rel="noopener">Acessar Relatório NQI ↗</a><a class="btn ghost mini" href="./mediotec.html" target="_blank" rel="noopener">Gestão Mediotec ↗</a><button class="btn ghost mini" id="logoutBtn">Sair</button></div></div></header>
+<header class="top"><div class="topin"><div><div class="brand">Admin NQI</div><div class="small" style="color:#bed3df">Formulários · rascunho · publicação · v61 · 02/12/2026 · 09:42</div></div><div class="row"><span id="sessionEmail" class="small" style="color:#d8e6ee"></span><a class="btn ghost mini" href="./" target="_blank" rel="noopener">Acessar Relatório NQI ↗</a><a class="btn ghost mini" href="./mediotec.html" target="_blank" rel="noopener">Gestão Mediotec ↗</a><button class="btn ghost mini" id="logoutBtn">Sair</button></div></div></header>
 <div class="shell">
   <aside class="sidebar">
     <button class="navbtn active" data-panel="overview">Visão geral</button>
     <button class="navbtn" data-panel="learnings">Aprendizados Estratégicos</button>
     <button class="navbtn" data-panel="indicators">Indicadores</button>
     <button class="navbtn" data-panel="quality">Qualidade</button>
+    <button class="navbtn" data-panel="guidelines">Diretrizes de Qualidade</button>
     <button class="navbtn" data-panel="innovation">Projetos de Inovação</button>
     <button class="navbtn" data-panel="awards">Prêmios e Reconhecimentos</button>
     <button class="navbtn" data-panel="partners">Parcerias</button>
@@ -905,6 +909,14 @@ body{background:#f5f2ec}.top{box-shadow:0 8px 24px rgba(0,45,80,.08)}.shell{gap:
       </div>
     </section>
 
+    <section class="panel" id="panel-guidelines">
+      <div class="hero dq-admin">
+        <div class="toolbar"><div><div class="eyebrow">Documentos orientadores</div><h2>Diretrizes de Qualidade</h2><div class="small">Diretriz Mediotec · Edite os textos por seção, preservando o desenho, tabelas, formatação e links do documento original.</div></div><a class="btn ghost" id="dqPreview" href="./diretriz-mediotec.html" target="_blank" rel="noopener">Consultar diretriz ↗</a></div>
+        <div class="dq-admin-controls"><div><label for="dqSection">Capítulo / seção</label><select id="dqSection"></select></div><div class="dq-year"><span>Edição</span><strong id="dqYear">—</strong></div></div>
+        <div class="dq-admin-content"><div class="dq-admin-heading"><div><div class="eyebrow" id="dqGroupChapter"></div><h3 id="dqGroupTitle">Selecione uma seção</h3><p class="small">Os trechos seguem a ordem original. Altere somente o que precisa ser atualizado; a formatação e os destinos dos links permanecem preservados.</p></div></div><div id="dqFields"></div></div>
+        <div class="dq-admin-footer"><p id="dqStatus" class="statusline" role="status" aria-live="polite"></p><div><button class="btn ghost" id="dqRestore" type="button">Restaurar textos originais</button> <button class="btn primary" id="dqSave" type="button">Salvar seção</button></div></div>
+      </div>
+    </section>
     <section class="panel" id="panel-mediotec">
       <div class="hero">
         <div class="toolbar"><div><div class="eyebrow">08</div><h2>Gestão Mediotec</h2><div class="small">Cadastre os dados do Ensino Médio em 12 blocos equivalentes às abas da planilha. O ano é preenchido automaticamente pela edição atual.</div></div><button class="btn primary" id="addMediotecRowBtn" type="button">+ Adicionar registro</button></div>
@@ -979,6 +991,7 @@ body{background:#f5f2ec}.top{box-shadow:0 8px 24px rgba(0,45,80,.08)}.shell{gap:
 
 <div class="modal hidden" id="modal"><div class="modalbox"><div class="modalhead"><div><div class="eyebrow" id="modalEyebrow">Editar</div><h3 id="modalTitle">Registro</h3></div><button class="btn ghost mini" id="closeModal">Fechar</button></div><div id="modalBody"></div><div class="row" style="margin-top:18px"><button class="btn primary" id="saveModal">Salvar</button><button class="btn danger hidden" id="deleteModal">Excluir</button></div><p class="statusline" id="modalMsg"></p></div></div>
 
+<script src="./diretrizes-conteudo.js"></script>
 <script>
 let db,auth;
 const FIREBASE_CONFIG={
@@ -1164,7 +1177,7 @@ $("#forgotBtn").onclick=async()=>{
 };
 $("#logoutBtn").onclick=async()=>{await auth.signOut();location.reload()};
 
-$$(".navbtn").forEach(b=>b.onclick=()=>{$$(".navbtn").forEach(x=>x.classList.remove("active"));b.classList.add("active");$$(".panel").forEach(x=>x.classList.remove("active"));$("#panel-"+b.dataset.panel).classList.add("active")});
+$$(".navbtn").forEach(b=>b.onclick=()=>{$$(".navbtn").forEach(x=>x.classList.remove("active"));b.classList.add("active");$$(".panel").forEach(x=>x.classList.remove("active"));$("#panel-"+b.dataset.panel).classList.add("active");if(b.dataset.panel==="guidelines")dqLoad()});
 
 
 
@@ -1424,6 +1437,7 @@ async function loadEditionData(){
     innovationLinks:deriveLinks(innovation,"project_id")
   });
   renderAll();
+  if($("#panel-guidelines").classList.contains("active"))await dqLoad();
 }
 
 function attentionPriorityRowHtml(x={},index=0){
@@ -1907,6 +1921,34 @@ async function deletePlanningRow(row){if(edition?.status==="archived")return;con
 function bindPlanningRows(){document.querySelectorAll("[data-planning-row]").forEach(row=>{row.querySelectorAll("[data-planning-category],[data-planning-challenge],[data-planning-notes]").forEach(el=>el.onchange=()=>savePlanningRow(row).catch(e=>{console.error(e);planningMessage(row,"Erro","error")}));row.querySelector("[data-planning-delete]")?.addEventListener("click",()=>deletePlanningRow(row))})}
 function renderPlanningRows(){const root=$("#planningList");if(!root)return;const rows=[...(data.planning||[])].sort((a,b)=>String(a.category||"").localeCompare(String(b.category||""),"pt-BR")||(a.sort_order||0)-(b.sort_order||0));root.innerHTML=rows.length?rows.map(planningRowHtml).join(""):`<div class="empty" style="padding:16px">Nenhum desafio cadastrado.</div>`;bindPlanningRows()}
 function addPlanningRow(){if(edition?.status==="archived")return;const root=$("#planningList");if(root.querySelector(".empty"))root.innerHTML="";root.insertAdjacentHTML("afterbegin",planningRowHtml({}));bindPlanningRows();root.querySelector(".planning-admin-row.is-new [data-planning-category]")?.focus()}
+
+// Diretrizes de Qualidade — alterações de texto por edição e seção.
+const dqGroups=window.NQI_GUIDELINE?.groups||[];
+let dqLoadedYear=null,dqValues={},dqCurrent=null,dqDirty=false,dqBusy=false,dqToken=0;
+const dqSetStatus=(text,kind)=>msg($("#dqStatus"),text,kind);
+function dqUpdateButtons(){const disabled=dqBusy||!dqCurrent||edition?.status==="archived"||dqLoadedYear!==String(edition?.year);$("#dqSave").disabled=disabled;$("#dqRestore").disabled=disabled;$("#dqSection").disabled=dqBusy||!dqGroups.length;}
+function dqRender(){
+ const group=dqGroups.find(g=>g.id===dqCurrent), root=$("#dqFields");root.replaceChildren();if(!group){dqUpdateButtons();return;}
+ $("#dqGroupChapter").textContent=group.chapter;$("#dqGroupTitle").textContent=group.label;
+ const values=dqValues[group.id]||{}, readonly=edition?.status==="archived";
+ group.fields.forEach((f,i)=>{const box=document.createElement("div"),label=document.createElement("label"),field=document.createElement("textarea");box.className="dq-field";field.id="dqText"+i;label.htmlFor=field.id;label.textContent=String(i+1).padStart(2,"0")+" · "+f.label;field.dataset.key=f.key;field.value=Object.prototype.hasOwnProperty.call(values,f.key)?values[f.key]:f.text;field.rows=Math.max(2,Math.min(10,Math.ceil(field.value.length/95)+1));field.disabled=readonly;field.addEventListener("input",()=>{dqDirty=true;dqSetStatus("Alterações não salvas nesta seção.");});box.append(label,field);root.append(box);});
+ dqDirty=false;dqUpdateButtons();
+}
+function dqPopulateSelect(){const sel=$("#dqSection");sel.replaceChildren();let chapter=null,optgroup=null;dqGroups.forEach(g=>{if(g.chapter!==chapter){chapter=g.chapter;optgroup=document.createElement("optgroup");optgroup.label=chapter;sel.append(optgroup);}const opt=document.createElement("option");opt.value=g.id;opt.textContent=g.label;optgroup.append(opt);});}
+async function dqLoad(){
+ if(!edition||!session)return;const year=String(edition.year);$("#dqYear").textContent=year;$("#dqPreview").href="./diretriz-mediotec.html?year="+encodeURIComponent(year);
+ if(dqLoadedYear===year){$("#dqFields").querySelectorAll("textarea").forEach(el=>el.disabled=dqBusy||edition.status==="archived");dqUpdateButtons();return;}
+ const token=++dqToken;dqLoadedYear=null;dqValues={};dqDirty=false;dqCurrent=null;$("#dqFields").replaceChildren();dqBusy=true;dqUpdateButtons();dqSetStatus("Carregando diretriz…");
+ if(!dqGroups.length){dqBusy=false;dqUpdateButtons();dqSetStatus("Arquivo diretrizes-conteudo.js não encontrado. Publique todos os arquivos do pacote.","error");return;}
+ try{const snap=await editionCollection("quality_guidelines_mediotec",year).get();if(token!==dqToken||String(edition?.year)!==year)return;dqValues=Object.fromEntries(snap.docs.map(d=>[d.id,d.data().texts||{}]));dqLoadedYear=year;dqCurrent=dqGroups[0].id;$("#dqSection").value=dqCurrent;dqRender();dqSetStatus(edition.status==="archived"?"Edição arquivada: somente consulta.":"Selecione uma seção e edite os textos.");}catch(e){if(token===dqToken)dqSetStatus("Não foi possível carregar a diretriz: "+e.message,"error");}finally{if(token===dqToken){dqBusy=false;dqUpdateButtons();}}
+}
+dqPopulateSelect();
+$("#dqSection").onchange=()=>{if(dqBusy)return;const next=$("#dqSection").value;if(dqDirty&&!confirm("Descartar alterações não salvas nesta seção?")){$("#dqSection").value=dqCurrent;return;}dqCurrent=next;dqRender();dqSetStatus("");};
+$("#dqRestore").onclick=()=>{if(dqBusy||edition?.status==="archived")return;if(!confirm("Restaurar os textos originais desta seção? Salve para aplicar."))return;const g=dqGroups.find(x=>x.id===dqCurrent);if(!g)return;const byKey=new Map(g.fields.map(f=>[f.key,f.text]));$("#dqFields").querySelectorAll("textarea").forEach(el=>el.value=byKey.get(el.dataset.key)||"");dqDirty=true;dqSetStatus("Textos originais restaurados. Clique em Salvar seção para aplicar.");};
+$("#dqSave").onclick=async()=>{if(dqBusy||edition?.status==="archived"||dqLoadedYear!==String(edition?.year))return;const year=dqLoadedYear,id=dqCurrent,g=dqGroups.find(x=>x.id===id);if(!g)return;const byKey=new Map(g.fields.map(f=>[f.key,f.text])),texts={};$("#dqFields").querySelectorAll("textarea").forEach(el=>{if(el.value!==byKey.get(el.dataset.key))texts[el.dataset.key]=el.value;});dqBusy=true;dqUpdateButtons();dqSetStatus("Salvando…");$("#dqFields").querySelectorAll("textarea").forEach(el=>el.disabled=true);
+ try{const ref=editionCollection("quality_guidelines_mediotec",year).doc(id);await ref.set({texts,updated_at:new Date().toISOString(),source_version:"V2-2026-12-01"});if(dqLoadedYear===year){dqValues[id]=texts;dqDirty=false;dqSetStatus("Seção salva com sucesso.","success");}}catch(e){dqSetStatus("Não foi possível salvar: "+e.message,"error");}finally{dqBusy=false;dqUpdateButtons();$("#dqFields").querySelectorAll("textarea").forEach(el=>el.disabled=edition?.status==="archived");}};
+window.addEventListener("beforeunload",e=>{if(dqDirty){e.preventDefault();e.returnValue="";}});
+
 function renderAll(){
   renderIndicatorQuickRows();
   renderProgramQuickRows();

@@ -1,0 +1,2528 @@
+<!doctype html>
+<!-- Build v61 | 2026-12-02T09:42:35-03:00 | Diretrizes de Qualidade -->
+<!-- Build v60 | 2026-11-18T04:03:16-03:00 -->
+<!-- Build v59 | 2026-11-18T03:53:00-03:00 -->
+<!-- Build v58 | 2026-11-18T03:46:05-03:00 -->
+<!-- Build v57 | 2026-11-18T03:41:20-03:00 -->
+<!-- Build v56 | 2026-11-18T03:38:43-03:00 -->
+<!-- Build v55 | 2026-11-18T03:12:58-03:00 -->
+<!-- Build v54 | 2026-11-18T02:57:25-03:00 | Inovação editar/excluir -->
+<!-- Build v53 | 2026-11-18T02:56:49-03:00 -->
+<!-- Build v52 | 2026-11-18T02:53:16-03:00 | Prioridades dos pontos de atenção -->
+<!-- Build v51 | 2026-11-18T02:48:00-03:00 | Aprendizados Estratégicos -->
+<!-- Build v50 | 2026-11-17T14:03:18-03:00 -->
+<!-- Build v49 | 2026-11-17T14:01:59-03:00 -->
+<!-- Build v48 | 2026-11-17T12:05:06-03:00 | NPS Alunos x Responsáveis -->
+<!-- Build v47 | 2026-11-17T11:49:10-03:00 | resultados com unidade -->
+<!-- Build v46 | 2026-11-17T11:26:30-03:00 -->
+<!-- Build v45 | 2026-11-17T11:22:52-03:00 | cards de indicadores -->
+<!-- Build v44 | 2026-11-17T11:12:21-03:00 | indicadores Admin -->
+<!-- Build v43 | 2026-11-17T10:46:37-03:00 | revisão estrutural Admin -->
+<!-- Build v42 | 2026-11-16T13:37:08-03:00 -->
+<!-- Build v41 | 2026-11-16T13:26:31-03:00 | Qualidade unificada -->
+<!-- Build v40 | 2026-11-16T13:24:17-03:00 -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin NQI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<style>
+:root{--deep:#003c71;--blue:#005ca9;--orange:#f7941d;--paper:#f4f1ea;--ink:#172a36;--muted:#667781;--line:#d9e1e5;--white:#fff;--green:#287657;--red:#a94639}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);font-family:"DM Sans",system-ui,sans-serif;color:var(--ink)} button,input,select,textarea{font:inherit} .hidden{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(145deg,var(--deep),#075e9e)} .login-card{width:min(520px,100%);background:white;border-radius:28px;padding:32px;box-shadow:0 30px 90px rgba(0,0,0,.2)} .brand{font-family:"Libre Caslon Display";font-size:2.1rem;color:var(--deep)} .login h1{font-family:"Libre Caslon Display";font-weight:400;font-size:3.2rem;line-height:.95;margin:18px 0;color:var(--deep)} .small{font-size:.8rem;color:var(--muted);line-height:1.5}
+.field{margin:16px 0} label{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:#53656f;margin-bottom:6px} input,select,textarea{width:100%;border:1px solid #cad6db;background:white;border-radius:12px;padding:11px 12px;outline:none} textarea{min-height:90px;resize:vertical} input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,92,169,.08)}
+.btn{border:0;border-radius:999px;padding:11px 16px;font-weight:700;cursor:pointer} .primary{background:var(--blue);color:white} .orange{background:var(--orange);color:#4f3506} .ghost{background:white;border:1px solid var(--line);color:var(--ink)} .danger{background:#fbe9e5;color:var(--red)} .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.app{min-height:100vh} .top{background:var(--deep);color:white;padding:18px 24px;position:sticky;top:0;z-index:20} .topin{max-width:1400px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px} .top .brand{color:white;font-size:1.5rem} .shell{max-width:1400px;margin:auto;display:grid;grid-template-columns:260px 1fr;gap:20px;padding:22px}
+.sidebar{background:white;border-radius:22px;padding:14px;height:max-content;position:sticky;top:86px} .navbtn{width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:10px;cursor:pointer;color:#53656f;font-weight:600} .navbtn.active{background:#edf5fa;color:var(--blue)} .main{min-width:0} .panel{display:none} .panel.active{display:block}
+.hero{background:white;border-radius:24px;padding:26px;margin-bottom:18px} .eyebrow{font-size:.67rem;text-transform:uppercase;letter-spacing:.13em;font-weight:800;color:var(--orange)} h2{font-family:"Libre Caslon Display";font-size:2.7rem;font-weight:400;color:var(--deep);margin:6px 0 10px} h3{font-family:"Libre Caslon Display";font-size:1.5rem;font-weight:400;color:var(--deep);margin:0 0 10px}
+.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap} .card{background:white;border-radius:20px;padding:20px;border:1px solid #e5eaec;margin-bottom:12px} .cardhead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start} .tag{display:inline-block;border-radius:999px;background:#eef5f9;color:var(--blue);padding:4px 8px;font-size:.66rem;font-weight:700} .muted{color:var(--muted)} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px} .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.modal{position:fixed;inset:0;background:rgba(10,28,40,.55);z-index:100;display:grid;place-items:center;padding:20px} .modalbox{width:min(760px,100%);max-height:90vh;overflow:auto;background:white;border-radius:24px;padding:24px}
+.modalbox.wide-actions{width:min(1080px,calc(100vw - 40px))}
+ .modalhead{display:flex;justify-content:space-between;gap:18px} .checks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px} .check{display:flex;gap:8px;align-items:flex-start;padding:9px;background:#f8fafb;border-radius:10px} .check input{width:auto;margin-top:2px}
+.notice{border-left:4px solid var(--orange);background:#fff7e9;padding:13px 15px;border-radius:0 12px 12px 0;font-size:.8rem;color:#6c5836} .statusline{font-size:.8rem;color:var(--muted)} .success{color:var(--green)} .error{color:var(--red)}
+.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px} .mini{font-size:.75rem;padding:7px 10px} .sectionlist{display:grid;gap:10px}.admin-action-list{display:grid;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid #edf1f2}.admin-action-row{display:grid;grid-template-columns:minmax(160px,1.2fr) .7fr .55fr .55fr;gap:8px;align-items:center;padding:8px 10px;border-radius:11px;background:#f8fafb;font-size:.75rem;color:#566a75}.admin-action-row.finalizada{background:#f1f7f3;color:#53705f}.admin-action-name{font-weight:700;color:#314b5a}.admin-action-status,.admin-health{display:inline-block;padding:4px 7px;border-radius:999px;font-size:.66rem;font-weight:800;white-space:nowrap}.aas-em_andamento{background:#e7f1f8;color:#005ca9}.aas-aguardando{background:#f7eedb;color:#7a6233}.aas-finalizada{background:#e7f3eb;color:#2e8656}.aah-risco{background:#fdebea;color:#a9342c}.aah-atencao{background:#fff4d8;color:#8a6200}.aah-adequada{background:#e6f4eb;color:#2e7d4f}.health-preview{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border-radius:999px;font-size:.7rem;font-weight:800;margin-top:4px}.health-preview:before{content:"⚑"}.hp-risco{background:#fdebea;color:#a9342c}.hp-atencao{background:#fff4d8;color:#8a6200}.hp-adequada{background:#e6f4eb;color:#2e7d4f}.admin-filters{display:grid;grid-template-columns:minmax(190px,1fr) repeat(3,minmax(145px,180px));gap:10px;margin:0 0 14px}.history-list{display:grid;gap:10px}.history-row{display:grid;grid-template-columns:90px 1fr auto;gap:14px;align-items:center;padding:13px 14px;border:1px solid #e1e7e9;border-radius:14px;background:#fff}.history-year{font-family:"Libre Caslon Display";font-size:1.5rem;color:var(--deep)}.readonly-note{padding:12px 14px;border-radius:12px;background:#eef5f8;color:#46606d;font-size:.8rem;margin:10px 0}.readonly-mode [data-add]{display:none!important} .empty{padding:22px;border:1px dashed #cbd6da;border-radius:15px;color:var(--muted);background:rgba(255,255,255,.55)}
+@media(max-width:900px){.admin-action-row{grid-template-columns:1fr}.admin-filters{grid-template-columns:1fr}.history-row{grid-template-columns:1fr}.shell{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:5px}.navbtn{white-space:nowrap;width:auto}.grid2,.grid3{grid-template-columns:1fr}}
+
+.attention-quick-card{margin:20px 0;padding:18px;border:1px solid #dce4e7;border-radius:20px;background:#fbfcfc}.attention-quick-note{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:12px}.attention-quick-note strong{color:#173e59}.attention-quick-note span{color:#71818a;font-size:.76rem}.attention-quick-table{border:1px solid #dde5e8;border-radius:16px;overflow-x:auto;overflow-y:hidden;background:#fff;-webkit-overflow-scrolling:touch}.attention-quick-header,.attention-quick-row{display:grid;grid-template-columns:minmax(260px,1.7fr) minmax(180px,1fr) 155px 170px;gap:10px;align-items:center}.attention-quick-header{padding:9px 12px;background:#f1f5f6;color:#72818a;font-size:.65rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800}.attention-quick-row{padding:9px 12px;border-top:1px solid #edf0f1}.attention-quick-row:first-child{border-top:0}.attention-quick-row input{width:100%;border:1px solid #d6e0e4;background:#fff;color:#283f4d;border-radius:10px;padding:9px 10px;font:inherit}.attention-quick-row input:focus{outline:none;border-color:#005ca9;box-shadow:0 0 0 3px rgba(0,92,169,.08)}.attention-quick-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}.attention-quick-actions button{border:0;background:transparent;color:#466273;font-weight:800;cursor:pointer;padding:6px}.attention-quick-actions button:hover{color:#005ca9}.attention-quick-actions .danger-link:hover{color:#b4493c}.attention-quick-state{font-size:.65rem;color:#2e8656;min-width:32px}.attention-quick-row.is-new{background:#fffdf7}.readonly-mode #addAttentionQuickRow,.readonly-mode [data-q-delete]{display:none!important}.form-advanced{border:1px solid #dfe6e9;border-radius:14px;padding:12px 13px;background:#fafcfc;margin-top:8px}.form-advanced summary{cursor:pointer;font-weight:800;color:#35566a}@media(max-width:900px){.attention-quick-header{display:none}.attention-quick-row{grid-template-columns:1fr}.attention-quick-actions{justify-content:flex-start}.attention-quick-note{align-items:flex-start;flex-direction:column}}
+
+
+/* v25 · Atualização em lote */
+.indicator-quick-table,.portfolio-quick-table{border:1px solid #dce4e7;border-radius:17px;overflow-x:auto;overflow-y:hidden;background:#fff;-webkit-overflow-scrolling:touch}
+.indicator-quick-header,.indicator-quick-row,.portfolio-quick-header,.portfolio-quick-row{display:grid;gap:9px;align-items:center}
+.indicator-quick-header,.portfolio-quick-header{padding:9px 11px;background:#f1f5f6;color:#72818a;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;font-weight:800}
+.indicator-quick-header,.indicator-quick-row{grid-template-columns:minmax(250px,1.45fr) minmax(280px,1.25fr) 110px 120px 120px 140px 135px 190px;min-width:1450px}
+.portfolio-quick-header.program,.portfolio-quick-row.program{grid-template-columns:minmax(250px,1.55fr) 110px 80px 140px 190px}
+.portfolio-quick-header.project,.portfolio-quick-row.project{grid-template-columns:minmax(240px,1.4fr) 155px 150px 80px 190px}
+.indicator-quick-row,.portfolio-quick-row{padding:9px 11px;border-top:1px solid #edf0f1}
+.indicator-quick-row:first-child,.portfolio-quick-row:first-child{border-top:0}
+.indicator-quick-row.is-new,.portfolio-quick-row.is-new{background:#fffdf7}
+.indicator-quick-row input,.indicator-quick-row select,.portfolio-quick-row input,.portfolio-quick-row select{width:100%;padding:9px;border:1px solid #d6e0e4;background:#fff;border-radius:10px;color:#2a4351;font:inherit}
+.quick-state-badge,.portfolio-health{display:inline-flex;padding:6px 8px;border-radius:999px;font-size:.62rem;font-weight:900;white-space:nowrap}
+.quick-state-badge.good,.portfolio-health.good{background:#e6f4eb;color:#2e7d4f}
+.quick-state-badge.attention,.portfolio-health.risk{background:#fdebea;color:#a9342c}
+.quick-state-badge.progress{background:#e8f3f9;color:#1d668f}
+.quick-state-badge.neutral,.portfolio-health.neutral{background:#eef3f5;color:#60747f}
+.portfolio-health.attention{background:#fff4d8;color:#8a6200}
+.quick-row-actions,.portfolio-quick-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.quick-row-actions button,.portfolio-quick-actions button{border:0;background:transparent;color:#466273;font-weight:800;cursor:pointer;padding:5px}
+.quick-save-state,.portfolio-quick-state{font-size:.61rem;color:#2e8656;min-width:30px}
+.portfolio-quick-kpi{font-weight:800;color:#315164;font-size:.78rem}.portfolio-quick-kpi small{display:block;color:#7a8991;font-weight:500;margin-top:2px}
+.indicator-contract-mini{display:inline-flex;margin-top:4px;padding:4px 6px;border-radius:999px;background:#fff2dc;color:#875611;font-size:.56rem;font-weight:900}
+.form-optional{border:1px solid #dfe6e9;border-radius:14px;padding:12px 13px;background:#fafcfc;margin:10px 0}.form-optional summary{cursor:pointer;font-weight:800;color:#35566a}
+.action-editor-table{
+  border:1px solid #dce4e7;
+  border-radius:14px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  background:#fff;
+  margin-top:8px;
+  -webkit-overflow-scrolling:touch
+}
+.action-editor-header,.action-editor-row{
+  display:grid;
+  grid-template-columns:minmax(240px,1.6fr) minmax(135px,.8fr) minmax(140px,.85fr) minmax(145px,.85fr) minmax(145px,.85fr) 44px;
+  gap:8px;
+  align-items:center;
+  min-width:900px
+}
+.action-editor-header{
+  padding:8px 10px;
+  background:#f1f5f6;
+  color:#72818a;
+  font-size:.61rem;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  font-weight:800;
+  position:sticky;
+  top:0;
+  z-index:1
+}
+.action-editor-row{padding:8px 10px;border-top:1px solid #edf0f1}
+.action-editor-row input,.action-editor-row select{
+  width:100%;
+  min-width:0;
+  padding:8px 9px;
+  border-radius:9px;
+  font-size:.78rem
+}
+.action-editor-row input[type="date"]{
+  min-width:145px;
+  cursor:text
+}
+.action-editor-delete{
+  border:0;
+  background:transparent;
+  color:#a94639;
+  font-weight:900;
+  cursor:pointer;
+  font-size:1rem
+}
+.action-editor-toolbar{display:flex;justify-content:flex-end;margin-top:9px}
+.readonly-mode #addIndicatorQuickRow,.readonly-mode #addProgramQuickRow,.readonly-mode #addQualityQuickRow,.readonly-mode #addInnovationQuickRow,.readonly-mode [data-iq-delete],.readonly-mode [data-pq-delete]{display:none!important}
+@media(max-width:1080px){.indicator-quick-header,.portfolio-quick-header{display:none}.indicator-quick-row{grid-template-columns:1fr 1fr 1fr}.indicator-quick-row [data-iq-name]{grid-column:1/-1}.indicator-quick-row .quick-row-actions{grid-column:1/-1;justify-content:flex-start}.portfolio-quick-row.program,.portfolio-quick-row.project{grid-template-columns:1fr 1fr}.portfolio-quick-row [data-pq-name]{grid-column:1/-1}.portfolio-quick-actions{grid-column:1/-1;justify-content:flex-start}.action-editor-header,.action-editor-row{min-width:900px}}
+
+
+/* v26 · Cadastro rápido de Reconhecimentos e Parcerias */
+.award-quick-table,.partner-quick-table{border:1px solid #dce4e7;border-radius:17px;overflow-x:auto;overflow-y:hidden;background:#fff;-webkit-overflow-scrolling:touch}
+.award-quick-header,.award-quick-row,.partner-quick-header,.partner-quick-row{display:grid;gap:9px;align-items:center}
+.award-quick-header{grid-template-columns:220px minmax(260px,1.5fr) minmax(180px,.8fr) 180px}
+.award-quick-row{grid-template-columns:220px minmax(260px,1.5fr) minmax(180px,.8fr) 180px}
+.partner-quick-header,.partner-quick-row{grid-template-columns:minmax(280px,1.6fr) 140px 180px}
+.award-quick-header,.partner-quick-header{padding:9px 11px;background:#f1f5f6;color:#72818a;font-size:.62rem;letter-spacing:.07em;text-transform:uppercase;font-weight:800}
+.award-quick-row,.partner-quick-row{padding:9px 11px;border-top:1px solid #edf0f1}
+.award-quick-row:first-child,.partner-quick-row:first-child{border-top:0}
+.award-quick-row.is-new,.partner-quick-row.is-new{background:#fffdf7}
+.award-quick-row input,.award-quick-row select,.partner-quick-row input{width:100%;padding:9px;border:1px solid #d6e0e4;background:#fff;border-radius:10px;color:#2a4351;font:inherit}
+.quick-feature-toggle{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:800;color:#506a79}
+.quick-feature-toggle input{width:auto}
+.award-quick-actions,.partner-quick-actions{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap}
+.award-quick-actions button,.partner-quick-actions button{border:0;background:transparent;color:#466273;font-weight:800;cursor:pointer;padding:5px}
+.award-quick-actions .danger-link:hover,.partner-quick-actions .danger-link:hover{color:#b4493c}
+.readonly-mode #addAwardQuickRow,.readonly-mode #addPartnerQuickRow,.readonly-mode [data-award-delete],.readonly-mode [data-partner-delete]{display:none!important}
+@media(max-width:900px){.award-quick-header,.partner-quick-header{display:none}.award-quick-row,.partner-quick-row{grid-template-columns:1fr}.award-quick-actions,.partner-quick-actions{justify-content:flex-start}}
+
+
+/* v29 · Nova edição inteligente */
+.new-edition-box{width:min(860px,100%)}
+.new-edition-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.new-edition-mode{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 18px}
+.new-edition-mode-option{display:flex;gap:10px;align-items:flex-start;padding:14px;border:1px solid #dce4e7;border-radius:16px;background:#fafcfc;cursor:pointer}
+.new-edition-mode-option:has(input:checked){border-color:#8db7cf;background:#f2f8fb;box-shadow:0 0 0 3px rgba(0,92,169,.05)}
+.new-edition-mode-option input{width:auto;margin-top:3px}
+.new-edition-mode-option strong,.new-edition-checks strong{display:block;color:#284c62}
+.new-edition-mode-option small,.new-edition-checks small{display:block;color:#74848d;font-size:.7rem;line-height:1.45;margin-top:3px}
+.new-edition-section-title{font-weight:900;color:#294d62;margin:0 0 9px}
+.new-edition-checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.new-edition-checks label{display:flex;gap:9px;align-items:flex-start;padding:12px;border:1px solid #e1e7e9;border-radius:14px;background:#fff}
+.new-edition-checks input{width:auto;margin-top:3px}
+.new-edition-reset-note{display:grid;gap:5px;margin-top:12px;padding:13px 14px;border-radius:14px;background:#fff8e9;border:1px solid #ead7ac;color:#6e5a35;font-size:.72rem;line-height:1.5}
+.new-edition-reset-note strong{color:#684c20}
+.new-edition-progress{display:flex;align-items:center;gap:8px;color:#315f7b;font-weight:800}
+.new-edition-progress:before{content:"";width:12px;height:12px;border:2px solid #a9c5d4;border-top-color:#315f7b;border-radius:50%;animation:newEditionSpin .7s linear infinite}
+@keyframes newEditionSpin{to{transform:rotate(360deg)}}
+@media(max-width:720px){.new-edition-grid,.new-edition-mode,.new-edition-checks{grid-template-columns:1fr}}
+
+
+/* v31 · proteção para todas as grades editáveis */
+.indicator-quick-header,.indicator-quick-row{min-width:1120px}
+.portfolio-quick-header.program,.portfolio-quick-row.program{min-width:850px}
+.portfolio-quick-header.project,.portfolio-quick-row.project{min-width:880px}
+.award-quick-header,.award-quick-row{min-width:860px}
+.partner-quick-header,.partner-quick-row{min-width:650px}
+.attention-quick-header,.attention-quick-row{min-width:820px}
+.indicator-quick-row input,.indicator-quick-row select,
+.portfolio-quick-row input,.portfolio-quick-row select,
+.award-quick-row input,.award-quick-row select,
+.partner-quick-row input,
+.attention-quick-row input{min-width:0}
+
+
+/* v32 · Gestão Mediotec Admin */
+.mediotec-admin-tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 0 12px;margin:14px 0 8px;-webkit-overflow-scrolling:touch}.mediotec-admin-tab{flex:0 0 auto;border:1px solid #d7e1e5;background:#fff;color:#58717f;border-radius:999px;padding:8px 11px;font:800 .68rem "DM Sans",system-ui;cursor:pointer}.mediotec-admin-tab.active{background:#0a5c8c;border-color:#0a5c8c;color:#fff}
+.mediotec-admin-context{display:flex;justify-content:space-between;gap:16px;align-items:end;margin:4px 0 10px;padding:12px 14px;border-radius:15px;background:#f6f9fa;border:1px solid #e1e7e9}.mediotec-admin-context strong{display:block;color:#234a62}.mediotec-admin-context span{display:block;margin-top:3px;color:#72828b;font-size:.71rem}
+.mediotec-admin-table-wrap{border:1px solid #dce4e7;border-radius:17px;overflow-x:auto;overflow-y:hidden;background:#fff;-webkit-overflow-scrolling:touch}.mediotec-admin-grid{display:grid;min-width:max-content}.mediotec-admin-header,.mediotec-admin-row{display:grid;grid-template-columns:var(--mediotec-cols);gap:8px;align-items:center;min-width:max-content}.mediotec-admin-header{padding:9px 10px;background:#f1f5f6;color:#72818a;font-size:.6rem;letter-spacing:.06em;text-transform:uppercase;font-weight:800}.mediotec-admin-row{padding:8px 10px;border-top:1px solid #edf0f1}.mediotec-admin-row.is-new{background:#fffdf7}.mediotec-admin-row input,.mediotec-admin-row select,.mediotec-admin-row textarea{width:100%;min-width:0;padding:8px 9px;border:1px solid #d6e0e4;border-radius:9px;background:#fff;color:#294554;font:inherit;font-size:.75rem}.mediotec-admin-row input[readonly]{background:#f3f6f7;color:#687c86}.mediotec-admin-actions{display:flex;align-items:center;gap:5px;justify-content:flex-end}.mediotec-admin-actions button{border:0;background:transparent;color:#476576;font-weight:800;cursor:pointer;padding:5px}.mediotec-admin-actions .danger-link:hover{color:#b4493c}.mediotec-save-state{font-size:.6rem;color:#2e8656;min-width:30px}.readonly-mode #addMediotecRowBtn,.readonly-mode [data-med-delete]{display:none!important}@media(max-width:760px){.mediotec-admin-context{align-items:flex-start;flex-direction:column}}
+
+
+/* v41 · Qualidade unificada no Admin */
+.quality-admin-tabs{display:flex;gap:7px;margin:16px 0 18px;padding:5px;width:max-content;max-width:100%;border-radius:999px;background:#edf3f6;border:1px solid #dce7eb}
+.quality-admin-tab{border:0;background:transparent;color:#5d7380;border-radius:999px;padding:9px 15px;font-weight:800;font-size:.72rem;cursor:pointer}
+.quality-admin-tab.active{background:#063d65;color:#fff;box-shadow:0 5px 14px rgba(6,61,101,.14)}
+.quality-admin-pane{display:none}.quality-admin-pane.active{display:block}
+
+
+/* v43 */
+.admin-long-text{width:100%;min-height:54px;resize:vertical;padding:9px 10px;border:1px solid #d6e0e4;border-radius:10px;background:#fff;color:#2a4351;font:inherit;line-height:1.4}
+.quick-row-actions .danger-link,.portfolio-quick-actions .danger-link,.award-quick-actions .danger-link,.mediotec-admin-actions .danger-link,.planning-admin-actions .danger-link{color:#9b3e35!important;background:#fff5f4!important;border:1px solid #edcbc7!important;border-radius:9px!important;padding:6px 8px!important}
+.portfolio-quick-header.project.innovation,.portfolio-quick-row.project.innovation{grid-template-columns:minmax(260px,1.4fr) minmax(180px,.8fr) 150px 145px 120px 190px}.innovation-quick-table .portfolio-quick-row{min-width:1120px}
+.field textarea{min-height:110px;line-height:1.5}.modalbox .field textarea{min-height:130px}
+.planning-admin-table{border:1px solid #dce4e7;border-radius:17px;overflow:auto;background:#fff}.planning-admin-header,.planning-admin-row{display:grid;grid-template-columns:220px minmax(320px,1.5fr) minmax(280px,1.2fr) 160px;gap:9px;align-items:start;min-width:1040px}.planning-admin-header{padding:9px 11px;background:#f1f5f6;color:#61737e;font-size:.64rem;letter-spacing:.07em;text-transform:uppercase;font-weight:800}.planning-admin-row{padding:10px 11px;border-top:1px solid #edf0f1}.planning-admin-row.is-new{background:#fffdf7}.planning-admin-row input,.planning-admin-row textarea{width:100%;padding:9px;border:1px solid #d6e0e4;border-radius:10px;background:#fff;color:#2a4351;font:inherit}.planning-admin-row textarea{min-height:68px;resize:vertical;line-height:1.4}.planning-admin-actions{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}.planning-admin-state{font-size:.65rem;color:#2e8656}.readonly-mode #addPlanningRow,.readonly-mode [data-planning-delete]{display:none!important}
+[data-iq-delete],[data-med-delete]{font-weight:900!important}
+
+
+/* v44 · Indicadores: informação visível + ação Excluir sempre localizável */
+.indicator-info-quick{
+  min-height:58px!important;
+  line-height:1.42!important;
+  font-size:.76rem!important;
+  background:#fbfdfe!important;
+}
+.indicator-quick-header>span:last-child{
+  position:sticky;
+  right:0;
+  z-index:4;
+  background:#f1f5f6;
+  padding:7px 6px;
+  box-shadow:-10px 0 15px rgba(31,57,70,.06)
+}
+.indicator-quick-row .quick-row-actions{
+  position:sticky;
+  right:0;
+  z-index:3;
+  align-self:stretch;
+  background:#fff;
+  padding:5px 0 5px 8px;
+  box-shadow:-10px 0 15px rgba(31,57,70,.06)
+}
+.indicator-quick-row.is-new .quick-row-actions{background:#fffdf7}
+.indicator-quick-row [data-iq-delete]{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  min-width:66px;
+  font-weight:900!important
+}
+.readonly-mode .indicator-quick-row [data-iq-delete]{display:none!important}
+
+
+/* v45 · Indicadores em cards responsivos */
+.indicator-quick-table,
+.indicator-quick-header{display:none!important}
+.indicator-admin-list{
+  display:grid;
+  gap:12px;
+  margin-top:14px
+}
+.indicator-admin-card{
+  position:relative;
+  overflow:hidden;
+  border:1px solid #dce5e8;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 8px 22px rgba(20,45,60,.035)
+}
+.indicator-admin-card:before{
+  content:"";
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:4px;
+  background:#8c9aa2
+}
+.indicator-admin-card.state-good:before{background:#2e8656}
+.indicator-admin-card.state-progress:before{background:#2678a9}
+.indicator-admin-card.state-attention:before{background:#b75b48}
+.indicator-admin-card.is-new{background:#fffdf7}
+.indicator-admin-card-head{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:center;
+  padding:12px 14px 10px 17px;
+  border-bottom:1px solid #edf1f2;
+  background:#fbfcfc
+}
+.indicator-admin-card.is-new .indicator-admin-card-head{background:#fffaf0}
+.indicator-admin-card-title{
+  display:flex;
+  gap:7px;
+  align-items:center;
+  flex-wrap:wrap
+}
+.indicator-admin-actions{
+  display:flex;
+  gap:7px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:flex-end
+}
+.indicator-action-btn{
+  border:1px solid #d5e0e5;
+  background:#fff;
+  color:#3f5e6e;
+  border-radius:9px;
+  padding:7px 10px;
+  font:800 .7rem "DM Sans",system-ui;
+  cursor:pointer;
+  transition:.15s ease
+}
+.indicator-action-btn:hover{
+  border-color:#9fb9c8;
+  background:#f5fafc;
+  color:#0b5d8d
+}
+.indicator-action-btn.danger-link{
+  color:#9b3e35!important;
+  background:#fff6f5!important;
+  border-color:#edcbc7!important
+}
+.indicator-action-btn.danger-link:hover{
+  color:#7b2f29!important;
+  background:#fde9e7!important
+}
+.indicator-admin-fields{
+  display:grid;
+  grid-template-columns:minmax(260px,1.55fr) 150px 130px 130px 160px;
+  gap:12px;
+  align-items:start;
+  padding:14px 14px 16px 17px
+}
+.indicator-admin-field{
+  display:grid;
+  gap:6px;
+  min-width:0
+}
+.indicator-admin-field>span{
+  color:#5c717c;
+  font-size:.63rem;
+  font-weight:900;
+  letter-spacing:.06em;
+  text-transform:uppercase
+}
+.indicator-admin-field>span small{
+  font-size:.62rem;
+  font-weight:700;
+  letter-spacing:0;
+  text-transform:none;
+  color:#8a989f
+}
+.indicator-admin-field input,
+.indicator-admin-field select,
+.indicator-admin-field textarea{
+  width:100%;
+  min-width:0;
+  border:1px solid #d6e0e4;
+  border-radius:10px;
+  background:#fff;
+  color:#294554;
+  padding:9px 10px;
+  font:inherit;
+  line-height:1.4
+}
+.indicator-admin-field textarea{
+  resize:vertical;
+  min-height:62px
+}
+.indicator-admin-field input:focus,
+.indicator-admin-field select:focus,
+.indicator-admin-field textarea:focus{
+  outline:none;
+  border-color:#6fa7c5;
+  box-shadow:0 0 0 3px rgba(0,92,169,.08)
+}
+.indicator-admin-name{grid-column:auto}
+.indicator-admin-info{
+  grid-column:1/-1
+}
+.indicator-admin-info textarea{
+  min-height:72px;
+  background:#fbfdfe
+}
+.readonly-mode .indicator-admin-actions [data-iq-delete]{display:none!important}
+
+@media(max-width:1180px){
+  .indicator-admin-fields{
+    grid-template-columns:minmax(250px,1.5fr) 140px 1fr 1fr
+  }
+  .indicator-admin-field[data-role="deadline"]{grid-column:auto}
+}
+@media(max-width:860px){
+  .indicator-admin-card-head{
+    align-items:flex-start;
+    flex-direction:column
+  }
+  .indicator-admin-actions{justify-content:flex-start}
+  .indicator-admin-fields{
+    grid-template-columns:1fr 1fr
+  }
+  .indicator-admin-name,
+  .indicator-admin-info{grid-column:1/-1}
+}
+@media(max-width:560px){
+  .indicator-admin-fields{grid-template-columns:1fr}
+  .indicator-admin-name,
+  .indicator-admin-info{grid-column:1}
+  .indicator-admin-actions{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr
+  }
+  .indicator-admin-actions .quick-save-state{grid-column:1/-1}
+  .indicator-action-btn{width:100%}
+}
+
+
+/* v47 · entrada de resultados com unidade */
+.indicator-admin-field input[data-iq-latest],
+.indicator-admin-field input[data-iq-target]{
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.01em
+}
+.indicator-admin-field input[data-iq-latest]::placeholder,
+.indicator-admin-field input[data-iq-target]::placeholder{
+  color:#92a1a8
+}
+
+
+/* v48 · NPS Mediotec separado por público */
+.mediotec-nps-audience-tabs{
+  display:flex;
+  gap:8px;
+  margin:12px 0 14px;
+  padding:5px;
+  width:max-content;
+  max-width:100%;
+  border:1px solid #d8e3e7;
+  border-radius:16px;
+  background:#f3f7f8
+}
+.mediotec-nps-audience-tabs[hidden]{display:none!important}
+.mediotec-nps-audience-tab{
+  display:flex;
+  gap:7px;
+  align-items:baseline;
+  border:0;
+  border-radius:12px;
+  padding:9px 14px;
+  background:transparent;
+  color:#536a76;
+  cursor:pointer;
+  font-family:"DM Sans",system-ui
+}
+.mediotec-nps-audience-tab span{
+  font-size:.62rem;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  opacity:.72
+}
+.mediotec-nps-audience-tab strong{font-size:.78rem}
+.mediotec-nps-audience-tab.active{
+  background:#063d65;
+  color:#fff;
+  box-shadow:0 6px 16px rgba(6,61,101,.14)
+}
+@media(max-width:620px){
+  .mediotec-nps-audience-tabs{
+    width:100%;
+    display:grid;
+    grid-template-columns:1fr 1fr
+  }
+  .mediotec-nps-audience-tab{justify-content:center}
+}
+
+
+/* v51 · Aprendizados Estratégicos */
+.strategic-learning-admin-hero{overflow:visible}
+.strategic-learning-admin-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
+  margin-top:18px
+}
+.strategic-learning-admin-card{
+  position:relative;
+  padding:17px;
+  border:1px solid #dbe4e7;
+  border-radius:17px;
+  background:linear-gradient(145deg,#fff,#fbfcfc);
+  box-shadow:0 8px 22px rgba(20,45,60,.035)
+}
+.strategic-learning-admin-card:before{
+  content:"“";
+  position:absolute;
+  right:14px;
+  top:-8px;
+  color:#d98b2d;
+  opacity:.12;
+  font-family:"Libre Caslon Display",serif;
+  font-size:4.4rem;
+  line-height:1
+}
+.strategic-learning-admin-card-head{
+  display:flex;
+  gap:9px;
+  align-items:center;
+  margin-bottom:10px
+}
+.strategic-learning-admin-card-head span{
+  display:grid;
+  place-items:center;
+  min-width:31px;
+  height:31px;
+  border-radius:10px;
+  background:#eaf2f5;
+  color:#1d6488;
+  font-size:.68rem;
+  font-weight:900
+}
+.strategic-learning-admin-card-head strong{
+  color:#173e59;
+  font-size:.84rem
+}
+.strategic-learning-admin-card textarea{
+  width:100%;
+  min-height:112px;
+  resize:vertical;
+  border:1px solid #d4e0e5;
+  border-radius:12px;
+  background:#fff;
+  color:#294654;
+  padding:12px 13px;
+  font:500 .8rem/1.55 "DM Sans",system-ui
+}
+.strategic-learning-admin-card textarea:focus{
+  outline:none;
+  border-color:#65a5c7;
+  box-shadow:0 0 0 3px rgba(0,92,169,.08)
+}
+.strategic-learning-admin-hint{
+  margin-top:7px;
+  color:#6f818a;
+  font-size:.66rem;
+  line-height:1.45
+}
+.strategic-learning-admin-footer{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:center;
+  margin-top:14px;
+  padding-top:13px;
+  border-top:1px solid #e5ebed
+}
+.strategic-learning-admin-footer .statusline{margin:0;text-align:right}
+.readonly-mode #saveStrategicLearningsBtn{display:none!important}
+@media(max-width:900px){
+  .strategic-learning-admin-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .strategic-learning-admin-footer{align-items:flex-start;flex-direction:column}
+  .strategic-learning-admin-footer .statusline{text-align:left}
+}
+
+
+/* v52 · Prioridades dos Pontos de Atenção */
+.attention-priority-admin-section{
+  margin-top:18px;
+  padding:17px;
+  border:1px solid #dce5e8;
+  border-radius:18px;
+  background:linear-gradient(145deg,#f7fafb,#fff)
+}
+.attention-priority-admin-toolbar h3,
+.attention-points-admin-section h3{
+  margin:2px 0 3px;
+  color:#173e59;
+  font-family:"Libre Caslon Display",serif;
+  font-size:1.65rem
+}
+.attention-priority-admin-list{
+  display:grid;
+  gap:9px;
+  margin-top:14px
+}
+.attention-priority-admin-row{
+  display:grid;
+  grid-template-columns:44px minmax(0,1fr) 180px;
+  gap:10px;
+  align-items:start;
+  padding:11px;
+  border:1px solid #dce5e8;
+  border-radius:14px;
+  background:#fff
+}
+.attention-priority-admin-row.is-new{background:#fffaf0}
+.attention-priority-admin-index{
+  display:grid;
+  place-items:center;
+  width:38px;
+  height:38px;
+  border-radius:11px;
+  background:#eaf2f5;
+  color:#1b668d;
+  font-size:.66rem;
+  font-weight:900
+}
+.attention-priority-admin-row textarea{
+  width:100%;
+  min-height:72px;
+  resize:vertical;
+  border:1px solid #d4e0e5;
+  border-radius:10px;
+  padding:10px 11px;
+  background:#fff;
+  color:#294654;
+  font:500 .78rem/1.5 "DM Sans",system-ui
+}
+.attention-priority-admin-row textarea:focus{
+  outline:none;
+  border-color:#65a5c7;
+  box-shadow:0 0 0 3px rgba(0,92,169,.08)
+}
+.attention-priority-admin-actions{
+  display:flex;
+  gap:7px;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap
+}
+.attention-priority-admin-state{
+  width:100%;
+  text-align:right;
+  color:#2e8656;
+  font-size:.63rem
+}
+.attention-priority-admin-actions .danger-link{
+  color:#9b3e35!important;
+  background:#fff5f4!important;
+  border:1px solid #edcbc7!important;
+  border-radius:9px!important;
+  padding:7px 10px!important;
+  font-weight:900!important
+}
+.attention-admin-divider{
+  height:1px;
+  margin:26px 0;
+  background:#dce5e8
+}
+.readonly-mode #addAttentionPriorityRow,
+.readonly-mode [data-attention-priority-delete]{display:none!important}
+@media(max-width:760px){
+  .attention-priority-admin-row{
+    grid-template-columns:40px minmax(0,1fr)
+  }
+  .attention-priority-admin-actions{
+    grid-column:2;
+    justify-content:flex-start
+  }
+  .attention-priority-admin-state{
+    width:auto;
+    text-align:left
+  }
+}
+
+
+/* v54 · Projetos de Inovação: Editar / Excluir explícitos */
+.innovation-row-actions{
+  display:grid!important;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  align-items:center;
+  min-width:178px
+}
+.innovation-row-actions [data-pq-state]{
+  grid-column:1/-1;
+  min-height:14px;
+  text-align:right
+}
+.innovation-edit-btn,
+.innovation-delete-btn{
+  width:100%;
+  min-height:34px;
+  border-radius:9px!important;
+  padding:7px 10px!important;
+  font-size:.68rem!important;
+  font-weight:900!important;
+  cursor:pointer
+}
+.innovation-edit-btn{
+  border:1px solid #bcd3df!important;
+  background:#f5fafc!important;
+  color:#125f88!important
+}
+.innovation-edit-btn:hover{
+  background:#e8f4f9!important;
+  border-color:#83b5cf!important
+}
+.innovation-delete-btn{
+  border:1px solid #edcbc7!important;
+  background:#fff5f4!important;
+  color:#963b31!important
+}
+.innovation-delete-btn:hover{
+  background:#fde9e7!important;
+  border-color:#d9a8a2!important
+}
+.readonly-mode .innovation-delete-btn{display:none!important}
+@media(max-width:900px){
+  .innovation-row-actions{
+    min-width:160px
+  }
+}
+
+/* v61 · Editor das diretrizes */
+.dq-admin-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin:20px 0}.dq-admin-controls label{display:block;font-size:.72rem;font-weight:800;margin-bottom:6px;color:#385568}.dq-admin-controls select{width:100%;min-height:44px}.dq-year{background:#edf4f7;border-radius:12px;padding:9px 18px;display:grid;gap:4px;color:#173e59}.dq-year span{font-size:.67rem}.dq-admin-content{border:1px solid #dce5e8;border-radius:16px;background:#fff;overflow:hidden}.dq-admin-heading{padding:18px 20px;background:#f3f7f9;border-bottom:1px solid #dce5e8}.dq-admin-heading h3{margin:5px 0;font-size:1.12rem;color:#173e59}#dqFields{display:grid;gap:0;padding:0 20px}.dq-field{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid #e5ebed}.dq-field:last-child{border-bottom:0}.dq-field label{font-size:.72rem;font-weight:800;color:#536873}.dq-field textarea{box-sizing:border-box;width:100%;resize:vertical;min-height:52px;padding:10px 12px;border:1px solid #cbdbe2;border-radius:9px;font:500 .85rem/1.55 "DM Sans",system-ui,sans-serif;color:#173e59;background:#fff}.dq-field textarea:focus{outline:2px solid #87bedc;outline-offset:1px}.dq-admin-footer{position:sticky;bottom:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;margin-top:8px;border-top:1px solid #dce5e8;z-index:3}.dq-admin-footer .statusline{margin:0}.readonly-mode #dqSave,.readonly-mode #dqRestore{display:none!important}@media(max-width:650px){.dq-admin-controls{grid-template-columns:1fr}.dq-admin-footer{position:static}#dqFields{padding:0 12px}.dq-admin-heading{padding:14px}}
+</style>
+
+<style>
+/* Ajuste visual fino do Admin */
+body{background:#f5f2ec}.top{box-shadow:0 8px 24px rgba(0,45,80,.08)}.shell{gap:18px}.sidebar{border:1px solid #e4e9ea;box-shadow:0 10px 28px rgba(20,45,60,.035)}.hero{border:1px solid #e4e9ea;box-shadow:0 10px 28px rgba(20,45,60,.035)}.card{box-shadow:0 8px 22px rgba(20,45,60,.03)}.navbtn{font-size:.86rem}.panel h2{letter-spacing:-.025em}.btn{transition:transform .15s ease,box-shadow .15s ease}.btn:hover{transform:translateY(-1px)}
+</style>
+</head>
+<body>
+<section class="login" id="loginScreen">
+  <div class="login-card">
+    <div class="brand">Senac · NQI</div><div class="eyebrow" style="margin-top:14px">Área administrativa restrita</div>
+    <h1>Gestão do relatório.</h1>
+    <p class="small">Apenas <strong>pcmsilveira@gmail.com</strong> pode acessar os dados e publicar edições.</p>
+    <div class="field"><label>E-mail</label><input id="email" type="email" autocomplete="username" placeholder="Digite seu e-mail de acesso"></div>
+    <div class="field"><label>Senha</label><input id="password" type="password" placeholder="Sua senha"></div>
+    <div class="row"><button class="btn primary" id="loginBtn">Entrar</button></div>
+    <button class="btn ghost mini" id="forgotBtn" style="margin-top:10px">Esqueci minha senha</button>
+    <p class="small" id="loginMsg" aria-live="polite"></p>
+    <div class="notice" style="margin-top:18px"><strong>Acesso restrito:</strong> use uma conta cadastrada no Firebase Authentication. Todos os usuários autenticados têm acesso ao mesmo conteúdo administrativo. A criação de novos usuários é feita somente pelo console do Firebase.</div>
+  </div>
+</section>
+
+<div class="app hidden" id="app">
+<header class="top"><div class="topin"><div><div class="brand">Admin NQI</div><div class="small" style="color:#bed3df">Formulários · rascunho · publicação · v61 · 02/12/2026 · 09:42</div></div><div class="row"><span id="sessionEmail" class="small" style="color:#d8e6ee"></span><a class="btn ghost mini" href="./" target="_blank" rel="noopener">Acessar Relatório NQI ↗</a><a class="btn ghost mini" href="./mediotec.html" target="_blank" rel="noopener">Gestão Mediotec ↗</a><button class="btn ghost mini" id="logoutBtn">Sair</button></div></div></header>
+<div class="shell">
+  <aside class="sidebar">
+    <button class="navbtn active" data-panel="overview">Visão geral</button>
+    <button class="navbtn" data-panel="learnings">Aprendizados Estratégicos</button>
+    <button class="navbtn" data-panel="indicators">Indicadores</button>
+    <button class="navbtn" data-panel="quality">Qualidade</button>
+    <button class="navbtn" data-panel="guidelines">Diretrizes de Qualidade</button>
+    <button class="navbtn" data-panel="innovation">Projetos de Inovação</button>
+    <button class="navbtn" data-panel="awards">Prêmios e Reconhecimentos</button>
+    <button class="navbtn" data-panel="partners">Parcerias</button>
+    <button class="navbtn" data-panel="attention">Pontos de Atenção</button>
+    <button class="navbtn" data-panel="planning">Planejamento 2027</button>
+    <button class="navbtn" data-panel="mediotec">Gestão Mediotec</button>
+  </aside>
+  <main class="main">
+    <section class="panel active" id="panel-overview">
+      <div class="hero"><div class="eyebrow">Edição em trabalho</div><h2 id="editionTitle">Relatório Executivo Anual</h2><div class="grid3">
+        <div class="field"><label>Ano</label><input id="editionYear" type="number" min="2000" max="2100"></div>
+        <div class="field"><label>Versão</label><input id="editionVersion" type="number" value="1" readonly></div>
+        <div class="field"><label>Status</label><input id="editionStatus" readonly></div>
+      </div>
+      <div class="field"><label>Título</label><input id="editionName"></div>
+      <div class="field"><label>Subtítulo</label><input id="editionSubtitle"></div>
+      <div class="field"><label>Texto de abertura</label><textarea id="editionIntro"></textarea></div>
+      <div class="field"><label>Período / ano para consulta</label><select id="adminYearFilter"></select></div>
+<div class="row"><button class="btn primary" id="saveEditionBtn">Salvar edição</button><button class="btn orange" id="publishBtn">Publicar edição</button><button class="btn orange hidden" id="updateVersionBtn">Atualizar edição do ano</button><button class="btn ghost" id="newEditionBtn">Criar novo ano</button><button class="btn ghost" id="openYearReportBtn">Abrir relatório do ano ↗</button><button class="btn ghost" id="pdfYearBtn">Gerar PDF</button></div>
+      <p class="statusline" id="editionMsg"></p></div>
+      <div class="card"><h3>Como funciona</h3><p class="small">Existe <strong>uma única edição por ano</strong>. Ao criar o próximo ciclo, você pode começar vazio ou reaproveitar a estrutura de uma edição anterior. Estrutura reaproveitada nunca leva resultados, prazos, status executivos, prêmios, prioridades ou pontos de atenção antigos para o novo ano.</p></div>
+<div class="card"><div class="toolbar"><div><div class="eyebrow">Histórico</div><h3>Edições anuais</h3></div></div><div id="historyList" class="history-list"></div></div>
+    </section>
+
+    <section class="panel" id="panel-learnings">
+      <div class="hero strategic-learning-admin-hero">
+        <div class="toolbar">
+          <div>
+            <div class="eyebrow">Narrativa executiva</div>
+            <h2>Aprendizados Estratégicos</h2>
+            <div class="small">Cadastre uma frase de fechamento para cada seção. O relatório exibe apenas as frases preenchidas, em formato de citação.</div>
+          </div>
+          <button class="btn primary" id="saveStrategicLearningsBtn" type="button">Salvar aprendizados</button>
+        </div>
+
+        <div class="strategic-learning-admin-grid">
+          <article class="strategic-learning-admin-card">
+            <div class="strategic-learning-admin-card-head"><span>01</span><strong>Resultados</strong></div>
+            <textarea id="learningResultsInput" maxlength="420" placeholder="Ex.: O avanço dos indicadores confirma que..."></textarea>
+            <div class="strategic-learning-admin-hint">Síntese do que os resultados ensinaram à gestão.</div>
+          </article>
+
+          <article class="strategic-learning-admin-card">
+            <div class="strategic-learning-admin-card-head"><span>02</span><strong>Qualidade</strong></div>
+            <textarea id="learningQualityInput" maxlength="420" placeholder="Ex.: A consolidação dos programas mostrou que..."></textarea>
+            <div class="strategic-learning-admin-hint">Aprendizado derivado de programas e projetos de qualidade.</div>
+          </article>
+
+          <article class="strategic-learning-admin-card">
+            <div class="strategic-learning-admin-card-head"><span>03</span><strong>Inovação</strong></div>
+            <textarea id="learningInnovationInput" maxlength="420" placeholder="Ex.: Os projetos demonstraram que inovar exige..."></textarea>
+            <div class="strategic-learning-admin-hint">Mensagem que sintetiza o que foi aprendido ao inovar.</div>
+          </article>
+
+          <article class="strategic-learning-admin-card">
+            <div class="strategic-learning-admin-card-head"><span>04</span><strong>Impacto</strong></div>
+            <textarea id="learningImpactInput" maxlength="420" placeholder="Ex.: O reconhecimento externo reforçou que..."></textarea>
+            <div class="strategic-learning-admin-hint">Leitura estratégica dos reconhecimentos e parcerias.</div>
+          </article>
+
+          <article class="strategic-learning-admin-card">
+            <div class="strategic-learning-admin-card-head"><span>05</span><strong>Prioridades</strong></div>
+            <textarea id="learningPrioritiesInput" maxlength="420" placeholder="Ex.: Os pontos de atenção indicam que o próximo avanço depende de..."></textarea>
+            <div class="strategic-learning-admin-hint">Aprendizado que conecta riscos, atenção e decisões.</div>
+          </article>
+
+          <article class="strategic-learning-admin-card">
+            <div class="strategic-learning-admin-card-head"><span>06</span><strong>Planejamento 2027</strong></div>
+            <textarea id="learningPlanningInput" maxlength="420" placeholder="Ex.: O próximo ciclo precisa transformar estes desafios em..."></textarea>
+            <div class="strategic-learning-admin-hint">Síntese que fecha o relatório e aponta para o próximo ciclo.</div>
+          </article>
+        </div>
+        <div class="strategic-learning-admin-footer">
+          <span class="small">Recomendação: uma frase curta, específica e baseada no que a seção demonstra.</span>
+          <p class="statusline" id="strategicLearningsMsg"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-indicators"><div class="hero">
+<div class="toolbar"><div><div class="eyebrow">01</div><h2>Indicadores</h2><div class="small">Atualização em lote: edite realizado, meta e data diretamente na lista. Use “Detalhes” para unidade, direção, Contrato de Gestão e observações.</div></div><button class="btn primary" id="addIndicatorQuickRow" type="button">+ Adicionar indicador</button></div>
+<div class="admin-filters">
+<input type="search" placeholder="Buscar indicador…" data-section-search="indicators" aria-label="Buscar em Indicadores">
+<select data-indicator-type-filter><option value="all">Todos os tipos</option><option value="PLP">PLP</option><option value="DN">DN</option><option value="OKR">OKR</option><option value="GERENCIAL">Gerencial</option></select>
+<select data-indicator-contract-filter><option value="all">Contrato: Todos</option><option value="yes">Contrato: Sim</option><option value="no">Contrato: Não</option></select>
+<select data-indicator-status-filter><option value="all">Situação: Todos</option><option value="good">Meta atendida</option><option value="progress">Em andamento</option><option value="attention">Atenção</option><option value="neutral">Sem comparação</option></select>
+<select data-section-sort="indicators"><option value="original">Prioridade executiva</option><option value="az">A–Z</option><option value="za">Z–A</option></select>
+</div>
+<div class="indicator-admin-list" id="indicatorsList"></div>
+</div></section>
+    <section class="panel" id="panel-quality">
+  <div class="hero">
+    <div class="toolbar"><div><div class="eyebrow">Qualidade</div><h2>Programas e Projetos de Qualidade</h2><div class="small">Uma única área de gestão, mantendo os dois tipos separados para facilitar o cadastro e a leitura.</div></div></div>
+    <div class="quality-admin-tabs" role="tablist" aria-label="Tipos da área de qualidade">
+      <button type="button" class="quality-admin-tab active" data-quality-admin-tab="programs">Programas</button>
+      <button type="button" class="quality-admin-tab" data-quality-admin-tab="projects">Projetos</button>
+    </div>
+    <div class="quality-admin-pane active" data-quality-admin-pane="programs"><div class="toolbar"><div><div class="eyebrow">Programa</div><h2>Programas de Qualidade</h2><div class="small">Frentes contínuas da agenda de qualidade. Execução e situação são calculadas automaticamente pelas ações.</div></div><button class="btn primary" id="addProgramQuickRow" type="button">+ Adicionar programa de qualidade</button></div>
+<div class="admin-filters"><input type="search" placeholder="Buscar programa…" data-section-search="programs"><select data-section-sort="programs"><option value="original">Prioridade de execução</option><option value="az">A–Z</option><option value="za">Z–A</option></select></div>
+<div class="portfolio-quick-table"><div class="portfolio-quick-header program"><span>Programa</span><span>Execução</span><span>Ações</span><span>Situação</span><span></span></div><div id="programsList"></div></div></div>
+    <div class="quality-admin-pane" data-quality-admin-pane="projects"><div class="toolbar"><div><div class="eyebrow">Projeto</div><h2>Projetos de Qualidade</h2><div class="small">Iniciativas com escopo definido. Nome, status, prazo e principais entregas ficam acessíveis na mesma área.</div></div><button class="btn primary" id="addQualityQuickRow" type="button">+ Adicionar projeto</button></div>
+<div class="admin-filters"><input type="search" placeholder="Buscar projeto…" data-section-search="quality"><select data-section-sort="quality"><option value="original">Prioridade de execução</option><option value="az">A–Z</option><option value="za">Z–A</option></select></div>
+<div class="portfolio-quick-table"><div class="portfolio-quick-header project"><span>Projeto</span><span>Status</span><span>Fim</span><span>Principais entregas</span><span></span></div><div id="qualityList"></div></div></div>
+  </div>
+</section>
+<section class="panel" id="panel-innovation"><div class="hero">
+<div class="toolbar"><div><div class="eyebrow">04</div><h2>Projetos de Inovação</h2><div class="small">Nome, categoria, status e fim podem ser atualizados diretamente na lista.</div></div><button class="btn primary" id="addInnovationQuickRow" type="button">+ Adicionar projeto</button></div>
+<div class="admin-filters"><input type="search" placeholder="Buscar projeto…" data-section-search="innovation"><select data-section-sort="innovation"><option value="original">Prioridade de execução</option><option value="az">A–Z</option><option value="za">Z–A</option></select></div>
+<div class="portfolio-quick-table innovation-quick-table"><div class="portfolio-quick-header project innovation"><span>Projeto</span><span>Categoria</span><span>Status</span><span>Fim</span><span>Principais entregas</span><span></span></div><div id="innovationList"></div></div>
+</div></section>
+    <section class="panel" id="panel-awards"><div class="hero">
+<div class="toolbar"><div><div class="eyebrow">05</div><h2>Prêmios e Reconhecimentos</h2><div class="small">Cadastro rápido por categoria, nome e resultado. Observações ficam em “Detalhes”.</div></div><button class="btn primary" id="addAwardQuickRow" type="button">+ Adicionar registro</button></div>
+<div class="admin-filters"><input type="search" placeholder="Buscar reconhecimento…" data-section-search="awards"><select data-section-sort="awards"><option value="original">Categoria / cadastro</option><option value="az">A–Z</option><option value="za">Z–A</option></select></div>
+<div class="award-quick-table"><div class="award-quick-header"><span>Categoria</span><span>Nome</span><span>Resultado / colocação</span><span></span></div><div id="awardsList"></div></div>
+</div></section>
+    <section class="panel" id="panel-partners"><div class="hero">
+<div class="toolbar"><div><div class="eyebrow">06</div><h2>Parcerias</h2><div class="small">Cadastre o parceiro e marque como destaque quando ele merecer evidência especial no relatório.</div></div><button class="btn primary" id="addPartnerQuickRow" type="button">+ Adicionar parceria</button></div>
+<div class="admin-filters"><input type="search" placeholder="Buscar parceiro…" data-section-search="partners"><select data-section-sort="partners"><option value="original">Destaques primeiro</option><option value="az">A–Z</option><option value="za">Z–A</option></select></div>
+<div class="partner-quick-table"><div class="partner-quick-header"><span>Parceiro</span><span>Destaque</span><span></span></div><div id="partnersList"></div></div>
+</div></section>
+    <section class="panel" id="panel-attention">
+      <div class="hero">
+        <div class="toolbar">
+          <div>
+            <div class="eyebrow">Prioridades e acompanhamento</div>
+            <h2>Prioridades e Pontos de Atenção</h2>
+            <div class="small">As prioridades funcionam como premissas estratégicas que orientam a leitura e a condução dos pontos de atenção.</div>
+          </div>
+        </div>
+
+        <section class="attention-priority-admin-section">
+          <div class="toolbar attention-priority-admin-toolbar">
+            <div>
+              <div class="eyebrow">Premissas orientadoras</div>
+              <h3>Prioridades</h3>
+              <div class="small">Cadastre frases curtas que devem guiar a análise dos pontos de atenção no relatório.</div>
+            </div>
+            <button class="btn primary" id="addAttentionPriorityRow" type="button">+ Adicionar prioridade</button>
+          </div>
+          <div id="attentionPriorityRows" class="attention-priority-admin-list"></div>
+        </section>
+
+        <div class="attention-admin-divider"></div>
+
+        <section class="attention-points-admin-section">
+          <div class="toolbar">
+            <div>
+              <div class="eyebrow">Acompanhamento</div>
+              <h3>Pontos de Atenção</h3>
+              <div class="small">Cadastre os temas por categoria e prazo. As prioridades acima orientam a interpretação desses pontos.</div>
+            </div>
+            <button class="btn primary" id="addAttentionQuickRow" type="button">+ Adicionar ponto</button>
+          </div>
+          <div class="attention-quick-card">
+            <div class="attention-quick-note"><strong>Lista dinâmica</strong><span>Edite diretamente na linha. As alterações são salvas ao sair do campo ou pressionar Enter.</span></div>
+            <div class="attention-quick-table">
+              <div class="attention-quick-header"><span>Ponto de atenção</span><span>Categoria</span><span>Prazo</span><span>Ações</span></div>
+              <div id="attentionQuickRows"></div>
+            </div>
+            <div class="small" style="margin-top:10px">Categorias existentes aparecem como sugestões; você também pode digitar uma nova categoria.</div>
+          </div>
+          <div id="attentionList" class="hidden"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-planning">
+      <div class="hero">
+        <div class="toolbar"><div><div class="eyebrow">Planejamento 2027</div><h2>Desafios por categoria</h2><div class="small">Cadastre os desafios que devem orientar o próximo ciclo. Textos longos podem ser lidos integralmente na própria lista.</div></div><button class="btn primary" id="addPlanningRow" type="button">+ Adicionar desafio</button></div>
+        <div class="planning-admin-table"><div class="planning-admin-header"><span>Categoria</span><span>Desafio</span><span>Contexto / observação</span><span></span></div><div id="planningList"></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-guidelines">
+      <div class="hero dq-admin">
+        <div class="toolbar"><div><div class="eyebrow">Documentos orientadores</div><h2>Diretrizes de Qualidade</h2><div class="small">Diretriz Mediotec · Edite os textos por seção, preservando o desenho, tabelas, formatação e links do documento original.</div></div><a class="btn ghost" id="dqPreview" href="./diretriz-mediotec.html" target="_blank" rel="noopener">Consultar diretriz ↗</a></div>
+        <div class="dq-admin-controls"><div><label for="dqSection">Capítulo / seção</label><select id="dqSection"></select></div><div class="dq-year"><span>Edição</span><strong id="dqYear">—</strong></div></div>
+        <div class="dq-admin-content"><div class="dq-admin-heading"><div><div class="eyebrow" id="dqGroupChapter"></div><h3 id="dqGroupTitle">Selecione uma seção</h3><p class="small">Os trechos seguem a ordem original. Altere somente o que precisa ser atualizado; a formatação e os destinos dos links permanecem preservados.</p></div></div><div id="dqFields"></div></div>
+        <div class="dq-admin-footer"><p id="dqStatus" class="statusline" role="status" aria-live="polite"></p><div><button class="btn ghost" id="dqRestore" type="button">Restaurar textos originais</button> <button class="btn primary" id="dqSave" type="button">Salvar seção</button></div></div>
+      </div>
+    </section>
+    <section class="panel" id="panel-mediotec">
+      <div class="hero">
+        <div class="toolbar"><div><div class="eyebrow">08</div><h2>Gestão Mediotec</h2><div class="small">Cadastre os dados do Ensino Médio em 12 blocos equivalentes às abas da planilha. O ano é preenchido automaticamente pela edição atual.</div></div><button class="btn primary" id="addMediotecRowBtn" type="button">+ Adicionar registro</button></div>
+        <div class="mediotec-admin-tabs" id="mediotecAdminTabs"></div>
+        <div class="mediotec-admin-context"><div><strong id="mediotecAdminTitle">Clubes</strong><span id="mediotecAdminDescription">Acompanhamento de engajamento e satisfação dos clubes.</span></div><div class="small">Edição <strong id="mediotecAdminYear">—</strong></div></div>
+        <div class="mediotec-nps-audience-tabs" id="mediotecNpsAudienceTabs" hidden></div>
+        <div class="mediotec-admin-table-wrap"><div class="mediotec-admin-table" id="mediotecAdminTable"></div></div>
+        <p class="small" style="margin-top:10px">Campos percentuais derivados de totais são calculados automaticamente para reduzir trabalho e inconsistências.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+</div>
+
+<div class="modal hidden" id="newEditionModal">
+  <div class="modalbox new-edition-box">
+    <div class="modalhead">
+      <div>
+        <div class="eyebrow">Novo ciclo anual</div>
+        <h3>Criar nova edição</h3>
+      </div>
+      <button class="btn ghost mini" id="closeNewEditionModal" type="button">Fechar</button>
+    </div>
+
+    <div class="new-edition-grid">
+      <div class="field">
+        <label>Ano da nova edição</label>
+        <input id="newEditionYear" type="number" min="2000" max="2100">
+      </div>
+      <div class="field">
+        <label>Edição de referência</label>
+        <select id="newEditionSourceYear"></select>
+      </div>
+    </div>
+
+    <div class="new-edition-mode">
+      <label class="new-edition-mode-option">
+        <input type="radio" name="newEditionMode" value="clone" checked>
+        <span><strong>Usar estrutura da edição anterior</strong><small>Reaproveita cadastros permanentes e limpa os dados do período.</small></span>
+      </label>
+      <label class="new-edition-mode-option">
+        <input type="radio" name="newEditionMode" value="blank">
+        <span><strong>Começar vazia</strong><small>Cria apenas o cabeçalho da nova edição.</small></span>
+      </label>
+    </div>
+
+    <div id="newEditionCloneOptions">
+      <div class="new-edition-section-title">O que reaproveitar</div>
+      <div class="new-edition-checks">
+        <label><input id="cloneIndicators" type="checkbox" checked><span><strong>Indicadores</strong><small>Nome, tipo, unidade, direção e vínculo com Contrato de Gestão.</small></span></label>
+        <label><input id="clonePrograms" type="checkbox" checked><span><strong>Programas + ações</strong><small>Ações entram como aguardando, adequadas e sem datas.</small></span></label>
+        <label><input id="cloneQuality" type="checkbox" checked><span><strong>Projetos de Qualidade + ações</strong><small>Projetos entram como planejados; ações são zeradas.</small></span></label>
+        <label><input id="cloneInnovation" type="checkbox" checked><span><strong>Projetos de Inovação + ações</strong><small>Projetos entram como planejados; ações são zeradas.</small></span></label>
+        <label><input id="clonePartners" type="checkbox" checked><span><strong>Parceiros</strong><small>Nomes são reaproveitados; destaques precisam ser definidos novamente.</small></span></label>
+      </div>
+
+      <div class="new-edition-reset-note">
+        <strong>O que será zerado automaticamente</strong>
+        <span>Realizado, meta e data dos indicadores; status e datas de projetos; status, situação e datas das ações; destaque de parceiros.</span>
+        <span><strong>Não serão copiados:</strong> prêmios e reconhecimentos, prioridades da seção 5, pontos de atenção, aprendizados estratégicos, dados de Gestão Mediotec e histórico de publicação.</span>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:18px">
+      <button class="btn primary" id="confirmNewEditionBtn" type="button">Criar nova edição</button>
+      <button class="btn ghost" id="cancelNewEditionBtn" type="button">Cancelar</button>
+    </div>
+    <p class="statusline" id="newEditionMsg"></p>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal"><div class="modalbox"><div class="modalhead"><div><div class="eyebrow" id="modalEyebrow">Editar</div><h3 id="modalTitle">Registro</h3></div><button class="btn ghost mini" id="closeModal">Fechar</button></div><div id="modalBody"></div><div class="row" style="margin-top:18px"><button class="btn primary" id="saveModal">Salvar</button><button class="btn danger hidden" id="deleteModal">Excluir</button></div><p class="statusline" id="modalMsg"></p></div></div>
+
+<script src="./diretrizes-conteudo.js"></script>
+<script>
+let db,auth;
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyC1Dkhtl3PYlbhzWwaGzxayfVLAPj9cRns",
+  authDomain:"relatorionqi.firebaseapp.com",
+  projectId:"relatorionqi",
+  storageBucket:"relatorionqi.firebasestorage.app",
+  messagingSenderId:"741829970405",
+  appId:"1:741829970405:web:a1c514bdea447446b5c70c"
+};
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+const dt=v=>v?new Intl.DateTimeFormat("pt-BR",{dateStyle:"medium"}).format(new Date(v+"T12:00:00")):"—";
+let session=null, edition=null, editions=[], data={indicators:[],programs:[],actions:[],quality:[],innovation:[],qualityActions:[],innovationActions:[],awards:[],partners:[],attentionPriorities:[],attention:[],planning:[],mediotec:[],programLinks:[],qualityLinks:[],innovationLinks:[]};
+let modalState={type:null,id:null};
+
+function msg(el,text,kind=""){el.textContent=text;el.className="statusline "+kind}
+function empty(t){return `<div class="empty">${esc(t)}</div>`}
+function statusLabel(s){return ({planejado:"Planejado",em_andamento:"Em andamento",concluido:"Concluído",pausado:"Pausado",cancelado:"Cancelado"}[s]||s||"—")}
+function healthStatusLabel(s){return ({risco:"Em risco",atencao:"Em atenção",adequada:"Adequada"}[s]||"Adequada")}
+function editionStatusLabel(s){return ({draft:"Rascunho",published:"Publicada",archived:"Arquivada"}[s]||s||"—")}
+function indicatorTypeLabel(s){return ({PLP:"PLP",DN:"DN",OKR:"OKR",GERENCIAL:"Gerencial"}[s]||s||"—")}
+const adminActionRank={em_andamento:1,aguardando:2,finalizada:3};
+const adminProjectRank={concluido:1,em_andamento:2,planejado:3,pausado:4,cancelado:5};
+const dateRank=v=>v?Date.parse(v+"T12:00:00"):Number.MAX_SAFE_INTEGER;
+const sortAdminActions=rows=>[...rows].sort((a,b)=>(adminActionRank[a.status]||9)-(adminActionRank[b.status]||9)||dateRank(a.end_date)-dateRank(b.end_date)||(a.sort_order||0)-(b.sort_order||0));
+const programAdminRank=p=>{const rows=data.actions.filter(a=>a.program_id===p.id);if(rows.some(a=>a.status==="em_andamento"))return 1;if(rows.some(a=>a.status==="aguardando"))return 2;if(rows.length&&rows.every(a=>a.status==="finalizada"))return 3;return 2};
+const programEndRank=p=>{const dates=data.actions.filter(a=>a.program_id===p.id&&a.end_date).map(a=>dateRank(a.end_date));return dates.length?Math.max(...dates):Number.MAX_SAFE_INTEGER};
+function actionHealthLabel(s){return ({risco:"Em risco",atencao:"Em atenção",adequada:"Adequada"}[s]||"Adequada")}
+function renderAdminActions(rows){return rows.length?`<div class="admin-action-list">${sortAdminActions(rows).map(a=>`<div class="admin-action-row ${a.status||"aguardando"}"><span class="admin-action-name">${esc(a.action)}</span><span>${dt(a.end_date)}</span><span class="admin-action-status aas-${a.status||"aguardando"}">${a.status==="em_andamento"?"Em andamento":a.status==="finalizada"?"Finalizada":"Aguardando"}</span><span class="admin-health aah-${a.health_status||"adequada"}">⚑ ${actionHealthLabel(a.health_status)}</span></div>`).join("")}</div>`:""}
+function indicatorMetricInputValue(value,unit){
+  if(value==null||value==="")return "";
+  const n=Number(value);
+  const numberText=Number.isFinite(n)?String(n).replace(".",","):String(value);
+  const suffix=String(unit||"").trim();
+  return suffix?`${numberText}${suffix==="%"?"%":` ${suffix}`}`:numberText;
+}
+function parseIndicatorMetricInput(raw){
+  const text=String(raw??"").trim();
+  if(!text)return {value:null,unit:null};
+  const match=text.match(/^([+-]?(?:\d{1,3}(?:\.\d{3})*|\d+)(?:[.,]\d+)?)\s*(.*)$/);
+  if(!match)throw new Error(`Valor inválido: “${text}”. Use um número, por exemplo 84, 61,7% ou 3%.`);
+  let numeric=match[1];
+  if(numeric.includes(",")&&numeric.includes(".")){
+    numeric=numeric.replace(/\./g,"").replace(",",".");
+  }else if(numeric.includes(",")){
+    numeric=numeric.replace(",",".");
+  }
+  const value=Number(numeric);
+  if(!Number.isFinite(value))throw new Error(`Valor inválido: “${text}”.`);
+  const unit=String(match[2]||"").trim()||null;
+  if(unit&&unit.length>24)throw new Error("A unidade informada é muito longa.");
+  return {value,unit};
+}
+function resolveIndicatorMetricInputs(latestRaw,targetRaw,currentUnit=null,explicitUnit=null){
+  const latest=parseIndicatorMetricInput(latestRaw);
+  const target=parseIndicatorMetricInput(targetRaw);
+  const typedUnits=[latest.unit,target.unit].filter(Boolean);
+  const distinct=[...new Set(typedUnits)];
+  if(distinct.length>1)throw new Error(`Realizado e Meta usam unidades diferentes (${distinct.join(" e ")}).`);
+  const suffixUnit=distinct[0]||null;
+  const manualUnit=String(explicitUnit||"").trim()||null;
+  if(suffixUnit&&manualUnit&&suffixUnit!==manualUnit){
+    throw new Error(`A unidade digitada no valor (${suffixUnit}) é diferente do campo Unidade (${manualUnit}).`);
+  }
+  return {
+    latest_value:latest.value,
+    target_value:target.value,
+    unit:suffixUnit||manualUnit||currentUnit||null
+  };
+}
+function indicatorQuickState(x){
+  if(x.latest_value==null||x.latest_value===""||x.target_value==null||x.target_value==="")return {cls:"neutral",label:"Sem comparação",rank:4};
+  const a=Number(x.latest_value),b=Number(x.target_value);if(Number.isNaN(a)||Number.isNaN(b))return {cls:"neutral",label:"Sem comparação",rank:4};
+  const ok=x.target_direction==="lte"?a<=b:x.target_direction==="exact"?a===b:a>=b;if(ok)return {cls:"good",label:"Meta atendida",rank:1};
+  if(x.deadline){const d=new Date(x.deadline+"T23:59:59");if(!Number.isNaN(d.getTime())&&new Date()<=d)return {cls:"progress",label:"Em andamento",rank:2}}
+  return {cls:"attention",label:"Atenção",rank:3};
+}
+function indicatorQuickSort(a,b){const sa=indicatorQuickState(a),sb=indicatorQuickState(b);return sa.rank-sb.rank||({PLP:1,DN:2,OKR:3,GERENCIAL:4}[a.segment]||99)-({PLP:1,DN:2,OKR:3,GERENCIAL:4}[b.segment]||99)||String(a.name||"").localeCompare(String(b.name||""),"pt-BR")}
+function adminActionStats(rows){const total=rows.length,finalized=rows.filter(a=>a.status==="finalizada").length,risk=rows.filter(a=>a.status!=="finalizada"&&a.health_status==="risco").length,attention=rows.filter(a=>a.status!=="finalizada"&&a.health_status==="atencao").length;const today=new Date();today.setHours(0,0,0,0);const overdue=rows.filter(a=>a.status!=="finalizada"&&a.end_date&&new Date(a.end_date+"T12:00:00")<today).length;return{total,finalized,risk,attention,overdue,rate:total?Math.round(finalized/total*100):0}}
+function adminPortfolioHealth(rows,completed=false){const s=adminActionStats(rows);if(completed)return{cls:"good",label:"Concluído",rank:1};if(s.risk||s.overdue)return{cls:"risk",label:s.risk?"Em risco":"Prazo vencido",rank:4};if(s.attention)return{cls:"attention",label:"Em atenção",rank:3};return{cls:"good",label:"Em andamento",rank:2}}
+function programQuickSort(a,b){const ha=adminPortfolioHealth(data.actions.filter(x=>x.program_id===a.id)),hb=adminPortfolioHealth(data.actions.filter(x=>x.program_id===b.id));return ha.rank-hb.rank||(a.sort_order||0)-(b.sort_order||0)||String(a.name||"").localeCompare(String(b.name||""),"pt-BR")}
+function projectQuickSort(type,a,b){const rowsA=(type==="quality"?data.qualityActions:data.innovationActions).filter(x=>x.project_id===a.id),rowsB=(type==="quality"?data.qualityActions:data.innovationActions).filter(x=>x.project_id===b.id);const ha=adminPortfolioHealth(rowsA,a.status==="concluido"),hb=adminPortfolioHealth(rowsB,b.status==="concluido");return ha.rank-hb.rank||(adminProjectRank[a.status]||9)-(adminProjectRank[b.status]||9)||dateRank(a.end_date)-dateRank(b.end_date)||(a.sort_order||0)-(b.sort_order||0)}
+function actionEditorRowHtml(a={},project=false){
+  const id=a.id||`new_${Date.now()}_${Math.random().toString(16).slice(2)}`,prefix=project?"p":"",dataAttr=project?`data-project-action-id="${id}"`:`data-action-id="${id}"`,removeAttr=project?`data-remove-project-action="${id}"`:`data-remove-action="${id}"`,placeholder=project?"Principal entrega":"Ação";
+  return `<div class="action-editor-row" ${dataAttr}><input id="sub_${prefix}action_${id}" value="${esc(a.action||"")}" placeholder="${placeholder}"><select id="sub_${prefix}status_${id}"><option value="aguardando" ${(a.status||"aguardando")==="aguardando"?"selected":""}>Aguardando</option><option value="em_andamento" ${a.status==="em_andamento"?"selected":""}>Em andamento</option><option value="finalizada" ${a.status==="finalizada"?"selected":""}>Finalizada</option></select><select id="sub_${prefix}health_${id}"><option value="adequada" ${(a.health_status||"adequada")==="adequada"?"selected":""}>🟢 Adequada</option><option value="atencao" ${a.health_status==="atencao"?"selected":""}>🟡 Em atenção</option><option value="risco" ${a.health_status==="risco"?"selected":""}>🔴 Em risco</option></select><input id="sub_${prefix}start_${id}" type="date" autocomplete="off" value="${esc(a.start_date||"")}"><input id="sub_${prefix}end_${id}" type="date" autocomplete="off" value="${esc(a.end_date||"")}"><button type="button" class="action-editor-delete ${project?"remove-project-action":"remove-action"}" ${removeAttr}>×</button></div>`;
+}
+function extractAttentionCategory(row){const raw=String(row?.notes||"");const m=raw.match(/^\[\[CAT\]\](.*?)\[\[\/CAT\]\]\s*/s);return (row?.category|| (m?m[1].trim():""))||"Sem categoria"}
+function extractAttentionNotes(row){return String(row?.notes||"").replace(/^\[\[CAT\]\].*?\[\[\/CAT\]\]\s*/s,"").trim()}
+function packAttentionNotes(category,notes){const cat=String(category||"").trim(); const txt=String(notes||"").trim(); return cat?`[[CAT]]${cat}[[/CAT]]${txt?`\n${txt}`:""}`:txt}
+function attentionDeadlineRankAdmin(row){
+  if(attentionStatusAdmin(row)==="resolvido")return Number.MAX_SAFE_INTEGER;
+  if(!row.deadline)return Number.MAX_SAFE_INTEGER-1;
+  const d=new Date(row.deadline+"T12:00:00");
+  return Number.isNaN(d.getTime())?Number.MAX_SAFE_INTEGER-1:d.getTime();
+}
+function attentionCategoryKeyAdmin(value){
+  return String(value||"")
+    .trim()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/\s+/g," ")
+    .toLowerCase();
+}
+function attentionCategories(){
+  const map=new Map();
+  (data.attention||[]).map(extractAttentionCategory).filter(x=>x&&x!=="Sem categoria").forEach(label=>{
+    const key=attentionCategoryKeyAdmin(label);
+    if(!map.has(key))map.set(key,label.trim());
+  });
+  return [...map.values()].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+}
+function attentionCategoryOptions(value=""){const list=attentionCategories();if(value&&!list.includes(value))list.unshift(value);return list.map(c=>`<option value="${esc(c)}"></option>`).join("")}
+function attentionStatusAdmin(row){return row?.attention_status||"aberto"}
+function attentionImpactAdmin(row){return row?.impact||"medio"}
+function attentionStatusLabelAdmin(s){return ({aberto:"Aberto",em_tratamento:"Em tratamento",resolvido:"Resolvido"}[s]||"Aberto")}
+function attentionImpactLabelAdmin(s){return ({baixo:"Baixo",medio:"Médio",alto:"Alto",critico:"Crítico"}[s]||"Médio")}
+function attentionPriorityAdmin(row){
+  if(attentionStatusAdmin(row)==="resolvido")return {rank:4,code:"RES",label:"Resolvido"};
+  const impact=attentionImpactAdmin(row);
+  const d=row.deadline?new Date(row.deadline+"T12:00:00"):null;
+  const today=new Date();today.setHours(0,0,0,0);
+  const days=d?Math.ceil((d-today)/86400000):null;
+  const overdue=days!==null&&days<0;
+  const soon=days!==null&&days<=30;
+  const decision=row.requires_decision===true;
+  if(impact==="critico"||(impact==="alto"&&overdue)||(decision&&(impact==="alto"||impact==="critico")))return {rank:1,code:"P1",label:"Prioridade 1"};
+  if(impact==="alto"||(impact==="medio"&&overdue)||soon||decision)return {rank:2,code:"P2",label:"Prioridade 2"};
+  return {rank:3,code:"P3",label:"Acompanhamento"};
+}
+
+
+
+function authMessage(error){
+  const code=String(error?.code||"");
+  if(["auth/invalid-credential","auth/wrong-password","auth/user-not-found"].includes(code))return "E-mail ou senha incorretos.";
+  if(code==="auth/too-many-requests")return "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.";
+  if(code==="auth/network-request-failed")return "Falha de conexão. Verifique sua internet e tente novamente.";
+  if(code==="auth/invalid-email")return "O e-mail administrativo configurado é inválido.";
+  return error?.message||String(error||"Não foi possível concluir o acesso.");
+}
+function showLogin(){$("#loginScreen").classList.remove("hidden");$("#app").classList.add("hidden")}
+let enteredUid=null;
+async function enter(user){
+  if(!user){
+    if(user)await auth.signOut();
+    enteredUid=null;
+    return showLogin();
+  }
+  if(enteredUid===user.uid&&!$("#app").classList.contains("hidden"))return;
+  enteredUid=user.uid;
+  session=user;
+  $("#sessionEmail").textContent=user.email;
+  $("#loginScreen").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  await loadAll();
+}
+$("#loginBtn").onclick=async()=>{
+  const email=$("#email").value.trim().toLowerCase();
+  const pw=$("#password").value;
+  if(!email)return msg($("#loginMsg"),"Digite seu e-mail.","error");
+  if(!pw)return msg($("#loginMsg"),"Digite sua senha.","error");
+  msg($("#loginMsg"),"Entrando…");
+  try{
+    await auth.signInWithEmailAndPassword(email,pw);
+  }catch(error){
+    msg($("#loginMsg"),authMessage(error),"error");
+  }
+};
+$("#email").addEventListener("keydown",e=>{if(e.key==="Enter")$("#loginBtn").click()});
+$("#password").addEventListener("keydown",e=>{if(e.key==="Enter")$("#loginBtn").click()});
+$("#forgotBtn").onclick=async()=>{
+  const email=$("#email").value.trim().toLowerCase();
+  if(!email)return msg($("#loginMsg"),"Digite o e-mail para recuperar a senha.","error");
+  msg($("#loginMsg"),"Enviando instruções de recuperação…");
+  try{
+    await auth.sendPasswordResetEmail(email);
+    msg($("#loginMsg"),"Enviamos um e-mail para redefinir a senha. Confira também o spam.","success");
+  }catch(error){
+    msg($("#loginMsg"),authMessage(error),"error");
+  }
+};
+$("#logoutBtn").onclick=async()=>{await auth.signOut();location.reload()};
+
+$$(".navbtn").forEach(b=>b.onclick=()=>{$$(".navbtn").forEach(x=>x.classList.remove("active"));b.classList.add("active");$$(".panel").forEach(x=>x.classList.remove("active"));$("#panel-"+b.dataset.panel).classList.add("active");if(b.dataset.panel==="guidelines")dqLoad()});
+
+
+
+$$(".quality-admin-tab").forEach(btn=>btn.onclick=()=>{
+  $$(".quality-admin-tab").forEach(x=>x.classList.toggle("active",x===btn));
+  $$(".quality-admin-pane").forEach(p=>p.classList.toggle("active",p.dataset.qualityAdminPane===btn.dataset.qualityAdminTab));
+});
+
+const STRATEGIC_LEARNING_FIELDS=[
+  ["results","learningResultsInput"],
+  ["quality","learningQualityInput"],
+  ["innovation","learningInnovationInput"],
+  ["impact","learningImpactInput"],
+  ["priorities","learningPrioritiesInput"],
+  ["planning_2027","learningPlanningInput"]
+];
+function collectStrategicLearnings(){
+  return Object.fromEntries(STRATEGIC_LEARNING_FIELDS.map(([key,id])=>{
+    const value=($("#"+id)?.value||"").trim();
+    return [key,value||null];
+  }));
+}
+function populateStrategicLearnings(){
+  const learn=edition?.strategic_learnings||{};
+  const archived=edition?.status==="archived";
+  STRATEGIC_LEARNING_FIELDS.forEach(([key,id])=>{
+    const el=$("#"+id);
+    if(!el)return;
+    el.value=learn[key]||"";
+    el.disabled=archived;
+  });
+  $("#saveStrategicLearningsBtn")?.classList.toggle("hidden",archived);
+  if($("#strategicLearningsMsg")){
+    $("#strategicLearningsMsg").textContent=archived?"Ano arquivado: consulta somente leitura.":"";
+    $("#strategicLearningsMsg").className=archived?"statusline":"statusline";
+  }
+}
+async function saveStrategicLearnings(){
+  if(edition?.status==="archived")throw new Error("Edição arquivada é somente leitura.");
+  const strategic_learnings=collectStrategicLearnings();
+  await editionRef().set({strategic_learnings,updated_at:new Date().toISOString()},{merge:true});
+  edition={...edition,strategic_learnings};
+  return strategic_learnings;
+}
+
+function editionRef(year=edition?.year){return db.collection("edicoes").doc(String(year))}
+function editionCollection(name,year=edition?.year){return editionRef(year).collection(name)}
+
+async function readCollectionForYear(name,year){
+  const snap=await editionCollection(name,year).get();
+  return snap.docs.map(d=>({id:d.id,...d.data()}));
+}
+function cleanCloneObject(obj,keys){
+  return keys.reduce((acc,k)=>{if(obj[k]!==undefined)acc[k]=obj[k];return acc},{});
+}
+async function commitCloneWrites(writes){
+  const chunkSize=425;
+  for(let i=0;i<writes.length;i+=chunkSize){
+    const batch=db.batch();
+    writes.slice(i,i+chunkSize).forEach(write=>write(batch));
+    await batch.commit();
+  }
+}
+function suggestedNewEditionYear(){
+  const maxYear=editions.length?Math.max(...editions.map(e=>Number(e.year)||0)):new Date().getFullYear()-1;
+  return Math.max(new Date().getFullYear(),maxYear+1);
+}
+function populateNewEditionSourceYears(){
+  const sel=$("#newEditionSourceYear");
+  if(!sel)return;
+  const sourceEditions=[...editions].sort((a,b)=>(b.year||0)-(a.year||0));
+  sel.innerHTML=sourceEditions.length?sourceEditions.map(e=>`<option value="${e.year}" ${edition&&e.year===edition.year?"selected":""}>${e.year} · ${editionStatusLabel(e.status)}</option>`).join(""):`<option value="">Nenhuma edição disponível</option>`;
+}
+function updateNewEditionModeUI(){
+  const mode=document.querySelector('input[name="newEditionMode"]:checked')?.value||"clone";
+  $("#newEditionCloneOptions").classList.toggle("hidden",mode==="blank");
+  $("#newEditionSourceYear").disabled=mode==="blank";
+}
+function openNewEditionModal(){
+  if(edition?.status==="draft"){
+    msg($("#editionMsg"),"Já existe um ano em rascunho. Publique-o antes de criar outro ano.","error");
+    return;
+  }
+  $("#newEditionYear").value=String(suggestedNewEditionYear());
+  populateNewEditionSourceYears();
+  const cloneRadio=document.querySelector('input[name="newEditionMode"][value="clone"]');
+  if(cloneRadio)cloneRadio.checked=editions.length>0;
+  const blankRadio=document.querySelector('input[name="newEditionMode"][value="blank"]');
+  if(blankRadio)blankRadio.checked=!editions.length;
+  ["cloneIndicators","clonePrograms","cloneQuality","cloneInnovation","clonePartners"].forEach(id=>{const el=$("#"+id);if(el)el.checked=true});
+  $("#newEditionMsg").textContent="";
+  updateNewEditionModeUI();
+  $("#newEditionModal").classList.remove("hidden");
+}
+function closeNewEditionModal(){
+  $("#newEditionModal").classList.add("hidden");
+  $("#newEditionMsg").textContent="";
+}
+async function readCollection(name){
+  const snap=await editionCollection(name).get();
+  return snap.docs.map(d=>({id:d.id,...d.data()}));
+}
+function deriveLinks(items,key){
+  return items.flatMap(item=>(item.indicator_ids||[]).map(indicator_id=>({[key]:item.id,indicator_id})));
+}
+async function loadAll(preferredYear=null){
+  const snap=await db.collection("edicoes").get();
+  editions=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.year||0)-(a.year||0));
+  if(!editions.length)return createAnnualEdition();
+  edition=(preferredYear?editions.find(x=>x.year===Number(preferredYear)):null)||editions.find(x=>x.status==="draft")||editions.find(x=>x.status==="published")||editions[0];
+  populateYearFilter();
+  renderHistory();
+  await loadEditionData();
+}
+function populateYearFilter(){
+  const sel=$("#adminYearFilter");
+  if(!sel)return;
+  sel.innerHTML=editions.map(e=>`<option value="${e.year}" ${e.id===edition.id?"selected":""}>${e.year} · ${editionStatusLabel(e.status)}</option>`).join("");
+}
+function renderHistory(){
+  const el=$("#historyList");if(!el)return;
+  el.innerHTML=editions.length?editions.map(e=>`<div class="history-row"><div class="history-year">${e.year}</div><div><strong>${editionStatusLabel(e.status)}</strong><div class="small">${e.published_at?`Última publicação: ${new Intl.DateTimeFormat("pt-BR",{dateStyle:"medium",timeStyle:"short"}).format(new Date(e.published_at))}`:"Ainda não publicada"}</div></div><div class="row"><button class="btn ghost mini" type="button" data-history-open="${e.year}">Consultar</button><button class="btn ghost mini" type="button" data-history-pdf="${e.year}">PDF</button></div></div>`).join(""):empty("Nenhuma edição anual cadastrada.");
+  $$("[data-history-open]").forEach(b=>b.onclick=()=>loadAll(Number(b.dataset.historyOpen)));
+  $$("[data-history-pdf]").forEach(b=>b.onclick=()=>openPdfForYear(Number(b.dataset.historyPdf)));
+}
+
+let mediotecAdminDataset="clubes";
+let mediotecNpsAudience="alunos";
+const MEDIOTEC_OPTIONS={unidade:["Zona Norte","Mossoró"],serie_turma:["1ª Série A","1ª Série B","2ª Série A","2ª Série B","3ª Série A","3ª Série B"],turno:["Matutino","Vespertino","Integral","Contraturno manhã","Contraturno tarde"],trimestre:["1º Trimestre","2º Trimestre","3º Trimestre"],status:["Não iniciado","Em andamento","Concluído","Cancelado","Pendente"],programa_clube:["Clube da Matemática","Clube da Redação"],componente_noa:["NOA Matemática","NOA Português","NOA Física","NOA Química"],geekie_dimensao:["Desafiar","Orientar","Intervir"],tipo_ocorrencia:["Pedagógica","Comportamental","Administrativa","Frequência","Inclusão/Acessibilidade","Infraestrutura","Outra"],publico:["Estudante","Família/Responsável","Docente","Equipe pedagógica","Turma","Instituição","Outro"],premiacao:["Ouro","Prata","Bronze","Menção honrosa","Participação","Finalista","Outra"],nps_publico:["Alunos","Responsáveis"]};
+const MEDIOTEC_SCHEMAS={clubes:{label:"Clubes",description:"Engajamento e satisfação dos Clubes de Matemática e Redação.",fields:[["programa","Programa","select","programa_clube"],["unidade","Unidade","select","unidade"],["turno","Turno","select","turno"],["trimestre","Trimestre","select","trimestre"],["taxa_engajamento","Engajamento (%)","number"],["satisfacao","Satisfação (0–10)","number"],["ano","Ano","year"],["observacoes","Observações","text"]]},noa:{label:"NOA",description:"Engajamento e satisfação dos componentes NOA por unidade, turma e trimestre.",fields:[["componente_noa","Componente / NOA","select","componente_noa"],["unidade","Unidade","select","unidade"],["serie_turma","Série / Turma","select","serie_turma"],["trimestre","Trimestre","select","trimestre"],["taxa_engajamento","Engajamento (%)","number"],["satisfacao","Satisfação (0–10)","number"],["ano","Ano","year"],["observacoes","Observações","text"]]},nps:{label:"NPS",description:"Pesquisas NPS separadas entre alunos e responsáveis.",fields:[["publico_nps","Pesquisa","select","nps_publico"],["unidade","Unidade","select","unidade"],["satisfacao_media","Satisfação média (0–10)","number"],["respondentes","Respondentes","number"],["ano","Ano","year"],["data_aplicacao","Data da aplicação","date"],["observacoes","Observações","text"]]},evasao:{label:"Evasão",description:"Matrículas iniciais, evasões e taxa calculada por unidade e turma.",fields:[["unidade","Unidade","select","unidade"],["serie_turma","Série / Turma","select","serie_turma"],["periodo_referencia","Período de referência","text"],["matriculas_iniciais","Matrículas iniciais","number"],["evasoes","Evasões","number"],["taxa_evasao","Taxa de evasão (%)","calc"],["ano","Ano","year"],["observacoes","Observações","text"]]},atendimentos:{label:"Atendimentos",description:"Atendimentos realizados e pessoas únicas atendidas.",fields:[["unidade","Unidade","select","unidade"],["tipo_atendimento","Tipo de atendimento","text"],["publico_atendido","Público atendido","text"],["quantidade_atendimentos","Quantidade","number"],["pessoas_unicas","Pessoas únicas","number"],["periodo_referencia","Data / período","text"],["ano","Ano","year"],["observacoes","Observações","text"]]},geekie:{label:"Geekie",description:"Ações e dimensões da plataforma Geekie por unidade e turma.",fields:[["unidade","Unidade","select","unidade"],["serie_turma","Série / Turma","select","serie_turma"],["acao_dimensao","Ação / Dimensão","select","geekie_dimensao"],["quantidade","Quantidade","number"],["periodo_referencia","Período de referência","text"],["ano","Ano","year"],["observacoes","Observações","text"]]},docentes_geekie:{label:"Docentes Geekie",description:"Atividades enviadas e corrigidas por docente.",fields:[["unidade","Unidade","select","unidade"],["docente_id","Docente (código / identificador)","text"],["atividades_enviadas","Atividades enviadas","number"],["atividades_corrigidas","Atividades corrigidas","number"],["periodo_referencia","Período de referência","text"],["ano","Ano","year"],["observacoes","Observações","text"]]},ocorrencias:{label:"Ocorrências",description:"Ocorrências acadêmicas e institucionais, público, status e conclusão.",fields:[["unidade","Unidade","select","unidade"],["tipo_ocorrencia","Tipo de ocorrência","select","tipo_ocorrencia"],["descricao","Descrição resumida","text"],["publico","Público","select","publico"],["status","Status","select","status"],["data_ocorrencia","Data da ocorrência","date"],["data_conclusao","Data de conclusão","date"],["quantidade","Quantidade","number"],["ano","Ano","year"],["observacoes","Observações","text"]]},inclusao:{label:"Inclusão",description:"Acompanhamento de estudantes e taxa calculada de inclusão / acompanhamento.",fields:[["unidade","Unidade","select","unidade"],["serie_turma","Série / Turma","select","serie_turma"],["estudantes_acompanhados","Estudantes acompanhados","number"],["total_estudantes","Total de estudantes","number"],["taxa_inclusao","Taxa de acompanhamento (%)","calc"],["ano","Ano","year"],["data_referencia","Data de referência","date"],["observacoes","Observações","text"]]},formacoes:{label:"Formações",description:"Participação em formações, público-alvo e status.",fields:[["unidade","Unidade","select","unidade"],["formacao","Formação","text"],["publico_alvo","Público-alvo","text"],["participantes_previstos","Previstos","number"],["participantes_presentes","Presentes","number"],["taxa_participacao","Participação (%)","calc"],["data_formacao","Data da formação","date"],["ano","Ano","year"],["status","Status","select","status"],["observacoes","Observações","text"]]},olimpiadas:{label:"Olimpíadas",description:"Participação e resultados em olimpíadas e competições.",fields:[["unidade","Unidade","select","unidade"],["olimpiada","Olimpíada / competição","text"],["numero_participantes","Participantes","number"],["premiacao","Premiação / classificação","select","premiacao"],["ano","Ano","year"],["data","Data","date"],["serie_turma","Série / Turma","select","serie_turma"],["observacoes","Observações","text"]]},ptd:{label:"PTD",description:"Acompanhamento dos Planos de Trabalho Docente por trimestre.",fields:[["unidade","Unidade","select","unidade"],["uc","Unidade curricular (UC)","text"],["docente_id","Docente (código / identificador)","text"],["ano","Ano","year"],["serie_turma","Série / Turma","select","serie_turma"],["turno","Turno","select","turno"],["trimestre1_status","Trimestre I","select","status"],["trimestre2_status","Trimestre II","select","status"],["trimestre3_status","Trimestre III","select","status"],["data_atualizacao","Data de atualização","date"],["observacoes","Observações","text"]]}};
+function mediotecCalc(dataset,row,key){if(key==="taxa_evasao"){const d=Number(row.matriculas_iniciais),n=Number(row.evasoes);return d>0?n/d*100:null}if(key==="taxa_inclusao"){const d=Number(row.total_estudantes),n=Number(row.estudantes_acompanhados);return d>0?n/d*100:null}if(key==="taxa_participacao"){const d=Number(row.participantes_previstos),n=Number(row.participantes_presentes);return d>0?n/d*100:null}return row[key]??null}
+function mediotecFieldValue(dataset,row,key){
+  if(key==="ano")return edition?.year||row.ano||"";
+  if(dataset==="nps"&&key==="publico_nps")return row.publico_nps||(mediotecNpsAudience==="responsaveis"?"Responsáveis":"Alunos");
+  if(key.startsWith("taxa_")&&["evasao","inclusao","formacoes"].includes(dataset))return mediotecCalc(dataset,row,key);
+  return row[key]??"";
+}
+function mediotecInputHtml(dataset,row,field){const [key,label,type,optKey]=field,value=mediotecFieldValue(dataset,row,key),disabled=edition?.status==="archived";if(type==="year")return `<input data-med-field="${key}" value="${esc(value)}" readonly>`;if(type==="calc")return `<input data-med-field="${key}" value="${value==null?"":Number(value).toFixed(1)}" readonly>`;if(type==="select"){const opts=MEDIOTEC_OPTIONS[optKey]||[];return `<select data-med-field="${key}" ${disabled?"disabled":""}><option value="">—</option>${opts.map(o=>`<option value="${esc(o)}" ${String(value)===String(o)?"selected":""}>${esc(o)}</option>`).join("")}</select>`}if(type==="number")return `<input data-med-field="${key}" type="number" step="any" value="${esc(value)}" ${disabled?"disabled":""}>`;if(type==="date")return `<input data-med-field="${key}" type="date" value="${esc(value)}" ${disabled?"disabled":""}>`;if(["observacoes","descricao","formacao","uc"].includes(key))return `<textarea class="admin-long-text" rows="2" data-med-field="${key}" ${disabled?"disabled":""}>${esc(value)}</textarea>`;return `<input data-med-field="${key}" type="text" value="${esc(value)}" ${disabled?"disabled":""}>`}
+
+function mediotecPrimaryKey(dataset){return MEDIOTEC_SCHEMAS[dataset].fields.find(f=>!["year","calc"].includes(f[2]))?.[0]}
+function renderMediotecAdminTabs(){$("#mediotecAdminTabs").innerHTML=Object.entries(MEDIOTEC_SCHEMAS).map(([key,s])=>`<button type="button" class="mediotec-admin-tab ${key===mediotecAdminDataset?"active":""}" data-med-tab="${key}">${esc(s.label)}</button>`).join("");$$("[data-med-tab]").forEach(btn=>btn.onclick=()=>{mediotecAdminDataset=btn.dataset.medTab;renderMediotecAdmin()})}
+function mediotecRowHtml(dataset,row={}){const schema=MEDIOTEC_SCHEMAS[dataset],id=row.id||`new_${Date.now()}_${Math.random().toString(16).slice(2)}`;return `<div class="mediotec-admin-row ${row.id?"":"is-new"}" data-med-row="${id}" data-existing-id="${row.id||""}">${schema.fields.map(f=>mediotecInputHtml(dataset,row,f)).join("")}<div class="mediotec-admin-actions"><span class="mediotec-save-state" data-med-state></span><button type="button" data-med-delete class="danger-link" title="Excluir este registro">Excluir</button></div></div>`}
+function mediotecColumnTemplate(dataset){return MEDIOTEC_SCHEMAS[dataset].fields.map(f=>{const type=f[2],key=f[0];if(type==="date")return "145px";if(type==="number"||type==="calc"||type==="year")return "120px";if(type==="select")return key==="serie_turma"||key==="tipo_ocorrencia"||key==="premiacao"?"170px":"150px";if(key==="observacoes"||key==="descricao"||key==="formacao"||key==="uc")return "220px";return "190px"}).concat(["105px"]).join(" ")}
+function renderMediotecNpsAudienceTabs(){
+  const root=$("#mediotecNpsAudienceTabs");
+  if(!root)return;
+  if(mediotecAdminDataset!=="nps"){
+    root.hidden=true;
+    root.innerHTML="";
+    return;
+  }
+  root.hidden=false;
+  root.innerHTML=`
+    <button type="button" class="mediotec-nps-audience-tab ${mediotecNpsAudience==="alunos"?"active":""}" data-nps-audience="alunos">
+      <span>NPS</span><strong>Alunos</strong>
+    </button>
+    <button type="button" class="mediotec-nps-audience-tab ${mediotecNpsAudience==="responsaveis"?"active":""}" data-nps-audience="responsaveis">
+      <span>NPS</span><strong>Responsáveis</strong>
+    </button>`;
+  $$("[data-nps-audience]").forEach(btn=>btn.onclick=()=>{
+    mediotecNpsAudience=btn.dataset.npsAudience;
+    renderMediotecAdmin();
+  });
+}
+function renderMediotecAdmin(){
+  const schema=MEDIOTEC_SCHEMAS[mediotecAdminDataset];
+  if(!schema)return;
+  renderMediotecAdminTabs();
+  renderMediotecNpsAudienceTabs();
+
+  if(mediotecAdminDataset==="nps"){
+    const isResponsible=mediotecNpsAudience==="responsaveis";
+    $("#mediotecAdminTitle").textContent=isResponsible?"NPS · Responsáveis":"NPS · Alunos";
+    $("#mediotecAdminDescription").textContent=isResponsible
+      ?"Pesquisa NPS aplicada a responsáveis. Os registros ficam separados da pesquisa com alunos."
+      :"Pesquisa NPS aplicada a alunos. Os registros ficam separados da pesquisa com responsáveis.";
+  }else{
+    $("#mediotecAdminTitle").textContent=schema.label;
+    $("#mediotecAdminDescription").textContent=schema.description;
+  }
+  $("#mediotecAdminYear").textContent=edition?.year||"—";
+
+  let rows=(data.mediotec||[]).filter(r=>r.dataset===mediotecAdminDataset);
+  if(mediotecAdminDataset==="nps"){
+    const current=mediotecNpsAudience==="responsaveis"?"Responsáveis":"Alunos";
+    rows=rows.filter(r=>(r.publico_nps||"Alunos")===current);
+  }
+  rows.sort((a,b)=>(a.sort_order||0)-(b.sort_order||0));
+
+  $("#mediotecAdminTable").innerHTML=`<div class="mediotec-admin-grid" style="--mediotec-cols:${mediotecColumnTemplate(mediotecAdminDataset)}"><div class="mediotec-admin-header">${schema.fields.map(f=>`<span>${esc(f[1])}</span>`).join("")}<span></span></div><div id="mediotecAdminRows">${rows.length?rows.map(r=>mediotecRowHtml(mediotecAdminDataset,r)).join(""):`<div class="empty" style="margin:12px">Nenhum registro nesta pesquisa. Use “+ Adicionar registro”.</div>`}</div></div>`;
+  bindMediotecRows();
+}
+function medRowMessage(row,text,kind="ok"){const el=row.querySelector("[data-med-state]");if(!el)return;el.textContent=text;el.style.color=kind==="error"?"#b4493c":"#2e8656";if(text)setTimeout(()=>{if(el.textContent===text)el.textContent=""},1600)}
+function collectMediotecRow(dataset,rowEl){const schema=MEDIOTEC_SCHEMAS[dataset],body={dataset,ano:edition?.year||null};schema.fields.forEach(([key,label,type])=>{if(type==="year"||type==="calc")return;const el=rowEl.querySelector(`[data-med-field="${key}"]`);if(!el)return;let value=el.value;if(type==="number")value=value===""?null:Number(value);else value=value===""?null:value;body[key]=value});if(dataset==="evasao")body.taxa_evasao=mediotecCalc(dataset,body,"taxa_evasao");if(dataset==="inclusao")body.taxa_inclusao=mediotecCalc(dataset,body,"taxa_inclusao");if(dataset==="formacoes")body.taxa_participacao=mediotecCalc(dataset,body,"taxa_participacao");return body}
+function refreshMediotecCalculatedFields(dataset,rowEl,body){["taxa_evasao","taxa_inclusao","taxa_participacao"].forEach(key=>{const el=rowEl.querySelector(`[data-med-field="${key}"]`);if(el)el.value=body[key]==null?"":Number(body[key]).toFixed(1)})}
+async function saveMediotecRow(rowEl){if(edition?.status==="archived")return;const dataset=mediotecAdminDataset,body=collectMediotecRow(dataset,rowEl),primary=mediotecPrimaryKey(dataset);if(!body[primary]){medRowMessage(rowEl,"Preencha o primeiro campo","error");return}medRowMessage(rowEl,"Salvando…");const existingId=rowEl.dataset.existingId||"",now=new Date().toISOString();if(existingId){await editionCollection("mediotec_records").doc(existingId).set({...body,updated_at:now},{merge:true});const idx=data.mediotec.findIndex(x=>x.id===existingId);if(idx>=0)data.mediotec[idx]={...data.mediotec[idx],...body,updated_at:now}}else{const ref=editionCollection("mediotec_records").doc(),record={...body,sort_order:Date.now(),created_at:now,updated_at:now};await ref.set(record);rowEl.dataset.existingId=ref.id;rowEl.classList.remove("is-new");data.mediotec.push({id:ref.id,...record})}refreshMediotecCalculatedFields(dataset,rowEl,body);
+  medRowMessage(rowEl,"Salvo");
+  if(dataset==="nps"){
+    const currentAudience=mediotecNpsAudience==="responsaveis"?"Responsáveis":"Alunos";
+    if((body.publico_nps||"Alunos")!==currentAudience)setTimeout(renderMediotecAdmin,120);
+  }
+}
+function bindMediotecRows(){$$("[data-med-row]").forEach(row=>{row.querySelectorAll("[data-med-field]").forEach(el=>{if(el.readOnly||el.disabled)return;el.onchange=()=>saveMediotecRow(row).catch(e=>{console.error(e);medRowMessage(row,"Erro","error")});el.onkeydown=e=>{if(e.key==="Enter"&&el.tagName!=="TEXTAREA"){e.preventDefault();saveMediotecRow(row).catch(err=>{console.error(err);medRowMessage(row,"Erro","error")})}}});row.querySelector("[data-med-delete]")?.addEventListener("click",async()=>{if(edition?.status==="archived")return;const id=row.dataset.existingId;if(!id){row.remove();return}if(!confirm("Excluir este registro de Gestão Mediotec?"))return;await editionCollection("mediotec_records").doc(id).delete();data.mediotec=data.mediotec.filter(x=>x.id!==id);renderMediotecAdmin()})})}
+function addMediotecRow(){
+  if(edition?.status==="archived")return;
+  const root=$("#mediotecAdminRows");
+  if(!root)return;
+  if(root.querySelector(".empty"))root.innerHTML="";
+  const seed=mediotecAdminDataset==="nps"
+    ?{publico_nps:mediotecNpsAudience==="responsaveis"?"Responsáveis":"Alunos"}
+    :{};
+  root.insertAdjacentHTML("afterbegin",mediotecRowHtml(mediotecAdminDataset,seed));
+  bindMediotecRows();
+  root.querySelector(".mediotec-admin-row.is-new [data-med-field]")?.focus();
+}
+
+async function loadEditionData(){
+  $("#editionYear").value=edition.year;
+  $("#editionVersion").value=edition.version||1;
+  $("#editionStatus").value=editionStatusLabel(edition.status);
+  $("#editionName").value=edition.title||"";
+  $("#editionSubtitle").value=edition.subtitle||"";
+  $("#editionIntro").value=edition.intro||"";
+  populateStrategicLearnings();
+  $("#editionTitle").textContent=`${edition.title||"Relatório Executivo Anual"} · ${edition.year} · v${edition.version||1}`;
+  const isArchived=edition.status==="archived";
+  $("#app").classList.toggle("readonly-mode",isArchived);
+  $("#publishBtn").classList.toggle("hidden",edition.status!=="draft");
+  $("#updateVersionBtn").classList.toggle("hidden",edition.status!=="published");
+  $("#saveEditionBtn").classList.toggle("hidden",isArchived);
+  $("#newEditionBtn").disabled=edition.status==="draft";
+  $("#newEditionBtn").title=edition.status==="draft"?"Publique o rascunho atual antes de criar um novo ano.":"";
+  $("#editionYear").disabled=true;
+  ["editionName","editionSubtitle","editionIntro"].forEach(id=>{$("#"+id).disabled=isArchived});
+  $("#editionMsg").innerHTML=isArchived?'<span class="readonly-note">Ano arquivado: consulta somente leitura. Para alterar dados, utilize o ano atual.</span>':"";
+  if($("#adminYearFilter"))$("#adminYearFilter").value=String(edition.year);
+
+  const [indicators,programs,actions,quality,innovation,qualityActions,innovationActions,awards,partners,attentionPriorities,attention,planning,mediotec]=await Promise.all([
+    readCollection("indicators"),
+    readCollection("programs"),
+    readCollection("program_actions"),
+    readCollection("quality_projects"),
+    readCollection("innovation_projects"),
+    readCollection("quality_project_actions"),
+    readCollection("innovation_project_actions"),
+    readCollection("awards_recognitions"),
+    readCollection("partners"),
+    readCollection("attention_priorities"),
+    readCollection("attention_points"),
+    readCollection("planning_2027"),
+    readCollection("mediotec_records")
+  ]);
+  Object.assign(data,{
+    indicators,programs,actions,quality,innovation,qualityActions,innovationActions,awards,partners,attentionPriorities,attention,planning,mediotec,
+    programLinks:deriveLinks(programs,"program_id"),
+    qualityLinks:deriveLinks(quality,"project_id"),
+    innovationLinks:deriveLinks(innovation,"project_id")
+  });
+  renderAll();
+  if($("#panel-guidelines").classList.contains("active"))await dqLoad();
+}
+
+function attentionPriorityRowHtml(x={},index=0){
+  const id=x.id||`new_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+  const archived=edition?.status==="archived";
+  return `<div class="attention-priority-admin-row ${x.id?"":"is-new"}" data-attention-priority-row="${id}" data-existing-id="${x.id||""}">
+    <span class="attention-priority-admin-index">${String(index+1).padStart(2,"0")}</span>
+    <textarea data-attention-priority-premise maxlength="360" placeholder="Ex.: Priorizar soluções que reduzam recorrência e fortaleçam a sustentabilidade da operação." ${archived?"disabled":""}>${esc(x.premise||"")}</textarea>
+    <div class="attention-priority-admin-actions">
+      <span class="attention-priority-admin-state" data-attention-priority-state></span>
+      ${archived?"":'<button type="button" class="danger-link" data-attention-priority-delete>Excluir</button>'}
+    </div>
+  </div>`;
+}
+function attentionPriorityMessage(row,text,kind="ok"){
+  const el=row.querySelector("[data-attention-priority-state]");
+  if(!el)return;
+  el.textContent=text;
+  el.style.color=kind==="error"?"#b4493c":"#2e8656";
+  if(text)setTimeout(()=>{if(el.textContent===text)el.textContent=""},1600);
+}
+async function saveAttentionPriorityRow(row){
+  if(edition?.status==="archived")return;
+  const premise=row.querySelector("[data-attention-priority-premise]")?.value.trim()||"";
+  if(!premise){
+    attentionPriorityMessage(row,"Informe a prioridade","error");
+    return;
+  }
+  const existingId=row.dataset.existingId||"";
+  const now=new Date().toISOString();
+  attentionPriorityMessage(row,"Salvando…");
+  if(existingId){
+    await editionCollection("attention_priorities").doc(existingId).set({premise,updated_at:now},{merge:true});
+  }else{
+    const ref=editionCollection("attention_priorities").doc();
+    const currentMax=Math.max(0,...(data.attentionPriorities||[]).map(x=>Number(x.sort_order)||0));
+    await ref.set({
+      premise,
+      sort_order:currentMax+1,
+      created_at:now,
+      updated_at:now
+    });
+    row.dataset.existingId=ref.id;
+    row.classList.remove("is-new");
+  }
+  attentionPriorityMessage(row,"Salvo");
+  await loadEditionData();
+}
+async function deleteAttentionPriorityRow(row){
+  if(edition?.status==="archived")return;
+  const id=row.dataset.existingId||"";
+  if(!id){
+    row.remove();
+    return;
+  }
+  if(!confirm("Excluir esta prioridade orientadora?"))return;
+  await editionCollection("attention_priorities").doc(id).delete();
+  await loadEditionData();
+}
+function bindAttentionPriorityRows(){
+  document.querySelectorAll("[data-attention-priority-row]").forEach(row=>{
+    const field=row.querySelector("[data-attention-priority-premise]");
+    if(field){
+      field.onchange=()=>saveAttentionPriorityRow(row).catch(e=>{
+        console.error(e);
+        attentionPriorityMessage(row,"Erro","error");
+      });
+    }
+    row.querySelector("[data-attention-priority-delete]")?.addEventListener("click",()=>deleteAttentionPriorityRow(row));
+  });
+}
+function renderAttentionPriorityRows(){
+  const root=$("#attentionPriorityRows");
+  if(!root)return;
+  const rows=[...(data.attentionPriorities||[])].sort((a,b)=>
+    (a.sort_order??Number.MAX_SAFE_INTEGER)-(b.sort_order??Number.MAX_SAFE_INTEGER)
+    ||String(a.premise||"").localeCompare(String(b.premise||""),"pt-BR")
+  );
+  root.innerHTML=rows.length
+    ?rows.map((x,index)=>attentionPriorityRowHtml(x,index)).join("")
+    :'<div class="empty">Nenhuma prioridade cadastrada. Use “+ Adicionar prioridade”.</div>';
+  bindAttentionPriorityRows();
+}
+function addAttentionPriorityRow(){
+  if(edition?.status==="archived")return;
+  const root=$("#attentionPriorityRows");
+  if(!root)return;
+  if(root.querySelector(".empty"))root.innerHTML="";
+  const index=root.querySelectorAll("[data-attention-priority-row]").length;
+  root.insertAdjacentHTML("beforeend",attentionPriorityRowHtml({},index));
+  bindAttentionPriorityRows();
+  root.querySelector(".attention-priority-admin-row.is-new:last-child [data-attention-priority-premise]")?.focus();
+}
+
+function attentionQuickRowHtml(x={}){
+  const id=x.id||`new_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+  const category=extractAttentionCategory(x)==="Sem categoria"?"":extractAttentionCategory(x);
+  const archived=edition?.status==="archived";
+  return `<div class="attention-quick-row ${x.id?"":"is-new"}" data-attention-quick="${id}" data-existing-id="${x.id||""}"><input type="text" data-q-name placeholder="Ponto de atenção" value="${esc(x.name||"")}" ${archived?"disabled":""}><div><input type="text" list="attentionCategoryList_${id}" data-q-category placeholder="Categoria" value="${esc(category)}" ${archived?"disabled":""}><datalist id="attentionCategoryList_${id}">${attentionCategoryOptions(category)}</datalist></div><input type="date" data-q-deadline value="${esc(x.deadline||"")}" ${archived?"disabled":""}><div class="attention-quick-actions"><span class="attention-quick-state" data-q-state></span><button type="button" data-q-details>${archived?"Consultar":"Detalhes"}</button><button type="button" data-q-delete class="danger-link">Excluir</button></div></div>`;
+}
+function quickRowMessage(row,text,kind="ok"){const el=row.querySelector("[data-q-state]");if(!el)return;el.textContent=text;el.style.color=kind==="error"?"#b4493c":"#2e8656";if(text)setTimeout(()=>{if(el.textContent===text)el.textContent=""},1800)}
+async function saveAttentionQuickRow(row){
+  if(edition?.status==="archived")return;
+  const name=row.querySelector("[data-q-name]")?.value.trim()||"";
+  const category=row.querySelector("[data-q-category]")?.value.trim()||"";
+  const deadline=row.querySelector("[data-q-deadline]")?.value||null;
+  const existingId=row.dataset.existingId||"";
+  if(!name){quickRowMessage(row,"Informe o ponto","error");return}
+  quickRowMessage(row,"Salvando…");
+  if(existingId){
+    const current=(data.attention||[]).find(x=>x.id===existingId)||{};
+    await editionCollection("attention_points").doc(existingId).set({name,deadline,notes:packAttentionNotes(category,extractAttentionNotes(current))||null},{merge:true});
+  }else{
+    const ref=editionCollection("attention_points").doc();
+    await ref.set({name,deadline,notes:packAttentionNotes(category,"")||null,impact:"medio",attention_status:"aberto",requires_decision:false,decision_needed:null,mitigation_action:"",sort_order:Date.now()},{merge:true});
+    row.dataset.existingId=ref.id;row.classList.remove("is-new");
+  }
+  quickRowMessage(row,"Salvo");
+  await loadEditionData();
+}
+function bindAttentionQuickRows(){
+  document.querySelectorAll("[data-attention-quick]").forEach(row=>{
+    row.querySelectorAll("[data-q-name],[data-q-category],[data-q-deadline]").forEach(input=>{
+      input.onchange=()=>saveAttentionQuickRow(row).catch(e=>{console.error(e);quickRowMessage(row,"Erro","error")});
+      input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();saveAttentionQuickRow(row).catch(err=>{console.error(err);quickRowMessage(row,"Erro","error")})}};
+    });
+    row.querySelector("[data-q-details]")?.addEventListener("click",async()=>{
+      if(!row.dataset.existingId){try{await saveAttentionQuickRow(row)}catch(e){console.error(e);quickRowMessage(row,"Erro","error");return}}
+      if(row.dataset.existingId)openModal("attention",row.dataset.existingId);
+    });
+    row.querySelector("[data-q-delete]")?.addEventListener("click",async()=>{
+      const id=row.dataset.existingId;if(!id){row.remove();return}if(!confirm("Excluir este ponto de atenção?"))return;await editionCollection("attention_points").doc(id).delete();await loadEditionData();
+    });
+  });
+}
+function renderAttentionQuickRows(){const root=$("#attentionQuickRows");if(!root)return;const rows=[...(data.attention||[])].sort((a,b)=>attentionDeadlineRankAdmin(a)-attentionDeadlineRankAdmin(b)||String(extractAttentionCategory(a)).localeCompare(String(extractAttentionCategory(b)),"pt-BR")||String(a.name||"").localeCompare(String(b.name||""),"pt-BR"));root.innerHTML=rows.length?rows.map(attentionQuickRowHtml).join(""):`<div class="empty">Nenhum ponto cadastrado. Use “+ Adicionar ponto”.</div>`;bindAttentionQuickRows()}
+function addAttentionQuickRow(){if(edition?.status==="archived")return;const root=$("#attentionQuickRows");if(!root)return;if(root.querySelector(".empty"))root.innerHTML="";root.insertAdjacentHTML("afterbegin",attentionQuickRowHtml({}));bindAttentionQuickRows();root.querySelector(".attention-quick-row.is-new [data-q-name]")?.focus()}
+
+
+function rowSaveMessage(row,text,kind="ok",selector="[data-quick-state]"){const el=row.querySelector(selector);if(!el)return;el.textContent=text;el.style.color=kind==="error"?"#b4493c":"#2e8656";if(text)setTimeout(()=>{if(el.textContent===text)el.textContent=""},1500)}
+
+function indicatorQuickRowHtml(x={}){
+  const archived=edition?.status==="archived",state=indicatorQuickState(x);
+  return `<article class="indicator-admin-card ${x.id?"":"is-new"} state-${state.cls}" data-indicator-quick data-existing-id="${x.id||""}" data-filter-card data-filter-title="${esc((x.name||"").toLowerCase())}" data-indicator-type="${esc(x.segment||"PLP")}" data-indicator-contract="${x.is_management_contract?"yes":"no"}" data-indicator-status="${state.cls}">
+    <div class="indicator-admin-card-head">
+      <div class="indicator-admin-card-title">
+        <span class="quick-state-badge ${state.cls}">${state.label}</span>
+        ${x.is_management_contract?'<span class="indicator-contract-mini">Contrato de Gestão</span>':""}
+      </div>
+      <div class="indicator-admin-actions">
+        <span class="quick-save-state" data-quick-state></span>
+        <button type="button" class="indicator-action-btn" data-iq-details>${archived?"Consultar":"Detalhes"}</button>
+        ${archived?"":'<button type="button" class="indicator-action-btn danger-link" data-iq-delete title="Excluir indicador">Excluir</button>'}
+      </div>
+    </div>
+
+    <div class="indicator-admin-fields">
+      <label class="indicator-admin-field indicator-admin-name">
+        <span>Indicador</span>
+        <textarea rows="2" data-iq-name placeholder="Nome do indicador" ${archived?"disabled":""}>${esc(x.name||"")}</textarea>
+      </label>
+
+      <label class="indicator-admin-field">
+        <span>Tipo</span>
+        <select data-iq-segment ${archived?"disabled":""}>
+          <option value="PLP" ${(x.segment||"PLP")==="PLP"?"selected":""}>PLP</option>
+          <option value="DN" ${x.segment==="DN"?"selected":""}>DN</option>
+          <option value="OKR" ${x.segment==="OKR"?"selected":""}>OKR</option>
+          <option value="GERENCIAL" ${x.segment==="GERENCIAL"?"selected":""}>Gerencial</option>
+        </select>
+      </label>
+
+      <label class="indicator-admin-field">
+        <span>Realizado</span>
+        <input data-iq-latest type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 84 ou 61,7%" value="${esc(indicatorMetricInputValue(x.latest_value,x.unit))}" ${archived?"disabled":""}>
+      </label>
+
+      <label class="indicator-admin-field">
+        <span>Meta</span>
+        <input data-iq-target type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 84 ou 100%" value="${esc(indicatorMetricInputValue(x.target_value,x.unit))}" ${archived?"disabled":""}>
+      </label>
+
+      <label class="indicator-admin-field">
+        <span>Prazo</span>
+        <input data-iq-deadline type="date" value="${esc(x.deadline||"")}" ${archived?"disabled":""}>
+      </label>
+
+      <label class="indicator-admin-field indicator-admin-info">
+        <span>Informação do ícone i <small>opcional</small></span>
+        <textarea rows="3" data-iq-information placeholder="Explique o indicador ou a forma de leitura. Se ficar vazio, o ícone i não aparece no relatório." ${archived?"disabled":""}>${esc(x.information||"")}</textarea>
+      </label>
+    </div>
+  </article>`;
+}
+function renderIndicatorQuickRows(){const rows=[...data.indicators].sort(indicatorQuickSort);$("#indicatorsList").innerHTML=rows.length?rows.map(indicatorQuickRowHtml).join(""):empty("Nenhum indicador cadastrado. Use “+ Adicionar indicador”.");bindIndicatorQuickRows();applySectionFilter("indicators")}
+async function saveIndicatorQuickRow(row){
+  if(edition?.status==="archived")return;
+  const id=row.dataset.existingId||"",name=row.querySelector("[data-iq-name]")?.value.trim()||"";
+  if(!name){rowSaveMessage(row,"Informe o nome","error");return}
+  const segment=row.querySelector("[data-iq-segment]")?.value||"PLP";
+  const latestRaw=row.querySelector("[data-iq-latest]")?.value??"";
+  const targetRaw=row.querySelector("[data-iq-target]")?.value??"";
+  const deadline=row.querySelector("[data-iq-deadline]")?.value||null;
+  const information=row.querySelector("[data-iq-information]")?.value.trim()||null;
+  const current=data.indicators.find(x=>x.id===id)||{};
+  let metric;
+  try{
+    metric=resolveIndicatorMetricInputs(latestRaw,targetRaw,current.unit||null,null);
+  }catch(e){
+    rowSaveMessage(row,e.message||"Valor inválido","error");
+    throw e;
+  }
+  rowSaveMessage(row,"Salvando…");
+  if(id){
+    await editionCollection("indicators").doc(id).set({
+      name,segment,
+      latest_value:metric.latest_value,
+      target_value:metric.target_value,
+      unit:metric.unit,
+      deadline,information,
+      updated_at:new Date().toISOString()
+    },{merge:true});
+  }else{
+    const ref=editionCollection("indicators").doc();
+    await ref.set({
+      name,segment,
+      latest_value:metric.latest_value,
+      target_value:metric.target_value,
+      unit:metric.unit,
+      deadline,information,
+      is_management_contract:false,
+      target_direction:"gte",
+      measurement_date:null,
+      measure_group:null,
+      notes:null,
+      sort_order:Date.now(),
+      created_at:new Date().toISOString(),
+      updated_at:new Date().toISOString()
+    });
+    row.dataset.existingId=ref.id;
+    row.classList.remove("is-new");
+  }
+  rowSaveMessage(row,"Salvo");
+  await loadEditionData();
+}
+async function deleteIndicatorQuick(row){
+  if(!row||edition?.status==="archived")return;
+  const id=row.dataset.existingId||"";
+  if(!id){
+    row.remove();
+    return;
+  }
+  const name=row.querySelector("[data-iq-name]")?.value.trim()||"este indicador";
+  if(!confirm(`Excluir “${name}”? O indicador também será removido das relações com programas e projetos.`))return;
+  const batch=db.batch();
+  await removeIndicatorFromRelations(id,batch);
+  batch.delete(editionCollection("indicators").doc(id));
+  await batch.commit();
+  await loadEditionData();
+}
+function bindIndicatorQuickRows(){
+  document.querySelectorAll("[data-indicator-quick]").forEach(row=>{
+    row.querySelectorAll("[data-iq-name],[data-iq-information],[data-iq-segment],[data-iq-latest],[data-iq-target],[data-iq-deadline]").forEach(el=>{
+      el.onchange=()=>saveIndicatorQuickRow(row).catch(e=>{console.error(e);rowSaveMessage(row,"Erro","error")});
+      el.onkeydown=e=>{
+        if(e.key==="Enter"&&el.tagName!=="TEXTAREA"){
+          e.preventDefault();
+          saveIndicatorQuickRow(row).catch(err=>{console.error(err);rowSaveMessage(row,"Erro","error")});
+        }
+      };
+    });
+    row.querySelector("[data-iq-details]")?.addEventListener("click",async()=>{
+      if(!row.dataset.existingId)await saveIndicatorQuickRow(row);
+      if(row.dataset.existingId)openModal("indicator",row.dataset.existingId);
+    });
+    row.querySelector("[data-iq-delete]")?.addEventListener("click",()=>deleteIndicatorQuick(row).catch(e=>{console.error(e);rowSaveMessage(row,"Erro ao excluir","error")}));
+  });
+}
+function addIndicatorQuickRow(){if(edition?.status==="archived")return;const root=$("#indicatorsList");if(root.querySelector(".empty"))root.innerHTML="";root.insertAdjacentHTML("afterbegin",indicatorQuickRowHtml({}));bindIndicatorQuickRows();root.querySelector(".indicator-admin-card.is-new [data-iq-name]")?.focus()}
+
+function programQuickRowHtml(x={}){const rows=x.id?data.actions.filter(a=>a.program_id===x.id):[],s=adminActionStats(rows),health=adminPortfolioHealth(rows),archived=edition?.status==="archived";return `<div class="portfolio-quick-row program ${x.id?"":"is-new"}" data-program-quick data-existing-id="${x.id||""}" data-filter-card data-filter-title="${esc((x.name||"").toLowerCase())}"><textarea rows="2" class="admin-long-text" data-pq-name placeholder="Nome do programa" ${archived?"disabled":""}>${esc(x.name||"")}</textarea><div class="portfolio-quick-kpi">${x.id?s.rate+"%":"—"}<small>concluído</small></div><div class="portfolio-quick-kpi">${x.id?s.total:"—"}<small>ações</small></div><div>${x.id?`<span class="portfolio-health ${health.cls}">${health.label}</span>`:"—"}</div><div class="portfolio-quick-actions"><span class="portfolio-quick-state" data-pq-state></span><button type="button" data-pq-details>${archived?"Consultar":"Detalhes"}</button><button type="button" data-pq-delete class="danger-link">Excluir</button></div></div>`}
+function renderProgramQuickRows(){const rows=[...data.programs].sort(programQuickSort);$("#programsList").innerHTML=rows.length?rows.map(programQuickRowHtml).join(""):empty("Nenhum programa cadastrado.");bindProgramQuickRows();applySectionFilter("programs")}
+async function saveProgramQuickRow(row){if(edition?.status==="archived")return;const name=row.querySelector("[data-pq-name]")?.value.trim()||"",id=row.dataset.existingId||"";if(!name){rowSaveMessage(row,"Informe o nome","error","[data-pq-state]");return}rowSaveMessage(row,"Salvando…","ok","[data-pq-state]");if(id)await editionCollection("programs").doc(id).set({name,updated_at:new Date().toISOString()},{merge:true});else{const ref=editionCollection("programs").doc();await ref.set({name,summary:null,link_url:null,indicator_ids:[],sort_order:Date.now(),created_at:new Date().toISOString(),updated_at:new Date().toISOString()});row.dataset.existingId=ref.id}rowSaveMessage(row,"Salvo","ok","[data-pq-state]");await loadEditionData()}
+function bindProgramQuickRows(){document.querySelectorAll("[data-program-quick]").forEach(row=>{const input=row.querySelector("[data-pq-name]");input.onchange=()=>saveProgramQuickRow(row).catch(e=>{console.error(e);rowSaveMessage(row,"Erro","error","[data-pq-state]")});input.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();saveProgramQuickRow(row).catch(err=>{console.error(err);rowSaveMessage(row,"Erro","error","[data-pq-state]")})}};row.querySelector("[data-pq-details]")?.addEventListener("click",async()=>{if(!row.dataset.existingId)await saveProgramQuickRow(row);if(row.dataset.existingId)openModal("program",row.dataset.existingId)});row.querySelector("[data-pq-delete]")?.addEventListener("click",()=>deletePortfolioQuick("program",row.dataset.existingId))})}
+function addProgramQuickRow(){if(edition?.status==="archived")return;const root=$("#programsList");if(root.querySelector(".empty"))root.innerHTML="";root.insertAdjacentHTML("afterbegin",programQuickRowHtml({}));bindProgramQuickRows();root.querySelector(".is-new [data-pq-name]")?.focus()}
+
+function projectQuickRowHtml(type,x={}){
+  const rows=x.id?(type==="quality"?data.qualityActions:data.innovationActions).filter(a=>a.project_id===x.id):[];
+  const archived=edition?.status==="archived";
+  const isInnovation=type==="innovation";
+  const categoryField=isInnovation?`<input data-pq-category type="text" placeholder="Categoria" value="${esc(x.category||"")}" ${archived?"disabled":""}>`:"";
+  const editLabel=archived?"Consultar":(isInnovation?"Editar":"Detalhes");
+  const actionsClass=isInnovation?"portfolio-quick-actions innovation-row-actions":"portfolio-quick-actions";
+  const deleteTitle=isInnovation?"Excluir projeto de inovação":"Excluir projeto";
+
+  return `<div class="portfolio-quick-row project ${isInnovation?"innovation":""} ${x.id?"":"is-new"}" data-project-quick="${type}" data-existing-id="${x.id||""}" data-filter-card data-filter-title="${esc((x.name||"").toLowerCase())}">
+    <textarea rows="2" class="admin-long-text" data-pq-name placeholder="Nome do projeto" ${archived?"disabled":""}>${esc(x.name||"")}</textarea>
+    ${categoryField}
+    <select data-pq-status ${archived?"disabled":""}>
+      <option value="planejado" ${(x.status||"planejado")==="planejado"?"selected":""}>Planejado</option>
+      <option value="em_andamento" ${x.status==="em_andamento"?"selected":""}>Em andamento</option>
+      <option value="concluido" ${x.status==="concluido"?"selected":""}>Concluído</option>
+      <option value="pausado" ${x.status==="pausado"?"selected":""}>Pausado</option>
+      <option value="cancelado" ${x.status==="cancelado"?"selected":""}>Cancelado</option>
+    </select>
+    <input data-pq-end type="date" value="${esc(x.end_date||"")}" ${archived?"disabled":""}>
+    <div class="portfolio-quick-kpi">${x.id?rows.length:"—"}<small>entregas</small></div>
+    <div class="${actionsClass}">
+      <span class="portfolio-quick-state" data-pq-state></span>
+      <button type="button" data-pq-details class="${isInnovation?"innovation-edit-btn":""}">${editLabel}</button>
+      ${archived?"":`<button type="button" data-pq-delete class="danger-link ${isInnovation?"innovation-delete-btn":""}" title="${deleteTitle}">Excluir</button>`}
+    </div>
+  </div>`;
+}
+function renderProjectQuickRows(type){const arr=type==="quality"?data.quality:data.innovation,rows=[...arr].sort((a,b)=>projectQuickSort(type,a,b));$("#"+type+"List").innerHTML=rows.length?rows.map(x=>projectQuickRowHtml(type,x)).join(""):empty("Nenhum projeto cadastrado.");bindProjectQuickRows(type);applySectionFilter(type)}
+async function saveProjectQuickRow(type,row){
+  if(edition?.status==="archived")return;
+  const name=row.querySelector("[data-pq-name]")?.value.trim()||"",status=row.querySelector("[data-pq-status]")?.value||"planejado",end_date=row.querySelector("[data-pq-end]")?.value||null,category=type==="innovation"?(row.querySelector("[data-pq-category]")?.value.trim()||null):null,id=row.dataset.existingId||"";
+  if(!name){rowSaveMessage(row,"Informe o nome","error","[data-pq-state]");return}
+  const collectionName=type==="quality"?"quality_projects":"innovation_projects",quickPayload={name,status,end_date,updated_at:new Date().toISOString()};if(type==="innovation")quickPayload.category=category;
+  rowSaveMessage(row,"Salvando…","ok","[data-pq-state]");
+  if(id)await editionCollection(collectionName).doc(id).set(quickPayload,{merge:true});else{const ref=editionCollection(collectionName).doc();await ref.set({name,status,end_date,start_date:null,summary:null,category:type==="innovation"?category:null,indicator_ids:[],sort_order:Date.now(),created_at:new Date().toISOString(),updated_at:new Date().toISOString()});row.dataset.existingId=ref.id}
+  rowSaveMessage(row,"Salvo","ok","[data-pq-state]");await loadEditionData();
+}
+function bindProjectQuickRows(type){
+  document.querySelectorAll(`[data-project-quick="${type}"]`).forEach(row=>{
+    row.querySelectorAll("[data-pq-name],[data-pq-category],[data-pq-status],[data-pq-end]").forEach(el=>{
+      el.onchange=()=>saveProjectQuickRow(type,row).catch(e=>{
+        console.error(e);
+        rowSaveMessage(row,"Erro","error","[data-pq-state]");
+      });
+      el.onkeydown=e=>{
+        if(e.key==="Enter"&&el.tagName!=="TEXTAREA"){
+          e.preventDefault();
+          saveProjectQuickRow(type,row).catch(err=>{
+            console.error(err);
+            rowSaveMessage(row,"Erro","error","[data-pq-state]");
+          });
+        }
+      };
+    });
+
+    row.querySelector("[data-pq-details]")?.addEventListener("click",async()=>{
+      try{
+        if(!row.dataset.existingId)await saveProjectQuickRow(type,row);
+        if(row.dataset.existingId)openModal(type,row.dataset.existingId);
+      }catch(e){
+        console.error(e);
+        rowSaveMessage(row,"Erro ao abrir edição","error","[data-pq-state]");
+      }
+    });
+
+    row.querySelector("[data-pq-delete]")?.addEventListener("click",()=>deleteProjectQuickRow(type,row).catch(e=>{
+      console.error(e);
+      rowSaveMessage(row,"Erro ao excluir","error","[data-pq-state]");
+    }));
+  });
+}
+function addProjectQuickRow(type){if(edition?.status==="archived")return;const root=$("#"+type+"List");if(root.querySelector(".empty"))root.innerHTML="";root.insertAdjacentHTML("afterbegin",projectQuickRowHtml(type,{}));bindProjectQuickRows(type);root.querySelector(".is-new [data-pq-name]")?.focus()}
+async function deleteProjectQuickRow(type,row){
+  if(!row||edition?.status==="archived")return;
+  const id=row.dataset.existingId||"";
+
+  if(!id){
+    row.remove();
+    return;
+  }
+
+  const isInnovation=type==="innovation";
+  const projectName=row.querySelector("[data-pq-name]")?.value.trim()||"este projeto";
+  const actionRows=isInnovation?data.innovationActions:data.qualityActions;
+  const deliveryCount=actionRows.filter(a=>a.project_id===id).length;
+
+  const message=isInnovation
+    ?`Excluir “${projectName}”?${deliveryCount?` As ${deliveryCount} principal${deliveryCount===1?" entrega será excluída":" entregas serão excluídas"} junto com o projeto.`:""}`
+    :`Excluir “${projectName}”?${deliveryCount?` As ${deliveryCount} principal${deliveryCount===1?" entrega será excluída":" entregas serão excluídas"} junto com o projeto.`:""}`;
+
+  if(!confirm(message))return;
+
+  const batch=db.batch();
+  const projectCollection=isInnovation?"innovation_projects":"quality_projects";
+  const actionCollection=isInnovation?"innovation_project_actions":"quality_project_actions";
+
+  actionRows
+    .filter(a=>a.project_id===id)
+    .forEach(a=>batch.delete(editionCollection(actionCollection).doc(a.id)));
+
+  batch.delete(editionCollection(projectCollection).doc(id));
+  await batch.commit();
+  await loadEditionData();
+}
+
+async function deletePortfolioQuick(type,id){
+  if(!id||edition?.status==="archived")return;
+  if(type==="program"){
+    if(!confirm("Excluir este programa e suas ações?"))return;
+    const batch=db.batch();
+    data.actions.filter(a=>a.program_id===id).forEach(a=>batch.delete(editionCollection("program_actions").doc(a.id)));
+    batch.delete(editionCollection("programs").doc(id));
+    await batch.commit();
+    await loadEditionData();
+  }
+}
+
+function awardCategoryLabelAdmin(s){return ({premio_reconhecimento:"Prêmio / reconhecimento",edital_educacao_inovadora:"Edital Educação Inovadora",meee:"MEEE"}[s]||s||"Prêmio / reconhecimento")}
+function awardQuickSort(a,b){
+  const rank={premio_reconhecimento:1,edital_educacao_inovadora:2,meee:3};
+  return (rank[a.category]||9)-(rank[b.category]||9)||(a.sort_order||0)-(b.sort_order||0)||String(a.name||"").localeCompare(String(b.name||""),"pt-BR");
+}
+function awardQuickRowHtml(x={}){const archived=edition?.status==="archived";return `<div class="award-quick-row ${x.id?"":"is-new"}" data-award-quick data-existing-id="${x.id||""}" data-filter-card data-filter-title="${esc((x.name||"").toLowerCase())}"><select data-award-category ${archived?"disabled":""}><option value="premio_reconhecimento" ${(x.category||"premio_reconhecimento")==="premio_reconhecimento"?"selected":""}>Prêmio / reconhecimento</option><option value="edital_educacao_inovadora" ${x.category==="edital_educacao_inovadora"?"selected":""}>Edital Educação Inovadora</option><option value="meee" ${x.category==="meee"?"selected":""}>MEEE</option></select><textarea rows="2" class="admin-long-text" data-award-name placeholder="Nome do reconhecimento" ${archived?"disabled":""}>${esc(x.name||"")}</textarea><textarea rows="2" class="admin-long-text" data-award-placement placeholder="Ex.: 1º lugar / Selecionado" ${archived?"disabled":""}>${esc(x.placement||"")}</textarea><div class="award-quick-actions"><span class="quick-save-state" data-award-state></span><button type="button" data-award-details>${archived?"Consultar":"Detalhes"}</button><button type="button" data-award-delete class="danger-link">Excluir</button></div></div>`;}
+function renderAwardQuickRows(){
+  const rows=[...data.awards].sort(awardQuickSort);
+  $("#awardsList").innerHTML=rows.length?rows.map(awardQuickRowHtml).join(""):empty("Nenhum reconhecimento cadastrado.");
+  bindAwardQuickRows();applySectionFilter("awards");
+}
+async function saveAwardQuickRow(row){
+  if(edition?.status==="archived")return;
+  const id=row.dataset.existingId||"",category=row.querySelector("[data-award-category]")?.value||"premio_reconhecimento",name=row.querySelector("[data-award-name]")?.value.trim()||"",placement=row.querySelector("[data-award-placement]")?.value.trim()||null;
+  if(!name){rowSaveMessage(row,"Informe o nome","error","[data-award-state]");return}
+  rowSaveMessage(row,"Salvando…","ok","[data-award-state]");
+  if(id)await editionCollection("awards_recognitions").doc(id).set({category,name,placement,updated_at:new Date().toISOString()},{merge:true});
+  else{const ref=editionCollection("awards_recognitions").doc();await ref.set({category,name,placement,notes:null,sort_order:Date.now(),created_at:new Date().toISOString(),updated_at:new Date().toISOString()});row.dataset.existingId=ref.id}
+  rowSaveMessage(row,"Salvo","ok","[data-award-state]");await loadEditionData();
+}
+async function deleteAwardQuick(id){if(!id||edition?.status==="archived")return;if(!confirm("Excluir este reconhecimento?"))return;await editionCollection("awards_recognitions").doc(id).delete();await loadEditionData()}
+function bindAwardQuickRows(){
+  document.querySelectorAll("[data-award-quick]").forEach(row=>{
+    row.querySelectorAll("[data-award-category],[data-award-name],[data-award-placement]").forEach(el=>{
+      el.onchange=()=>saveAwardQuickRow(row).catch(e=>{console.error(e);rowSaveMessage(row,"Erro","error","[data-award-state]")});
+      el.onkeydown=e=>{if(e.key==="Enter"&&el.tagName!=="TEXTAREA"){e.preventDefault();saveAwardQuickRow(row).catch(err=>{console.error(err);rowSaveMessage(row,"Erro","error","[data-award-state]")})}};
+    });
+    row.querySelector("[data-award-details]")?.addEventListener("click",async()=>{if(!row.dataset.existingId)await saveAwardQuickRow(row);if(row.dataset.existingId)openModal("award",row.dataset.existingId)});
+    row.querySelector("[data-award-delete]")?.addEventListener("click",()=>deleteAwardQuick(row.dataset.existingId));
+  });
+}
+function addAwardQuickRow(){if(edition?.status==="archived")return;const root=$("#awardsList");if(root.querySelector(".empty"))root.innerHTML="";root.insertAdjacentHTML("afterbegin",awardQuickRowHtml({}));bindAwardQuickRows();root.querySelector(".is-new [data-award-name]")?.focus()}
+
+function partnerQuickSort(a,b){return (a.is_top5===b.is_top5?0:a.is_top5?-1:1)||String(a.name||"").localeCompare(String(b.name||""),"pt-BR")}
+function partnerQuickRowHtml(x={}){
+  const archived=edition?.status==="archived";
+  return `<div class="partner-quick-row ${x.id?"":"is-new"}" data-partner-quick data-existing-id="${x.id||""}" data-filter-card data-filter-title="${esc((x.name||"").toLowerCase())}">
+    <input data-partner-name type="text" placeholder="Nome do parceiro" value="${esc(x.name||"")}" ${archived?"disabled":""}>
+    <label class="quick-feature-toggle"><input data-partner-featured type="checkbox" ${x.is_top5?"checked":""} ${archived?"disabled":""}> Destaque</label>
+    <div class="partner-quick-actions"><span class="quick-save-state" data-partner-state></span><button type="button" data-partner-details>${archived?"Consultar":"Detalhes"}</button><button type="button" data-partner-delete class="danger-link">Excluir</button></div>
+  </div>`;
+}
+function renderPartnerQuickRows(){
+  const rows=[...data.partners].sort(partnerQuickSort);
+  $("#partnersList").innerHTML=rows.length?rows.map(partnerQuickRowHtml).join(""):empty("Nenhuma parceria cadastrada.");
+  bindPartnerQuickRows();applySectionFilter("partners");
+}
+async function savePartnerQuickRow(row){
+  if(edition?.status==="archived")return;
+  const id=row.dataset.existingId||"",name=row.querySelector("[data-partner-name]")?.value.trim()||"",is_top5=!!row.querySelector("[data-partner-featured]")?.checked;
+  if(!name){rowSaveMessage(row,"Informe o nome","error","[data-partner-state]");return}
+  rowSaveMessage(row,"Salvando…","ok","[data-partner-state]");
+  if(id)await editionCollection("partners").doc(id).set({name,is_top5,updated_at:new Date().toISOString()},{merge:true});
+  else{const ref=editionCollection("partners").doc();await ref.set({name,is_top5,notes:null,sort_order:Date.now(),created_at:new Date().toISOString(),updated_at:new Date().toISOString()});row.dataset.existingId=ref.id}
+  rowSaveMessage(row,"Salvo","ok","[data-partner-state]");await loadEditionData();
+}
+async function deletePartnerQuick(id){if(!id||edition?.status==="archived")return;if(!confirm("Excluir esta parceria?"))return;await editionCollection("partners").doc(id).delete();await loadEditionData()}
+function bindPartnerQuickRows(){
+  document.querySelectorAll("[data-partner-quick]").forEach(row=>{
+    row.querySelectorAll("[data-partner-name],[data-partner-featured]").forEach(el=>{
+      el.onchange=()=>savePartnerQuickRow(row).catch(e=>{console.error(e);rowSaveMessage(row,"Erro","error","[data-partner-state]")});
+      el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();savePartnerQuickRow(row).catch(err=>{console.error(err);rowSaveMessage(row,"Erro","error","[data-partner-state]")})}};
+    });
+    row.querySelector("[data-partner-details]")?.addEventListener("click",async()=>{if(!row.dataset.existingId)await savePartnerQuickRow(row);if(row.dataset.existingId)openModal("partner",row.dataset.existingId)});
+    row.querySelector("[data-partner-delete]")?.addEventListener("click",()=>deletePartnerQuick(row.dataset.existingId));
+  });
+}
+function addPartnerQuickRow(){if(edition?.status==="archived")return;const root=$("#partnersList");if(root.querySelector(".empty"))root.innerHTML="";root.insertAdjacentHTML("afterbegin",partnerQuickRowHtml({}));bindPartnerQuickRows();root.querySelector(".is-new [data-partner-name]")?.focus()}
+
+
+function planningCategories(){return [...new Set((data.planning||[]).map(x=>String(x.category||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"))}
+function planningCategoryOptions(current=""){return [...new Set([current,...planningCategories()].filter(Boolean))].map(v=>`<option value="${esc(v)}"></option>`).join("")}
+function planningRowHtml(x={}){const id=x.id||`new_${Date.now()}_${Math.random().toString(16).slice(2)}`,archived=edition?.status==="archived";return `<div class="planning-admin-row ${x.id?"":"is-new"}" data-planning-row="${id}" data-existing-id="${x.id||""}"><div><input data-planning-category list="planningCategory_${id}" placeholder="Categoria" value="${esc(x.category||"")}" ${archived?"disabled":""}><datalist id="planningCategory_${id}">${planningCategoryOptions(x.category||"")}</datalist></div><textarea data-planning-challenge placeholder="Desafio" ${archived?"disabled":""}>${esc(x.challenge||"")}</textarea><textarea data-planning-notes placeholder="Contexto / observação opcional" ${archived?"disabled":""}>${esc(x.notes||"")}</textarea><div class="planning-admin-actions"><span class="planning-admin-state" data-planning-state></span><button type="button" data-planning-delete class="danger-link">Excluir</button></div></div>`}
+function planningMessage(row,text,kind="ok"){const el=row.querySelector("[data-planning-state]");if(!el)return;el.textContent=text;el.style.color=kind==="error"?"#b4493c":"#2e8656";if(text)setTimeout(()=>{if(el.textContent===text)el.textContent=""},1500)}
+async function savePlanningRow(row){if(edition?.status==="archived")return;const category=row.querySelector("[data-planning-category]")?.value.trim()||"",challenge=row.querySelector("[data-planning-challenge]")?.value.trim()||"",notes=row.querySelector("[data-planning-notes]")?.value.trim()||null;if(!category||!challenge){planningMessage(row,"Informe categoria e desafio","error");return}const id=row.dataset.existingId||"",now=new Date().toISOString();planningMessage(row,"Salvando…");if(id)await editionCollection("planning_2027").doc(id).set({category,challenge,notes,updated_at:now},{merge:true});else{const ref=editionCollection("planning_2027").doc();await ref.set({category,challenge,notes,sort_order:Date.now(),created_at:now,updated_at:now});row.dataset.existingId=ref.id;row.classList.remove("is-new")}planningMessage(row,"Salvo");await loadEditionData()}
+async function deletePlanningRow(row){if(edition?.status==="archived")return;const id=row.dataset.existingId;if(!id){row.remove();return}if(!confirm("Excluir este desafio do Planejamento 2027?"))return;await editionCollection("planning_2027").doc(id).delete();await loadEditionData()}
+function bindPlanningRows(){document.querySelectorAll("[data-planning-row]").forEach(row=>{row.querySelectorAll("[data-planning-category],[data-planning-challenge],[data-planning-notes]").forEach(el=>el.onchange=()=>savePlanningRow(row).catch(e=>{console.error(e);planningMessage(row,"Erro","error")}));row.querySelector("[data-planning-delete]")?.addEventListener("click",()=>deletePlanningRow(row))})}
+function renderPlanningRows(){const root=$("#planningList");if(!root)return;const rows=[...(data.planning||[])].sort((a,b)=>String(a.category||"").localeCompare(String(b.category||""),"pt-BR")||(a.sort_order||0)-(b.sort_order||0));root.innerHTML=rows.length?rows.map(planningRowHtml).join(""):`<div class="empty" style="padding:16px">Nenhum desafio cadastrado.</div>`;bindPlanningRows()}
+function addPlanningRow(){if(edition?.status==="archived")return;const root=$("#planningList");if(root.querySelector(".empty"))root.innerHTML="";root.insertAdjacentHTML("afterbegin",planningRowHtml({}));bindPlanningRows();root.querySelector(".planning-admin-row.is-new [data-planning-category]")?.focus()}
+
+// Diretrizes de Qualidade — alterações de texto por edição e seção.
+const dqGroups=window.NQI_GUIDELINE?.groups||[];
+let dqLoadedYear=null,dqValues={},dqCurrent=null,dqDirty=false,dqBusy=false,dqToken=0;
+const dqSetStatus=(text,kind)=>msg($("#dqStatus"),text,kind);
+function dqUpdateButtons(){const disabled=dqBusy||!dqCurrent||edition?.status==="archived"||dqLoadedYear!==String(edition?.year);$("#dqSave").disabled=disabled;$("#dqRestore").disabled=disabled;$("#dqSection").disabled=dqBusy||!dqGroups.length;}
+function dqRender(){
+ const group=dqGroups.find(g=>g.id===dqCurrent), root=$("#dqFields");root.replaceChildren();if(!group){dqUpdateButtons();return;}
+ $("#dqGroupChapter").textContent=group.chapter;$("#dqGroupTitle").textContent=group.label;
+ const values=dqValues[group.id]||{}, readonly=edition?.status==="archived";
+ group.fields.forEach((f,i)=>{const box=document.createElement("div"),label=document.createElement("label"),field=document.createElement("textarea");box.className="dq-field";field.id="dqText"+i;label.htmlFor=field.id;label.textContent=String(i+1).padStart(2,"0")+" · "+f.label;field.dataset.key=f.key;field.value=Object.prototype.hasOwnProperty.call(values,f.key)?values[f.key]:f.text;field.rows=Math.max(2,Math.min(10,Math.ceil(field.value.length/95)+1));field.disabled=readonly;field.addEventListener("input",()=>{dqDirty=true;dqSetStatus("Alterações não salvas nesta seção.");});box.append(label,field);root.append(box);});
+ dqDirty=false;dqUpdateButtons();
+}
+function dqPopulateSelect(){const sel=$("#dqSection");sel.replaceChildren();let chapter=null,optgroup=null;dqGroups.forEach(g=>{if(g.chapter!==chapter){chapter=g.chapter;optgroup=document.createElement("optgroup");optgroup.label=chapter;sel.append(optgroup);}const opt=document.createElement("option");opt.value=g.id;opt.textContent=g.label;optgroup.append(opt);});}
+async function dqLoad(){
+ if(!edition||!session)return;const year=String(edition.year);$("#dqYear").textContent=year;$("#dqPreview").href="./diretriz-mediotec.html?year="+encodeURIComponent(year);
+ if(dqLoadedYear===year){$("#dqFields").querySelectorAll("textarea").forEach(el=>el.disabled=dqBusy||edition.status==="archived");dqUpdateButtons();return;}
+ const token=++dqToken;dqLoadedYear=null;dqValues={};dqDirty=false;dqCurrent=null;$("#dqFields").replaceChildren();dqBusy=true;dqUpdateButtons();dqSetStatus("Carregando diretriz…");
+ if(!dqGroups.length){dqBusy=false;dqUpdateButtons();dqSetStatus("Arquivo diretrizes-conteudo.js não encontrado. Publique todos os arquivos do pacote.","error");return;}
+ try{const snap=await editionCollection("quality_guidelines_mediotec",year).get();if(token!==dqToken||String(edition?.year)!==year)return;dqValues=Object.fromEntries(snap.docs.map(d=>[d.id,d.data().texts||{}]));dqLoadedYear=year;dqCurrent=dqGroups[0].id;$("#dqSection").value=dqCurrent;dqRender();dqSetStatus(edition.status==="archived"?"Edição arquivada: somente consulta.":"Selecione uma seção e edite os textos.");}catch(e){if(token===dqToken)dqSetStatus("Não foi possível carregar a diretriz: "+e.message,"error");}finally{if(token===dqToken){dqBusy=false;dqUpdateButtons();}}
+}
+dqPopulateSelect();
+$("#dqSection").onchange=()=>{if(dqBusy)return;const next=$("#dqSection").value;if(dqDirty&&!confirm("Descartar alterações não salvas nesta seção?")){$("#dqSection").value=dqCurrent;return;}dqCurrent=next;dqRender();dqSetStatus("");};
+$("#dqRestore").onclick=()=>{if(dqBusy||edition?.status==="archived")return;if(!confirm("Restaurar os textos originais desta seção? Salve para aplicar."))return;const g=dqGroups.find(x=>x.id===dqCurrent);if(!g)return;const byKey=new Map(g.fields.map(f=>[f.key,f.text]));$("#dqFields").querySelectorAll("textarea").forEach(el=>el.value=byKey.get(el.dataset.key)||"");dqDirty=true;dqSetStatus("Textos originais restaurados. Clique em Salvar seção para aplicar.");};
+$("#dqSave").onclick=async()=>{if(dqBusy||edition?.status==="archived"||dqLoadedYear!==String(edition?.year))return;const year=dqLoadedYear,id=dqCurrent,g=dqGroups.find(x=>x.id===id);if(!g)return;const byKey=new Map(g.fields.map(f=>[f.key,f.text])),texts={};$("#dqFields").querySelectorAll("textarea").forEach(el=>{if(el.value!==byKey.get(el.dataset.key))texts[el.dataset.key]=el.value;});dqBusy=true;dqUpdateButtons();dqSetStatus("Salvando…");$("#dqFields").querySelectorAll("textarea").forEach(el=>el.disabled=true);
+ try{const ref=editionCollection("quality_guidelines_mediotec",year).doc(id);await ref.set({texts,updated_at:new Date().toISOString(),source_version:"V2-2026-12-01"});if(dqLoadedYear===year){dqValues[id]=texts;dqDirty=false;dqSetStatus("Seção salva com sucesso.","success");}}catch(e){dqSetStatus("Não foi possível salvar: "+e.message,"error");}finally{dqBusy=false;dqUpdateButtons();$("#dqFields").querySelectorAll("textarea").forEach(el=>el.disabled=edition?.status==="archived");}};
+window.addEventListener("beforeunload",e=>{if(dqDirty){e.preventDefault();e.returnValue="";}});
+
+function renderAll(){
+  renderIndicatorQuickRows();
+  renderProgramQuickRows();
+  renderProjectQuickRows("quality");
+  renderProjectQuickRows("innovation");
+  renderAwardQuickRows();
+  renderPartnerQuickRows();
+  renderAttentionPriorityRows();
+  $("#attentionList").innerHTML="";
+  renderAttentionQuickRows();
+  renderPlanningRows();
+  renderMediotecAdmin();
+  $$("[data-edit]").forEach(b=>b.onclick=()=>openModal(b.dataset.type,b.dataset.edit));
+  applyAllSectionFilters();
+}
+function card(type,id,title,sub){return `<article class="card" data-filter-card data-filter-title="${esc(title).toLowerCase()}"><div class="cardhead"><div><h3>${esc(title)}</h3><div class="small">${esc(sub)}</div></div><button class="btn ghost mini" data-edit="${id}" data-type="${type}">${edition.status==="archived"?"Consultar":"Editar"}</button></div></article>`}
+$$("[data-add]").forEach(b=>b.onclick=()=>openModal(b.dataset.add,null));
+$("#addIndicatorQuickRow")?.addEventListener("click",addIndicatorQuickRow);
+$("#addProgramQuickRow")?.addEventListener("click",addProgramQuickRow);
+$("#addQualityQuickRow")?.addEventListener("click",()=>addProjectQuickRow("quality"));
+$("#addInnovationQuickRow")?.addEventListener("click",()=>addProjectQuickRow("innovation"));
+$("#addAwardQuickRow")?.addEventListener("click",addAwardQuickRow);
+$("#addPartnerQuickRow")?.addEventListener("click",addPartnerQuickRow);
+$("#addAttentionPriorityRow")?.addEventListener("click",addAttentionPriorityRow);
+$("#addAttentionQuickRow")?.addEventListener("click",addAttentionQuickRow);
+$("#addPlanningRow")?.addEventListener("click",addPlanningRow);
+$("#addMediotecRowBtn")?.addEventListener("click",addMediotecRow);
+$("#closeModal").onclick=()=>$("#modal").classList.add("hidden");
+
+function indChecks(selectedIds=[]){return `<div class="field"><label>Indicadores relacionados</label><div class="checks">${data.indicators.map(i=>`<label class="check"><input type="checkbox" name="indicator_link" value="${i.id}" ${selectedIds.includes(i.id)?"checked":""}><span>${esc(i.name)}</span></label>`).join("")||'<span class="small">Cadastre indicadores primeiro.</span>'}</div></div>`}
+function field(name,label,value="",type="text",extra=""){return `<div class="field"><label>${label}</label><input id="f_${name}" type="${type}" value="${esc(value??"")}" ${extra}></div>`}
+function area(name,label,value=""){return `<div class="field"><label>${label}</label><textarea id="f_${name}">${esc(value??"")}</textarea></div>`}
+function select(name,label,value,opts){return `<div class="field"><label>${label}</label><select id="f_${name}">${opts.map(o=>`<option value="${o[0]}" ${o[0]===value?"selected":""}>${o[1]}</option>`).join("")}</select></div>`}
+
+function applySectionFilter(section){
+  const list=$("#"+section+"List"), search=$(`[data-section-search="${section}"]`), sort=$(`[data-section-sort="${section}"]`);
+  if(!list)return;
+  const q=(search?.value||"").trim().toLowerCase();
+  const typeFilter=section==="indicators"?$("[data-indicator-type-filter]")?.value||"all":"all";
+  const contractFilter=section==="indicators"?$("[data-indicator-contract-filter]")?.value||"all":"all";
+  const statusFilter=section==="indicators"?$("[data-indicator-status-filter]")?.value||"all":"all";
+  const cards=[...list.querySelectorAll("[data-filter-card]")];
+  cards.forEach(c=>{
+    const textOk=!q||c.textContent.toLowerCase().includes(q);
+    const typeOk=typeFilter==="all"||c.dataset.indicatorType===typeFilter;
+    const contractOk=contractFilter==="all"||c.dataset.indicatorContract===contractFilter;
+    const statusOk=statusFilter==="all"||c.dataset.indicatorStatus===statusFilter;
+    c.style.display=textOk&&typeOk&&contractOk&&statusOk?"":"none";
+  });
+  if(sort?.value==="az"||sort?.value==="za"){
+    const mult=sort.value==="az"?1:-1;
+    [...cards].sort((a,b)=>mult*(a.dataset.filterTitle||"").localeCompare(b.dataset.filterTitle||"","pt-BR")).forEach(c=>list.appendChild(c));
+  }
+}
+function applyAllSectionFilters(){["indicators","programs","quality","innovation","awards","partners","attention"].forEach(applySectionFilter)}
+$$("[data-section-search]").forEach(el=>el.addEventListener("input",()=>applySectionFilter(el.dataset.sectionSearch)));
+$$("[data-section-sort]").forEach(el=>el.addEventListener("change",()=>applySectionFilter(el.dataset.sectionSort)));
+$("[data-indicator-type-filter]")?.addEventListener("change",()=>applySectionFilter("indicators"));
+$("[data-indicator-contract-filter]")?.addEventListener("change",()=>applySectionFilter("indicators"));
+$("[data-indicator-status-filter]")?.addEventListener("change",()=>applySectionFilter("indicators"));
+
+function openModal(type,id){
+  modalState={type,id};
+  $("#modal").classList.remove("hidden");$("#modalMsg").textContent="";$("#deleteModal").classList.toggle("hidden",!id);
+  const modalBox=$("#modal").querySelector(".modalbox");
+  modalBox?.classList.toggle("wide-actions",type==="program"||type==="quality"||type==="innovation");
+  let x=null,body="",title="";
+  if(type==="indicator"){x=data.indicators.find(v=>v.id===id)||{};title=id?"Editar indicador":"Novo indicador";body=
+    '<div class="grid2">'+select("segment","Tipo do indicador",x.segment||"PLP",[["PLP","PLP"],["DN","DN"],["OKR","OKR"],["GERENCIAL","Gerencial"]])+select("is_management_contract","Contrato de Gestão",x.is_management_contract?"sim":"nao",[["nao","Não"],["sim","Sim"]])+'</div>'+
+    field("name","Nome",x.name||"")+
+    '<div class="grid2">'+field("measure_group","Agrupamento visual (somente NPS ou Evasão)",x.measure_group||"")+field("deadline","Prazo da meta",x.deadline||"","date")+'</div>'+
+    area("information","Informação do ícone i (opcional)",x.information||"")+
+    '<div class="grid2">'+field("latest_value","Último valor",indicatorMetricInputValue(x.latest_value,x.unit),"text",'inputmode="decimal" placeholder="Ex.: 84 ou 61,7%"')+field("target_value","Meta",indicatorMetricInputValue(x.target_value,x.unit),"text",'inputmode="decimal" placeholder="Ex.: 84 ou 100%"')+'</div>'+
+    '<div class="grid2">'+field("unit","Unidade",x.unit||"")+select("target_direction","Direção da meta",x.target_direction||"gte",[["gte","Maior ou igual"],["lte","Menor ou igual"],["exact","Exato"]])+'</div>'+
+    field("measurement_date","Data da medição",x.measurement_date||"","date")+area("notes","Observações internas",x.notes||"");}
+  if(type==="program"){
+    x=data.programs.find(v=>v.id===id)||{};title=id?"Detalhes do programa":"Novo programa";
+    const links=data.programLinks.filter(l=>l.program_id===id).map(l=>l.indicator_id),ac=data.actions.filter(a=>a.program_id===id);
+    body=field("name","Nome",x.name||"")+`<details class="form-optional" open><summary>Contexto e indicadores</summary><div style="margin-top:10px">`+area("summary","Resumo",x.summary||"")+field("link_url","Link",x.link_url||"","url")+indChecks(links)+`</div></details>`+
+    `<div class="field"><label>Ações do programa</label><div class="action-editor-table"><div class="action-editor-header"><span>Ação</span><span>Status</span><span>Situação</span><span>Início</span><span>Fim</span><span></span></div><div id="actionsEditor">${ac.map(a=>actionEditorRowHtml(a,false)).join("")}</div></div><div class="action-editor-toolbar"><button type="button" class="btn ghost mini" id="addActionBtn">+ Ação</button></div></div>`;
+  }
+  if(type==="quality"||type==="innovation"){
+    const arr=type==="quality"?data.quality:data.innovation;x=arr.find(v=>v.id===id)||{};title=id?(type==="innovation"?"Editar projeto de inovação":"Detalhes do projeto"):(type==="innovation"?"Novo projeto de inovação":"Novo projeto");
+    const links=(type==="quality"?data.qualityLinks:data.innovationLinks).filter(l=>l.project_id===id).map(l=>l.indicator_id),projectActions=(type==="quality"?data.qualityActions:data.innovationActions).filter(a=>a.project_id===id),categoryField=type==="innovation"?field("category","Categoria do projeto",x.category||""):"";
+    body=field("name","Nome",x.name||"")+categoryField+'<div class="grid2">'+select("status","Status",x.status||"planejado",[["planejado","Planejado"],["em_andamento","Em andamento"],["concluido","Concluído"],["pausado","Pausado"],["cancelado","Cancelado"]])+field("end_date","Fim previsto",x.end_date||"","date")+'</div>'+
+    `<details class="form-optional" open><summary>Contexto e indicadores</summary><div style="margin-top:10px">`+field("start_date","Início",x.start_date||"","date")+area("summary","Resumo",x.summary||"")+indChecks(links)+`</div></details>`+
+    `<div class="field"><label>Principais entregas</label><div class="action-editor-table"><div class="action-editor-header"><span>Entrega</span><span>Status</span><span>Situação</span><span>Início</span><span>Fim</span><span></span></div><div id="projectActionsEditor">${projectActions.map(a=>actionEditorRowHtml(a,true)).join("")}</div></div><div class="action-editor-toolbar"><button type="button" class="btn ghost mini" id="addProjectActionBtn">+ Entrega</button></div></div>`;
+  }
+  if(type==="award"){x=data.awards.find(v=>v.id===id)||{};title="Detalhes do reconhecimento";body=select("category","Categoria",x.category||"premio_reconhecimento",[["premio_reconhecimento","Prêmio / reconhecimento"],["edital_educacao_inovadora","Edital Educação Inovadora"],["meee","MEEE"]])+field("name","Nome",x.name||"")+field("placement","Resultado / colocação",x.placement||"")+area("notes","Observações (opcional)",x.notes||"");}
+  if(type==="partner"){x=data.partners.find(v=>v.id===id)||{};title="Detalhes da parceria";body=field("name","Nome do parceiro",x.name||"")+`<div class="field"><label><input id="f_is_top5" type="checkbox" style="width:auto" ${x.is_top5?"checked":""}> Exibir como parceria em destaque</label></div>`+area("notes","Observações (opcional)",x.notes||"");}
+  if(type==="attention"){
+    x=data.attention.find(v=>v.id===id)||{};
+    title=id?"Editar ponto":"Novo ponto de atenção";
+    const requiresDecision=x.requires_decision===true?"sim":"nao";
+    body=
+      field("name","Ponto de atenção",x.name||"")+
+      field("category","Categoria",extractAttentionCategory(x)==="Sem categoria"?"":extractAttentionCategory(x))+
+      field("deadline","Prazo",x.deadline||"","date")+
+      `<details class="form-advanced"><summary>Detalhes opcionais</summary><div style="margin-top:12px">`+
+        '<div class="grid2">'+
+          select("impact","Impacto",x.impact||"medio",[["baixo","Baixo"],["medio","Médio"],["alto","Alto"],["critico","Crítico"]])+
+          select("attention_status","Status",x.attention_status||"aberto",[["aberto","Aberto"],["em_tratamento","Em tratamento"],["resolvido","Resolvido"]])+
+        '</div>'+ 
+        select("requires_decision","Requer decisão da liderança?",requiresDecision,[["nao","Não"],["sim","Sim"]])+
+        `<div id="decisionNeededWrap" class="${requiresDecision==="sim"?"":"hidden"}">`+
+          area("decision_needed","Qual decisão é necessária?",x.decision_needed||"")+
+        '</div>'+ 
+        area("mitigation_action","Resposta em curso — uma ação por linha",x.mitigation_action||"")+
+        `<div class="small" style="margin:-4px 0 12px">Use uma linha para cada ação de resposta.</div>`+
+        area("notes","Evidência / contexto gerencial (opcional)",extractAttentionNotes(x))+
+      '</div></details>';
+  }
+  $("#modalTitle").textContent=title;$("#modalBody").innerHTML=body;
+  const historical=edition.status==="archived";
+  $("#saveModal").classList.toggle("hidden",historical);
+  $("#deleteModal").classList.toggle("hidden",historical||!id);
+  if(historical)$("#modalBody").querySelectorAll("input,select,textarea,button").forEach(el=>el.disabled=true);
+  if(type==="program"&&!historical) setupActionsEditor();
+  if((type==="quality"||type==="innovation")&&!historical) setupProjectActionsEditor();
+  if(type==="attention"&&!historical) setupAttentionEditor();
+}
+function v(name){return $("#f_"+name)?.value??""}
+function selectedIndicators(){return $$('input[name="indicator_link"]:checked').map(x=>x.value)}
+function setupAttentionEditor(){
+  const selectEl=$("#f_requires_decision"),wrap=$("#decisionNeededWrap");
+  if(!selectEl||!wrap)return;
+  const sync=()=>wrap.classList.toggle("hidden",selectEl.value!=="sim");
+  selectEl.addEventListener("change",sync);
+  sync();
+}
+function setupActionsEditor(){
+  const btn=$("#addActionBtn");if(!btn)return;
+  const bindRemove=()=>$$(".remove-action").forEach(r=>r.onclick=()=>r.closest("[data-action-id]")?.remove());
+  btn.onclick=()=>{$("#actionsEditor").insertAdjacentHTML("beforeend",actionEditorRowHtml({},false));bindRemove();};bindRemove();
+}
+function setupProjectActionsEditor(){
+  const btn=$("#addProjectActionBtn");if(!btn)return;
+  const bindRemove=()=>$$(".remove-project-action").forEach(r=>r.onclick=()=>r.closest("[data-project-action-id]")?.remove());
+  btn.onclick=()=>{$("#projectActionsEditor").insertAdjacentHTML("beforeend",actionEditorRowHtml({},true));bindRemove();};bindRemove();
+}
+
+
+async function saveRecord(collectionName,id,payload){
+  const ref=id?editionCollection(collectionName).doc(id):editionCollection(collectionName).doc();
+  const now=new Date().toISOString();
+  const body={...payload,updated_at:now};
+  if(!id){body.created_at=now;body.sort_order=Date.now()}
+  await ref.set(body,{merge:!!id});
+  return {id:ref.id,...body};
+}
+async function syncActions(programId){
+  const blocks=$$("[data-action-id]"),keep=[];
+  let offset=0;
+  for(const b of blocks){
+    const aid=b.dataset.actionId;
+    const action=$("#sub_action_"+aid)?.value.trim();
+    const status=$("#sub_status_"+aid)?.value||"aguardando";
+    const health_status=$("#sub_health_"+aid)?.value||"adequada";
+    const start_date=$("#sub_start_"+aid)?.value||null;
+    const end_date=$("#sub_end_"+aid)?.value||null;
+    if(!action)continue;
+    if(aid.startsWith("new_")){
+      const ref=editionCollection("program_actions").doc();
+      await ref.set({program_id:programId,action,status,health_status,start_date,end_date,sort_order:Date.now()+(offset++),created_at:new Date().toISOString(),updated_at:new Date().toISOString()});
+      keep.push(ref.id);
+    }else{
+      await editionCollection("program_actions").doc(aid).set({program_id:programId,action,status,health_status,start_date,end_date,updated_at:new Date().toISOString()},{merge:true});
+      keep.push(aid);
+    }
+  }
+  const old=data.actions.filter(a=>a.program_id===programId).map(a=>a.id);
+  await Promise.all(old.filter(id=>!keep.includes(id)).map(id=>editionCollection("program_actions").doc(id).delete()));
+}
+async function syncProjectActions(type,projectId){
+  const collectionName=type==="quality"?"quality_project_actions":"innovation_project_actions";
+  const oldRows=type==="quality"?data.qualityActions:data.innovationActions;
+  const blocks=$$("[data-project-action-id]"),keep=[];
+  let offset=0;
+  for(const b of blocks){
+    const aid=b.dataset.projectActionId;
+    const action=$("#sub_paction_"+aid)?.value.trim();
+    const status=$("#sub_pstatus_"+aid)?.value||"aguardando";
+    const health_status=$("#sub_phealth_"+aid)?.value||"adequada";
+    const start_date=$("#sub_pstart_"+aid)?.value||null;
+    const end_date=$("#sub_pend_"+aid)?.value||null;
+    if(!action)continue;
+    if(aid.startsWith("new_")){
+      const ref=editionCollection(collectionName).doc();
+      await ref.set({project_id:projectId,action,status,health_status,start_date,end_date,sort_order:Date.now()+(offset++),created_at:new Date().toISOString(),updated_at:new Date().toISOString()});
+      keep.push(ref.id);
+    }else{
+      await editionCollection(collectionName).doc(aid).set({project_id:projectId,action,status,health_status,start_date,end_date,updated_at:new Date().toISOString()},{merge:true});
+      keep.push(aid);
+    }
+  }
+  const old=oldRows.filter(a=>a.project_id===projectId).map(a=>a.id);
+  await Promise.all(old.filter(id=>!keep.includes(id)).map(id=>editionCollection(collectionName).doc(id).delete()));
+}
+
+$("#saveModal").onclick=async()=>{
+  const {type,id}=modalState;
+  msg($("#modalMsg"),"Salvando…");
+  try{
+    let collectionName,payload,retId=id;
+    const inds=selectedIndicators();
+    if(type==="indicator"){
+      collectionName="indicators";
+      const currentIndicator=data.indicators.find(x=>x.id===id)||{};
+      const metric=resolveIndicatorMetricInputs(
+        v("latest_value"),
+        v("target_value"),
+        currentIndicator.unit||null,
+        v("unit")||null
+      );
+      payload={
+        segment:v("segment"),
+        is_management_contract:v("is_management_contract")==="sim",
+        name:v("name"),
+        measure_group:v("measure_group")||null,
+        information:v("information")||null,
+        latest_value:metric.latest_value,
+        target_value:metric.target_value,
+        unit:metric.unit,
+        target_direction:v("target_direction"),
+        measurement_date:v("measurement_date")||null,
+        deadline:v("deadline")||null,
+        notes:v("notes")||null
+      };
+    }
+    if(type==="program"){collectionName="programs";payload={name:v("name"),summary:v("summary")||null,link_url:v("link_url")||null,indicator_ids:inds}}
+    if(type==="quality"){collectionName="quality_projects";payload={name:v("name"),start_date:v("start_date")||null,end_date:v("end_date")||null,status:v("status"),summary:v("summary")||null,indicator_ids:inds}}
+    if(type==="innovation"){collectionName="innovation_projects";payload={name:v("name"),category:v("category")||null,start_date:v("start_date")||null,end_date:v("end_date")||null,status:v("status"),summary:v("summary")||null,indicator_ids:inds}}
+    if(type==="award"){collectionName="awards_recognitions";payload={category:v("category"),name:v("name")||null,placement:v("placement")||null,notes:v("notes")||null}}
+    if(type==="partner"){collectionName="partners";payload={name:v("name"),is_top5:$("#f_is_top5").checked,notes:v("notes")||null}}
+    if(type==="attention"){const req=v("requires_decision")==="sim";collectionName="attention_points";payload={name:v("name"),impact:v("impact")||"medio",attention_status:v("attention_status")||"aberto",requires_decision:req,decision_needed:req?(v("decision_needed")||null):null,mitigation_action:v("mitigation_action"),deadline:v("deadline")||null,notes:packAttentionNotes(v("category"),v("notes"))||null}}
+    if(!payload.name&&!["award"].includes(type))throw new Error("Preencha o nome.");
+    const saved=await saveRecord(collectionName,id,payload);
+    retId=saved.id;
+    if(type==="program")await syncActions(retId);
+    if(type==="quality")await syncProjectActions("quality",retId);
+    if(type==="innovation")await syncProjectActions("innovation",retId);
+    msg($("#modalMsg"),"Salvo.","success");
+    await loadEditionData();
+    setTimeout(()=>$("#modal").classList.add("hidden"),350);
+  }catch(e){
+    msg($("#modalMsg"),authMessage(e),"error");
+  }
+};
+
+async function removeIndicatorFromRelations(indicatorId,batch){
+  const groups=[
+    ["programs",data.programs],
+    ["quality_projects",data.quality],
+    ["innovation_projects",data.innovation]
+  ];
+  for(const [collectionName,items] of groups){
+    for(const item of items){
+      if(!(item.indicator_ids||[]).includes(indicatorId))continue;
+      batch.update(editionCollection(collectionName).doc(item.id),{
+        indicator_ids:(item.indicator_ids||[]).filter(id=>id!==indicatorId),
+        updated_at:new Date().toISOString()
+      });
+    }
+  }
+}
+$("#deleteModal").onclick=async()=>{
+  const {type,id}=modalState;
+  if(!id||!confirm("Excluir este registro?"))return;
+  try{
+    const collections={indicator:"indicators",program:"programs",quality:"quality_projects",innovation:"innovation_projects",award:"awards_recognitions",partner:"partners",attention:"attention_points"};
+    const batch=db.batch();
+    batch.delete(editionCollection(collections[type]).doc(id));
+    if(type==="program")data.actions.filter(a=>a.program_id===id).forEach(a=>batch.delete(editionCollection("program_actions").doc(a.id)));
+    if(type==="quality")data.qualityActions.filter(a=>a.project_id===id).forEach(a=>batch.delete(editionCollection("quality_project_actions").doc(a.id)));
+    if(type==="innovation")data.innovationActions.filter(a=>a.project_id===id).forEach(a=>batch.delete(editionCollection("innovation_project_actions").doc(a.id)));
+    if(type==="indicator")await removeIndicatorFromRelations(id,batch);
+    await batch.commit();
+    await loadEditionData();
+    $("#modal").classList.add("hidden");
+  }catch(error){
+    msg($("#modalMsg"),error.message,"error");
+  }
+};
+function openReportForYear(year,pdf=false){
+  const url=new URL("./",location.href);
+  url.searchParams.set("year",String(year));
+  if(pdf)url.searchParams.set("pdf","1");
+  window.open(url.toString(),"_blank","noopener");
+}
+function openPdfForYear(year){openReportForYear(year,true)}
+$("#adminYearFilter").addEventListener("change",e=>loadAll(Number(e.target.value)));
+$("#openYearReportBtn").onclick=()=>openReportForYear(edition.year,false);
+$("#pdfYearBtn").onclick=()=>openPdfForYear(edition.year);
+
+async function saveEditionHeader(){
+  if(edition.status==="archived")throw new Error("Edição arquivada é somente leitura.");
+  const payload={year:edition.year,version:1,title:$("#editionName").value,subtitle:$("#editionSubtitle").value||null,intro:$("#editionIntro").value||null,strategic_learnings:collectStrategicLearnings(),updated_at:new Date().toISOString()};
+  await editionRef().set(payload,{merge:true});
+  edition={...edition,...payload};
+  return edition;
+}
+$("#saveStrategicLearningsBtn")?.addEventListener("click",async()=>{
+  const btn=$("#saveStrategicLearningsBtn");
+  try{
+    btn.disabled=true;
+    msg($("#strategicLearningsMsg"),"Salvando…");
+    await saveStrategicLearnings();
+    msg($("#strategicLearningsMsg"),"Aprendizados salvos.","success");
+  }catch(error){
+    msg($("#strategicLearningsMsg"),error.message||String(error),"error");
+  }finally{
+    btn.disabled=false;
+  }
+});
+
+$("#saveEditionBtn").onclick=async()=>{
+  try{
+    await saveEditionHeader();
+    msg($("#editionMsg"),"Edição salva.","success");
+    await loadEditionData();
+  }catch(error){msg($("#editionMsg"),error.message,"error")}
+};
+$("#publishBtn").onclick=async()=>{
+  if(edition.status!=="draft")return;
+  if(!confirm("Publicar a edição deste ano? A edição publicada do ano anterior será arquivada e preservada no histórico."))return;
+  msg($("#editionMsg"),"Publicando…");
+  try{
+    await saveEditionHeader();
+    const published=await db.collection("edicoes").where("status","==","published").get();
+    const batch=db.batch();
+    published.docs.forEach(d=>{if(d.id!==String(edition.year))batch.update(d.ref,{status:"archived",updated_at:new Date().toISOString()})});
+    batch.set(editionRef(),{status:"published",version:1,published_at:new Date().toISOString(),updated_at:new Date().toISOString()},{merge:true});
+    await batch.commit();
+    msg($("#editionMsg"),"Edição publicada com sucesso.","success");
+    await loadAll(edition.year);
+  }catch(error){msg($("#editionMsg"),error.message,"error")}
+};
+$("#updateVersionBtn").onclick=async()=>{
+  if(edition.status!=="published")return;
+  if(!confirm(`Atualizar a edição de ${edition.year}? A data de atualização será renovada.`))return;
+  msg($("#editionMsg"),"Atualizando edição…");
+  try{
+    await saveEditionHeader();
+    await editionRef().set({published_at:new Date().toISOString(),updated_at:new Date().toISOString(),version:1},{merge:true});
+    msg($("#editionMsg"),`Edição de ${edition.year} atualizada. Data de atualização renovada.`,"success");
+    await loadAll(edition.year);
+  }catch(error){msg($("#editionMsg"),error.message,"error")}
+};
+async function createAnnualEdition(options=null){
+  // Sem opções, abre a interface de criação. Isso mantém o fluxo legível e evita prompts destrutivos.
+  if(!options){
+    openNewEditionModal();
+    return;
+  }
+
+  const {year,mode,sourceYear,copyIndicators,copyPrograms,copyQuality,copyInnovation,copyPartners}=options;
+  if(!Number.isInteger(year)||year<2000||year>2100)throw new Error("Informe um ano válido.");
+  if(editions.some(e=>Number(e.year)===year))throw new Error("Já existe uma edição cadastrada para este ano.");
+
+  let sourceEdition=null;
+  if(mode==="clone"){
+    sourceEdition=editions.find(e=>Number(e.year)===Number(sourceYear));
+    if(!sourceEdition)throw new Error("Selecione uma edição de referência válida.");
+  }
+
+  const now=new Date().toISOString();
+  const headerSource=sourceEdition||edition||{};
+  const writes=[];
+
+  // Cabeçalho sempre nasce como rascunho e sem histórico de publicação.
+  writes.push(batch=>batch.set(db.collection("edicoes").doc(String(year)),{
+    year,
+    version:1,
+    title:headerSource.title||"Relatório Executivo Anual",
+    subtitle:headerSource.subtitle||"Núcleo de Qualidade e Inovação",
+    intro:headerSource.intro||null,
+    strategic_learnings:{
+      results:null,
+      quality:null,
+      innovation:null,
+      impact:null,
+      priorities:null,
+      planning_2027:null
+    },
+    status:"draft",
+    created_at:now,
+    updated_at:now,
+    copied_from_year:mode==="clone"?Number(sourceYear):null
+  }));
+
+  if(mode==="clone"){
+    const [srcIndicators,srcPrograms,srcProgramActions,srcQuality,srcQualityActions,srcInnovation,srcInnovationActions,srcPartners]=await Promise.all([
+      copyIndicators?readCollectionForYear("indicators",sourceYear):Promise.resolve([]),
+      copyPrograms?readCollectionForYear("programs",sourceYear):Promise.resolve([]),
+      copyPrograms?readCollectionForYear("program_actions",sourceYear):Promise.resolve([]),
+      copyQuality?readCollectionForYear("quality_projects",sourceYear):Promise.resolve([]),
+      copyQuality?readCollectionForYear("quality_project_actions",sourceYear):Promise.resolve([]),
+      copyInnovation?readCollectionForYear("innovation_projects",sourceYear):Promise.resolve([]),
+      copyInnovation?readCollectionForYear("innovation_project_actions",sourceYear):Promise.resolve([]),
+      copyPartners?readCollectionForYear("partners",sourceYear):Promise.resolve([])
+    ]);
+
+    const copiedIndicatorIds=new Set(srcIndicators.map(x=>x.id));
+    const normalizedIndicatorIds=ids=>copyIndicators?(ids||[]).filter(id=>copiedIndicatorIds.has(id)):[];
+
+    srcIndicators.forEach(x=>{
+      const payload={
+        ...cleanCloneObject(x,["name","segment","unit","target_direction","is_management_contract","measure_group","information","notes","sort_order"]),
+        latest_value:null,
+        target_value:null,
+        measurement_date:null,
+        deadline:null,
+        created_at:now,
+        updated_at:now
+      };
+      writes.push(batch=>batch.set(editionCollection("indicators",year).doc(x.id),payload));
+    });
+
+    srcPrograms.forEach(x=>{
+      const payload={
+        ...cleanCloneObject(x,["name","summary","link_url","sort_order"]),
+        indicator_ids:normalizedIndicatorIds(x.indicator_ids),
+        created_at:now,
+        updated_at:now
+      };
+      writes.push(batch=>batch.set(editionCollection("programs",year).doc(x.id),payload));
+    });
+    srcProgramActions.forEach(x=>{
+      if(!srcPrograms.some(p=>p.id===x.program_id))return;
+      writes.push(batch=>batch.set(editionCollection("program_actions",year).doc(x.id),{
+        program_id:x.program_id,
+        action:x.action||"",
+        status:"aguardando",
+        health_status:"adequada",
+        start_date:null,
+        end_date:null,
+        sort_order:x.sort_order??null,
+        created_at:now,
+        updated_at:now
+      }));
+    });
+
+    srcQuality.forEach(x=>{
+      writes.push(batch=>batch.set(editionCollection("quality_projects",year).doc(x.id),{
+        ...cleanCloneObject(x,["name","summary","sort_order"]),
+        indicator_ids:normalizedIndicatorIds(x.indicator_ids),
+        status:"planejado",
+        start_date:null,
+        end_date:null,
+        created_at:now,
+        updated_at:now
+      }));
+    });
+    srcQualityActions.forEach(x=>{
+      if(!srcQuality.some(p=>p.id===x.project_id))return;
+      writes.push(batch=>batch.set(editionCollection("quality_project_actions",year).doc(x.id),{
+        project_id:x.project_id,
+        action:x.action||"",
+        status:"aguardando",
+        health_status:"adequada",
+        start_date:null,
+        end_date:null,
+        sort_order:x.sort_order??null,
+        created_at:now,
+        updated_at:now
+      }));
+    });
+
+    srcInnovation.forEach(x=>{
+      writes.push(batch=>batch.set(editionCollection("innovation_projects",year).doc(x.id),{
+        ...cleanCloneObject(x,["name","summary","category","sort_order"]),
+        indicator_ids:normalizedIndicatorIds(x.indicator_ids),
+        status:"planejado",
+        start_date:null,
+        end_date:null,
+        created_at:now,
+        updated_at:now
+      }));
+    });
+    srcInnovationActions.forEach(x=>{
+      if(!srcInnovation.some(p=>p.id===x.project_id))return;
+      writes.push(batch=>batch.set(editionCollection("innovation_project_actions",year).doc(x.id),{
+        project_id:x.project_id,
+        action:x.action||"",
+        status:"aguardando",
+        health_status:"adequada",
+        start_date:null,
+        end_date:null,
+        sort_order:x.sort_order??null,
+        created_at:now,
+        updated_at:now
+      }));
+    });
+
+    srcPartners.forEach(x=>{
+      writes.push(batch=>batch.set(editionCollection("partners",year).doc(x.id),{
+        ...cleanCloneObject(x,["name","sort_order"]),
+        is_top5:false,
+        notes:null,
+        created_at:now,
+        updated_at:now
+      }));
+    });
+  }
+
+  await commitCloneWrites(writes);
+  await loadAll(year);
+  return year;
+}
+
+$("#newEditionBtn").onclick=()=>createAnnualEdition();
+
+$("#closeNewEditionModal").onclick=closeNewEditionModal;
+$("#cancelNewEditionBtn").onclick=closeNewEditionModal;
+document.querySelectorAll('input[name="newEditionMode"]').forEach(r=>r.addEventListener("change",updateNewEditionModeUI));
+
+$("#confirmNewEditionBtn").onclick=async()=>{
+  const btn=$("#confirmNewEditionBtn");
+  const year=Number($("#newEditionYear").value);
+  const mode=document.querySelector('input[name="newEditionMode"]:checked')?.value||"clone";
+  const sourceYear=Number($("#newEditionSourceYear").value);
+  const options={
+    year,mode,sourceYear,
+    copyIndicators:$("#cloneIndicators").checked,
+    copyPrograms:$("#clonePrograms").checked,
+    copyQuality:$("#cloneQuality").checked,
+    copyInnovation:$("#cloneInnovation").checked,
+    copyPartners:$("#clonePartners").checked
+  };
+
+  if(!Number.isInteger(year)||year<2000||year>2100)return msg($("#newEditionMsg"),"Informe um ano válido.","error");
+  if(editions.some(e=>Number(e.year)===year))return msg($("#newEditionMsg"),"Já existe uma edição cadastrada para esse ano.","error");
+  if(mode==="clone"&&!editions.some(e=>Number(e.year)===sourceYear))return msg($("#newEditionMsg"),"Selecione uma edição de referência.","error");
+
+  const sourceText=mode==="clone"?` usando a estrutura de ${sourceYear}`:" vazia";
+  if(!confirm(`Criar a edição ${year}${sourceText}? Resultados, prazos, status, prêmios, prioridades e pontos de atenção antigos não serão levados para o novo ano.`))return;
+
+  btn.disabled=true;
+  $("#cancelNewEditionBtn").disabled=true;
+  $("#closeNewEditionModal").disabled=true;
+  $("#newEditionMsg").innerHTML='<span class="new-edition-progress">Criando a nova edição e preparando a estrutura…</span>';
+  try{
+    await createAnnualEdition(options);
+    closeNewEditionModal();
+    msg($("#editionMsg"),mode==="clone"
+      ?`Edição ${year} criada como rascunho a partir da estrutura de ${sourceYear}. Dados do período foram zerados automaticamente.`
+      :`Edição ${year} criada como rascunho vazio.`,
+      "success"
+    );
+  }catch(error){
+    msg($("#newEditionMsg"),error.message||String(error),"error");
+  }finally{
+    btn.disabled=false;
+    $("#cancelNewEditionBtn").disabled=false;
+    $("#closeNewEditionModal").disabled=false;
+  }
+};
+
+
+if(typeof firebase==="undefined"){
+  msg($("#loginMsg"),"Não foi possível carregar o Firebase. Verifique sua conexão e recarregue a página.","error");
+}else{
+  firebase.initializeApp(FIREBASE_CONFIG);
+  auth=firebase.auth();
+  db=firebase.firestore();
+  auth.onAuthStateChanged(user=>{
+    if(user)enter(user).catch(e=>{
+      console.error(e);
+      const target=$("#editionMsg")||$("#loginMsg");
+      msg(target,"Não foi possível carregar os dados: "+(e.message||e),"error");
+    });
+    else{enteredUid=null;showLogin()}
+  });
+}
+
+</script>
+</body></html>
