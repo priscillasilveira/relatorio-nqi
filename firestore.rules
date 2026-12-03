@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() { return request.auth != null; }
+    match /edicoes/{year} {
+      allow read: if isAuthenticated() || resource.data.status == 'published';
+      allow create, update, delete: if isAuthenticated();
+      match /{document=**} {
+        allow read: if isAuthenticated()
+          || get(/databases/$(database)/documents/edicoes/$(year)).data.status == 'published';
+        allow write: if isAuthenticated();
+      }
+    }
+    // Diretriz Mediotec: documento institucional vigente, sem dependência do ano.
+    match /quality_guidelines/mediotec {
+      allow read: if true;
+      allow create, update: if isAuthenticated();
+      allow delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
