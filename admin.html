@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Build v67 | 2026-12-07T16:43:00-03:00 | criar e duplicar seções -->
 <!-- Build v66 | 2026-12-03T10:23:27-03:00 | Diretrizes integradas e data/hora documental -->
 <!-- Build v64 | 2026-12-02T10:30:08-03:00 | Versionamento independente das diretrizes -->
 <!-- Build v63 | 2026-12-02T10:13:29-03:00 | Editor de diretrizes -->
@@ -716,6 +717,9 @@
 
 /* v64 · metadados independentes */
 .dq-year{min-width:220px}.dq-year strong{font-size:1.28rem}.dq-year #dqUpdated{font-size:.75rem;letter-spacing:0;text-transform:none;font-weight:500}.dq-migration{border:1px solid #e5d6bd;background:#fff9ef;border-radius:14px;padding:18px;margin-bottom:16px}.dq-migration[hidden]{display:none}.dq-migration p{margin:8px 0 14px}.dq-migration label{display:block;font-size:.76rem;font-weight:800;margin-bottom:5px}.dq-migration select{width:100%;margin-bottom:10px}.dq-migration button{margin-top:2px}@media(max-width:650px){.dq-admin-controls{grid-template-columns:1fr}.dq-year{min-width:0}}
+
+/* v67 · criação de subseções */
+.dq-create-tools{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:0 0 18px}.dq-create-panel{background:#f4f8fb;border:1px solid #c7dbe6;border-radius:14px;padding:18px;margin:0 0 20px}.dq-create-panel h3{margin:0 0 6px;color:#173e59}.dq-create-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;margin-top:14px}.dq-create-grid label{display:block;font-size:.78rem;font-weight:700;margin-bottom:6px}.dq-create-grid input,.dq-create-grid select{width:100%;min-width:0}.dq-create-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}#dqCreatePanel[hidden],#dqDiscardDraft[hidden]{display:none!important}@media(max-width:720px){.dq-create-grid{grid-template-columns:1fr}}
 </style>
 
 <style>
@@ -739,7 +743,7 @@ body{background:#f5f2ec}.top{box-shadow:0 8px 24px rgba(0,45,80,.08)}.shell{gap:
 </section>
 
 <div class="app hidden" id="app">
-<header class="top"><div class="topin"><div><div class="brand">Admin NQI</div><div class="small" style="color:#bed3df">Formulários · rascunho · publicação · v66 · 03/12/2026 · 10:23</div></div><div class="row"><span id="sessionEmail" class="small" style="color:#d8e6ee"></span><a class="btn ghost mini" href="./" target="_blank" rel="noopener">Acessar Relatório NQI ↗</a><a class="btn ghost mini" href="./mediotec.html" target="_blank" rel="noopener">Gestão Mediotec ↗</a><button class="btn ghost mini" id="logoutBtn">Sair</button></div></div></header>
+<header class="top"><div class="topin"><div><div class="brand">Admin NQI</div><div class="small" style="color:#bed3df">Formulários · rascunho · publicação · v67 · 07/12/2026 · 16:43</div></div><div class="row"><span id="sessionEmail" class="small" style="color:#d8e6ee"></span><a class="btn ghost mini" href="./" target="_blank" rel="noopener">Acessar Relatório NQI ↗</a><a class="btn ghost mini" href="./mediotec.html" target="_blank" rel="noopener">Gestão Mediotec ↗</a><button class="btn ghost mini" id="logoutBtn">Sair</button></div></div></header>
 <div class="shell">
   <aside class="sidebar">
     <button class="navbtn active" data-panel="overview">Visão geral</button>
@@ -924,6 +928,8 @@ body{background:#f5f2ec}.top{box-shadow:0 8px 24px rgba(0,45,80,.08)}.shell{gap:
       <div class="hero dq-admin">
         <div class="toolbar"><div><div class="eyebrow">Documentos orientadores</div><h2>Diretrizes de Qualidade</h2><div class="small">Diretriz Mediotec · Integrada ao relatório vigente. A mesma diretriz é administrada aqui em qualquer edição anual; versão e data/hora próprias. As atualizações são publicadas ao salvar.</div></div><a class="btn ghost" id="dqPreview" href="./diretriz-mediotec.html" target="_blank" rel="noopener">Consultar diretriz ↗</a></div>
         <div class="dq-admin-controls"><div><label for="dqSection">Capítulo / seção</label><select id="dqSection"></select></div><div class="dq-year"><span>Versão da diretriz</span><strong id="dqVersion">V2</strong><span id="dqUpdated">Atualização: 01/12/2026 · horário não registrado</span></div></div>
+        <div class="dq-create-tools"><button type="button" class="btn primary" id="dqNew">+ Nova seção</button><button type="button" class="btn ghost" id="dqDuplicate">Duplicar seção</button><button type="button" class="btn ghost" id="dqDiscardDraft" hidden>Descartar nova seção</button><span class="small">Crie ou copie uma subseção dentro de um capítulo.</span></div>
+        <div id="dqCreatePanel" class="dq-create-panel" hidden><h3 id="dqCreateTitle">Nova seção</h3><p class="small" id="dqCreateHint"></p><div class="dq-create-grid"><div><label for="dqCreateParent">Capítulo de destino</label><select id="dqCreateParent"></select></div><div><label for="dqCreateName">Nome da nova seção</label><input id="dqCreateName" maxlength="250" type="text" placeholder="Digite o nome da seção"></div></div><div class="dq-create-actions"><button class="btn ghost" type="button" id="dqCancelCreate">Cancelar</button><button class="btn primary" type="button" id="dqPrepareCreate">Preparar seção</button></div></div>
         <div id="dqMigration" class="dq-migration" hidden><strong>Ativar o versionamento independente</strong><p class="small">Há alterações salvas em edições anuais anteriores. Escolha qual conteúdo será a base da diretriz vigente. As demais edições permanecerão intactas. A escolha será publicada para todos os leitores.</p><label for="dqMigrationSource">Conteúdo de referência</label><select id="dqMigrationSource"><option value="">Selecione a origem</option></select><button type="button" class="btn primary" id="dqMigrate">Confirmar conteúdo inicial</button></div>
         <div class="dq-admin-content"><div class="dq-admin-heading"><div><div class="eyebrow" id="dqGroupChapter"></div><h3 id="dqGroupTitle">Diretriz Mediotec</h3><div id="dqSource" class="dq-source-v62" role="status"></div><p class="small">Edite os campos abaixo, incluindo o nome da seção. Nas tabelas, cada célula é editável; nos links, o endereço completo pode ser atualizado.</p></div></div><div id="dqExcludedNotice" class="dq-excluded" hidden></div><div id="dqFields"></div></div>
         <div class="dq-admin-footer"><p id="dqStatus" class="statusline" role="status" aria-live="polite"></p><div><button class="btn ghost dq-delete" id="dqDelete" type="button">Excluir seção</button> <button class="btn ghost" id="dqRestoreSection" type="button" hidden>Restaurar seção excluída</button> <button class="btn ghost" id="dqRestore" type="button">Restaurar textos originais</button> <button class="btn ghost" id="dqRetry" type="button" hidden>Recarregar versão vigente</button> <button class="btn primary" id="dqSave" type="button">Atualizar seção</button></div></div>
@@ -1935,7 +1941,26 @@ function renderPlanningRows(){const root=$("#planningList");if(!root)return;cons
 function addPlanningRow(){if(edition?.status==="archived")return;const root=$("#planningList");if(root.querySelector(".empty"))root.innerHTML="";root.insertAdjacentHTML("afterbegin",planningRowHtml({}));bindPlanningRows();root.querySelector(".planning-admin-row.is-new [data-planning-category]")?.focus()}
 
 // Diretriz Mediotec: editor estruturado, compatível com os textos previamente salvos.
-const dqGroups=window.NQI_GUIDELINE.groups;
+const dqBaseGroups=window.NQI_GUIDELINE.groups;
+let dqGroups=[...dqBaseGroups],dqDraft=null,dqCreateMode=null;
+const dqIsSub=g=>!!g&&(/^s[1-5]-\d+$/.test(g.id)||/^new-[a-z0-9-]+$/.test(g.id));
+function dqCustomGroup(id,custom){
+ if(!/^new-[a-z0-9-]+$/.test(id)||!custom||!/^c[1-5]$/.test(custom.parent)||!Number.isInteger(custom.number)||custom.number<1)return null;
+ const template=custom.template==='blank'?null:dqBaseGroups.find(g=>g.id===custom.template&&/^s[1-5]-\d+$/.test(g.id));
+ if(!template&&custom.template!=='blank')return null;
+ const key=k=>id+k.slice(template.id.length);
+ const fields=template?template.fields.map(f=>({...f,key:key(f.key)})):[{key:id+'-0',text:'',label:'Nome da seção',heading:true},{key:id+'-1',text:'',label:'Conteúdo da seção',heading:false}];
+ const tables=template?template.tables.map(t=>({...t,first:key(t.first),rows:t.rows.map(r=>r.map(c=>({...c,keys:c.keys.map(key)})))})):[];
+ const links=template?template.links.map(l=>({...l,key:key(l.key)})):[];
+ return {id,parent:custom.parent,chapter:'',label:custom.parent.slice(1)+'.'+custom.number,number:custom.parent.slice(1)+'.'+custom.number,fields,tables,links,deletable:true,nameKey:template?key(template.nameKey):id+'-0',custom};
+}
+function dqRebuildGroups(){
+ dqGroups=[...dqBaseGroups];const extras=Object.entries(dqValues).map(([id,r])=>dqCustomGroup(id,r.custom)).filter(Boolean);
+ if(dqDraft){const g=dqCustomGroup(dqDraft.id,dqDraft.record.custom);if(g&&!extras.some(x=>x.id===g.id))extras.push(g);}
+ extras.sort((x,y)=>x.custom.number-y.custom.number||x.id.localeCompare(y.id));
+ for(const g of extras){const idx=dqGroups.reduce((last,x,i)=>x.id===g.parent||x.parent===g.parent?i:last,-1);dqGroups.splice(idx+1,0,g);}
+ if(!dqGroups.some(g=>g.id===dqCurrent))dqCurrent=dqDefault;
+}
 const dqDefault=dqGroups.find(g=>g.id==='s1-1')?.id||dqGroups[0].id;
 const dqBaseline={version:2,updated_at:'2026-12-01',sections:{}};
 const dqRef=()=>db.collection('quality_guidelines').doc('mediotec');
@@ -1951,22 +1976,26 @@ function dqVersionStamp(value,version){
 }
 function dqDate(value){return dqVersionStamp(value,dqMeta.version);}
 function dqRenderMeta(){$('#dqVersion').textContent='V'+dqMeta.version;$('#dqUpdated').textContent='Atualização: '+dqDate(dqMeta.updated_at);}
-function dqAdopt(snap){dqExists=snap.exists;dqMeta=snap.exists?snap.data():{...dqBaseline};dqValues=dqMeta.sections||{};dqRenderMeta();}
+function dqAdopt(snap){dqExists=snap.exists;dqMeta=snap.exists?snap.data():{...dqBaseline};dqValues=dqMeta.sections||{};dqDraft=null;dqRebuildGroups();dqRenderMeta();}
 function dqMigrationUI(){const box=$('#dqMigration'),sel=$('#dqMigrationSource');box.hidden=!dqNeedsMigration;sel.replaceChildren(new Option('Selecione a origem',''));if(dqNeedsMigration){Object.entries(dqLegacy).sort((a,b)=>Number(b[0])-Number(a[0])).forEach(([year,entry])=>sel.add(new Option(`${year} · ${editionStatusLabel(entry.status)} · ${Object.keys(entry.sections).length} seção(ões) com registro`,year)));sel.add(new Option('Texto original V2 (não importar alterações anuais)','original'));}$('#dqMigrate').disabled=dqBusy;}
 
 const dqSetStatus=(text,kind)=>msg($("#dqStatus"),text,kind);
 const dqGroup=id=>dqGroups.find(g=>g.id===id);
-const dqDoc=id=>dqValues[id]||{};
+const dqDoc=id=>dqDraft&&dqDraft.id===id?dqDraft.record:(dqValues[id]||{});
 const dqVal=(g,f)=>Object.prototype.hasOwnProperty.call(dqDoc(g.id).texts||{},f.key)?dqDoc(g.id).texts[f.key]:f.text;
 const dqUrl=(g,l)=>Object.prototype.hasOwnProperty.call(dqDoc(g.id).urls||{},l.key)?dqDoc(g.id).urls[l.key]:l.url;
 const dqExcluded=g=>!!(dqDoc(g.id).deleted||(g.parent&&dqDoc(g.parent).deleted));
-function dqLabel(g){const f=g.fields.find(f=>f.key===g.nameKey);if(!f||!g.deletable)return g.label;const name=String(dqVal(g,f)||f.text);if(/^s\d/.test(g.id))return (g.label.match(/^\d+\.\d+/)?.[0]||'')+' '+name;return name;}
+function dqLabel(g){const f=g.fields.find(f=>f.key===g.nameKey);if(!f||!g.deletable)return g.label;const name=String(dqVal(g,f)||f.text);if(g.custom)return g.number+" "+(name||"Nova seção");if(/^s\d/.test(g.id))return (g.label.match(/^\d+\.\d+/)?.[0]||'')+' '+name;return name;}
 function dqChapter(g){return g.parent?dqLabel(dqGroup(g.parent)):/^c[1-5]$/.test(g.id)?dqLabel(g):g.chapter;}
 function dqCanEdit(){return !!session&&dqLoaded&&dqSessionUid===session.uid&&!dqBusy&&!dqNeedsMigration;}
 function dqUpdateButtons(){
  const g=dqGroup(dqCurrent),enabled=dqCanEdit(),excluded=g&&dqExcluded(g),editable=enabled&&!excluded;
- $("#dqSave").disabled=!editable;$("#dqRestore").disabled=!editable;
- $("#dqDelete").hidden=!g?.deletable||excluded;$("#dqDelete").disabled=!editable;
+ const draft=!!dqDraft&&dqDraft.id===dqCurrent;
+ $("#dqSave").disabled=!editable;$("#dqSave").textContent=draft?'Publicar nova seção':'Atualizar seção';$("#dqRestore").disabled=!editable;$("#dqRestore").hidden=!!g?.custom;
+ $("#dqNew").disabled=!enabled||!!dqDraft;$("#dqDuplicate").disabled=!editable||!dqIsSub(g)||!!dqDraft;
+ $("#dqDiscardDraft").hidden=!draft;$("#dqDiscardDraft").disabled=dqBusy;
+ $("#dqPrepareCreate").disabled=!enabled;
+ $("#dqDelete").hidden=!g?.deletable||excluded||draft;$("#dqDelete").disabled=!editable;
  $("#dqRestoreSection").hidden=!g?.deletable||!dqDoc(g?.id).deleted;$("#dqRestoreSection").disabled=!enabled||!!(g?.parent&&dqDoc(g.parent).deleted);
  $("#dqSection").disabled=dqBusy;$("#dqRetry").hidden=dqBusy||!session;$("#dqMigrate").disabled=dqBusy;
  $("#dqFields").querySelectorAll('textarea').forEach(el=>el.disabled=!editable);
@@ -1981,7 +2010,7 @@ function dqRender(){
  const g=dqGroup(dqCurrent),root=$("#dqFields");root.replaceChildren();if(!g)return;
  $("#dqGroupChapter").textContent=dqChapter(g);$("#dqGroupTitle").textContent=dqLabel(g);
  const record=dqDoc(g.id),changed=Object.keys(record.texts||{}).length+Object.keys(record.urls||{}).length;
- $("#dqSource").textContent=`${g.fields.length} trechos · ${g.tables.length} tabela(s) · ${g.links.length} link(s) · ${changed?'Conteúdo atualizado da diretriz':'Texto original da Diretriz V2 · 01/12/2026'}`;
+ $("#dqSource").textContent=`${g.fields.length} trechos · ${g.tables.length} tabela(s) · ${g.links.length} link(s) · ${dqDraft?.id===g.id?'Nova seção · ainda não publicada':g.custom?'Seção criada no Admin':changed?'Conteúdo atualizado da diretriz':'Texto original da Diretriz V2 · 01/12/2026'}`;
  const notice=$("#dqExcludedNotice");notice.hidden=!dqExcluded(g);notice.textContent=g.parent&&dqDoc(g.parent).deleted?'Esta seção está fora da publicação porque o capítulo foi excluído. Restaure o capítulo primeiro.':'Seção excluída da publicação. Use Restaurar seção excluída para recuperá-la.';
  const byKey=new Map(g.fields.map(f=>[f.key,f])),links=new Map(g.links.map(l=>[l.key,l])),tableStart=new Map(g.tables.map(t=>[t.first,t])),tableKeys=new Set(g.tables.flatMap(t=>t.rows.flatMap(r=>r.flatMap(c=>c.keys))));
  const appendField=(target,key,compact=false)=>{const f=byKey.get(key);if(!f)return;target.append(dqMakeField(f,dqVal(g,f),'text',compact));const l=links.get(key);if(l)target.append(dqMakeField(l,dqUrl(g,l),'url',compact));};
@@ -1990,14 +2019,14 @@ function dqRender(){
   const table=tableStart.get(f.key);
   if(table){const block=document.createElement('div');block.className='dq-table-block';const title=document.createElement('div');title.className='dq-table-heading';title.textContent='Tabela · edição por célula';const hint=document.createElement('small');hint.textContent='Deslize lateralmente se necessário';title.append(hint);const scroll=document.createElement('div');scroll.className='dq-table-scroll';scroll.tabIndex=0;scroll.setAttribute('aria-label','Tabela editável');const el=document.createElement('table');el.className='dq-edit-table';const head=document.createElement('thead'),body=document.createElement('tbody');table.rows.forEach((cells,i)=>{const tr=document.createElement('tr');cells.forEach(c=>{const cell=document.createElement(c.tag);cell.colSpan=c.colspan;cell.rowSpan=c.rowspan;if(c.tag==='th')cell.scope=i===0?'col':'row';c.keys.forEach(k=>appendField(cell,k,true));tr.append(cell);});(i===0?head:body).append(tr);});el.append(head,body);scroll.append(el);block.append(title,scroll);root.append(block);}
   if(!tableKeys.has(f.key))appendField(root,f.key);
- });dqDirty=false;dqUpdateButtons();
+ });dqDirty=dqDraft?.id===g.id;dqUpdateButtons();
 }
 function dqPopulateSelect(){const sel=$("#dqSection");sel.replaceChildren();let chapter=null,optgroup=null;dqGroups.forEach(g=>{const name=dqChapter(g);if(name!==chapter){chapter=name;optgroup=document.createElement('optgroup');optgroup.label=chapter;sel.append(optgroup);}const opt=document.createElement('option');opt.value=g.id;opt.textContent=dqLabel(g)+(dqExcluded(g)?' · Excluída':'');optgroup.append(opt);});sel.value=dqCurrent;}
 async function dqLoad(force=false){
  if(!session){dqUpdateButtons();return;}const uid=session.uid;
  if(!force&&dqSessionUid===uid&&(dqLoaded||dqBusy)){dqUpdateButtons();return;}
  if(force&&dqDirty&&!confirm('Recarregar a diretriz e descartar alterações não salvas?'))return;
- const token=++dqToken;dqLoaded=false;dqSessionUid=uid;dqValues={};dqMeta={...dqBaseline};dqExists=false;dqLegacy={};dqNeedsMigration=false;dqBusy=true;dqRenderMeta();dqMigrationUI();dqPopulateSelect();dqRender();dqSetStatus('Verificando a versão independente no Firebase…');
+ const token=++dqToken;dqLoaded=false;dqSessionUid=uid;dqValues={};dqDraft=null;dqRebuildGroups();$("#dqCreatePanel").hidden=true;dqMeta={...dqBaseline};dqExists=false;dqLegacy={};dqNeedsMigration=false;dqBusy=true;dqRenderMeta();dqMigrationUI();dqPopulateSelect();dqRender();dqSetStatus('Verificando a versão independente no Firebase…');
  try{
   const snap=await dqRef().get({source:'server'});if(token!==dqToken||session?.uid!==uid)return;
   dqAdopt(snap);
@@ -2030,8 +2059,36 @@ $('#dqMigrate').onclick=async()=>{
  }catch(e){if(token===dqToken){dqLoaded=false;dqNeedsMigration=false;dqMigrationUI();dqSetStatus('Não foi possível confirmar a migração. Recarregue para verificar o estado: '+e.message,'error');}}finally{if(token===dqToken){dqBusy=false;dqUpdateButtons();}}
 };
 dqPopulateSelect();dqRender();
-$("#dqSection").onchange=()=>{const next=$("#dqSection").value;if(dqDirty&&!confirm('Descartar alterações não salvas nesta seção?')){$("#dqSection").value=dqCurrent;return;}dqCurrent=next;dqRender();if(dqCanEdit())dqSetStatus('Edite os campos e clique em Atualizar seção.');};
+$("#dqSection").onchange=()=>{const next=$("#dqSection").value;if(dqDirty&&!confirm('Descartar alterações não salvas nesta seção?')){$("#dqSection").value=dqCurrent;return;}dqDraft=null;dqCurrent=next;dqRebuildGroups();dqPopulateSelect();$("#dqCreatePanel").hidden=true;dqRender();if(dqCanEdit())dqSetStatus('Edite os campos e clique em Atualizar seção.');};
 $("#dqRetry").onclick=()=>dqLoad(true);
+function dqOpenCreate(mode){
+ if(!dqCanEdit()||dqDraft)return;
+ const g=dqGroup(dqCurrent);if(mode==='duplicate'&&(!dqIsSub(g)||dqExcluded(g)))return;
+ if(dqDirty){dqSetStatus('Atualize a seção atual antes de criar ou duplicar.','error');return;}
+ dqCreateMode=mode;const sel=$('#dqCreateParent');sel.replaceChildren();
+ dqBaseGroups.filter(x=>/^c[1-5]$/.test(x.id)&&!dqExcluded(x)).forEach(x=>sel.add(new Option(dqLabel(x),x.id)));
+ if(!sel.options.length){dqSetStatus('Restaure um capítulo antes de criar uma seção.','error');return;}
+ const parent=g.parent||g.id;if([...sel.options].some(x=>x.value===parent))sel.value=parent;
+ $('#dqCreateTitle').textContent=mode==='duplicate'?'Duplicar seção':'Nova seção';
+ $('#dqCreateHint').textContent=mode==='duplicate'?'A cópia inclui os textos, tabelas, imagens e links da seção vigente. Revise a cópia antes de publicar.':'Escolha um capítulo e um nome. Em seguida, escreva o conteúdo antes de publicar.';
+ $('#dqCreateName').value=mode==='duplicate'?(dqLabel(g).replace(/^\d+\.\d+\s+/,'')+' — cópia').slice(0,250):'';
+ $('#dqCreatePanel').hidden=false;$('#dqCreateName').focus();
+}
+$('#dqNew').onclick=()=>dqOpenCreate('new');$('#dqDuplicate').onclick=()=>dqOpenCreate('duplicate');
+$('#dqCancelCreate').onclick=()=>{$('#dqCreatePanel').hidden=true;dqCreateMode=null;};
+$('#dqPrepareCreate').onclick=()=>{
+ if(!dqCanEdit()||dqDraft||!dqCreateMode)return;
+ const parent=$('#dqCreateParent').value,name=$('#dqCreateName').value.trim(),source=dqGroup(dqCurrent),isCopy=dqCreateMode==='duplicate';
+ if(!name||!/^c[1-5]$/.test(parent)||dqExcluded(dqGroup(parent))){dqSetStatus('Informe o capítulo e o nome da nova seção.','error');return;}
+ if(dqDirty||isCopy&&(!dqIsSub(source)||dqExcluded(source)))return;
+ const number=1+Math.max(0,...dqGroups.filter(g=>g.parent===parent).map(g=>g.custom?.number||Number(g.id.match(/^s[1-5]-(\d+)$/)?.[1]||0)));
+ const id='new-'+(globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+ const custom={parent,number,template:isCopy?(source.custom?.template||source.id):'blank'},g=dqCustomGroup(id,custom),texts={},urls={};
+ if(isCopy){source.fields.forEach((f,i)=>texts[g.fields[i].key]=dqVal(source,f));source.links.forEach((l,i)=>{const url=dqUrl(source,l);urls[g.links[i].key]=url==='#'+source.id?'#'+id:url;});}
+ texts[g.nameKey]=name;if(!isCopy)texts[id+'-1']='';
+ dqDraft={id,record:{custom,texts,urls,deleted:false}};dqCurrent=id;dqRebuildGroups();dqPopulateSelect();dqRender();$('#dqCreatePanel').hidden=true;dqCreateMode=null;dqSetStatus('Nova seção em preparação. Revise o conteúdo e clique em Publicar nova seção.');$('#dqFields textarea')?.focus();
+};
+$('#dqDiscardDraft').onclick=()=>{if(!dqDraft||!confirm('Descartar a nova seção sem publicar?'))return;dqDraft=null;dqCurrent=dqDefault;dqRebuildGroups();dqPopulateSelect();dqRender();dqSetStatus('Nova seção descartada.');};
 function dqValidUrl(value){if(/^#[A-Za-z0-9_-]+$/.test(value))return dqGroups.some(g=>g.id===value.slice(1));try{return ['http:','https:'].includes(new URL(value).protocol)&&!/[\s\u0000-\u001f]/.test(value);}catch{return false;}}
 $("#dqRestore").onclick=()=>{const g=dqGroup(dqCurrent);if(!dqCanEdit()||dqExcluded(g)||!confirm('Restaurar os textos e links originais desta seção? Atualize para aplicar.'))return;const originals=new Map(g.fields.map(f=>[f.key,f.text])),urls=new Map(g.links.map(l=>[l.key,l.url]));$("#dqFields").querySelectorAll('textarea').forEach(el=>el.value=(el.dataset.kind==='url'?urls:originals).get(el.dataset.key)??'');dqDirty=true;dqSetStatus('Conteúdo original restaurado no editor. Clique em Atualizar seção para aplicar.');};
 async function dqWrite(g,payload,success){
@@ -2043,7 +2100,7 @@ async function dqWrite(g,payload,success){
    if(snap.exists!==expectedExists||current.version!==expectedVersion)throw Error('A diretriz foi atualizada por outro usuário. Recarregue antes de salvar.');
    const previous=current.sections?.[g.id]||{},next={...previous,...payload,source_version:'V2-2026-12-01'};
    if(next.texts&&g.id==='capa')delete next.texts['capa-5'];
-   const compare=r=>JSON.stringify({texts:Object.fromEntries(Object.entries(r.texts||{}).sort()),urls:Object.fromEntries(Object.entries(r.urls||{}).sort()),deleted:r.deleted===true});
+   const compare=r=>JSON.stringify({texts:Object.fromEntries(Object.entries(r.texts||{}).sort()),urls:Object.fromEntries(Object.entries(r.urls||{}).sort()),deleted:r.deleted===true,custom:r.custom||null});
    if(compare(next)===compare(previous))return {changed:false};
    next.updated_at=new Date().toISOString();
    const sections={...(current.sections||{}),[g.id]:next};
@@ -2060,7 +2117,8 @@ $("#dqSave").onclick=async()=>{
  const g=dqGroup(dqCurrent);if(!dqCanEdit()||!g||dqExcluded(g))return;
  const texts={...(dqDoc(g.id).texts||{})},urls={...(dqDoc(g.id).urls||{})},originals=new Map(g.fields.map(f=>[f.key,f.text])),originalUrls=new Map(g.links.map(l=>[l.key,l.url]));
  for(const el of $("#dqFields").querySelectorAll('textarea')){const k=el.dataset.key,isUrl=el.dataset.kind==='url',value=isUrl?el.value.trim():el.value,target=isUrl?urls:texts,orig=(isUrl?originalUrls:originals).get(k);if((isUrl&&!dqValidUrl(value))||(!isUrl&&k===g.nameKey&&!value.trim())){dqSetStatus(isUrl?'Informe uma URL http(s) válida ou âncora interna existente.':'Informe o nome da seção.','error');el.focus();return;}if(value===orig)delete target[k];else target[k]=value;}
- await dqWrite(g,{texts,urls,deleted:false},'Seção atualizada com sucesso.');
+ if(dqDraft?.id===g.id&&g.custom.template==='blank'&&!String(texts[g.id+'-1']||'').trim()){dqSetStatus('Escreva o conteúdo da nova seção antes de publicar.','error');return;}
+ await dqWrite(g,{texts,urls,deleted:false,...(g.custom?{custom:g.custom}:{})},dqDraft?.id===g.id?'Nova seção publicada com sucesso.':'Seção atualizada com sucesso.');
 };
 $("#dqDelete").onclick=async()=>{const g=dqGroup(dqCurrent);if(!dqCanEdit()||!g?.deletable||dqExcluded(g))return;const extra=/^c\d$/.test(g.id)?' Todas as subseções deste capítulo também sairão da publicação.':'';if(!confirm('Excluir “'+dqLabel(g)+'” da diretriz?'+extra+(dqDirty?' Alterações não salvas serão descartadas.':'')+' Você poderá restaurar depois.'))return;await dqWrite(g,{deleted:true},'Seção excluída da publicação.');};
 $("#dqRestoreSection").onclick=async()=>{const g=dqGroup(dqCurrent);if(!dqCanEdit()||!g?.deletable||!dqDoc(g.id).deleted||(g.parent&&dqDoc(g.parent).deleted))return;if(confirm('Restaurar “'+dqLabel(g)+'” na diretriz?'))await dqWrite(g,{deleted:false},'Seção restaurada com sucesso.');};
